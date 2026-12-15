@@ -19,6 +19,12 @@ const ld = JSON.stringify(graph(...schema)).replace(/</g, '\\u003c');
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  {gtm && <script is:inline async src={`https://www.googletagmanager.com/gtm.js?id=${gtm}`}></script>}
+  {gtm && <script is:inline>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>}
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
@@ -34,27 +40,13 @@ const ld = JSON.stringify(graph(...schema)).replace(/</g, '\\u003c');
   <meta property="og:image" content={`${site.url}/og-default.png`} />
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json" set:html={ld} />
-  <script is:inline define:vars={{ gtm, clarity, pageType, pageId, entity }}>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){ dataLayer.push(arguments); }
-    window.gtag = gtag;
-    gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500 });
+  <script is:inline define:vars={{ clarity, pageType, pageId, entity }}>
     window.__page = { page_type: pageType, page_id: pageId };
     window.__entity = entity || null;
-    window.__gtm = gtm;
     window.__clarity = clarity;
-    // Google Tag Manager loads on every page. Consent Mode defaults above keep analytics
-    // and ads storage denied until the visitor clicks Accept (see src/scripts/tracking.ts).
-    if (gtm) {
-      dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-      gtag('js', new Date());
-      window.__gtmLoaded = true;
-    }
   </script>
-  {gtm && <script is:inline async src={`https://www.googletagmanager.com/gtm.js?id=${gtm}`}></script>}
 </head>
 <body>
-  {gtm && <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${gtm}`} height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>}
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap">
