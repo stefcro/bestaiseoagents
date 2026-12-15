@@ -1,5 +1,6 @@
 // Tracking plan: see docs/TRACKING.md. All events go to window.dataLayer for GTM.
-// GTM (and through it GA4 and Clarity) loads only after the visitor accepts analytics.
+// GTM loads on every page with Consent Mode v2 defaults denied (see Base.astro); Accept grants analytics_storage.
+// Microsoft Clarity loads only after the visitor accepts analytics.
 type Dict = Record<string, unknown>;
 const w = window as unknown as { dataLayer: unknown[]; __page: Dict; __entity: Dict | null; __gtm: string; __clarity: string; clarity?: (...a: unknown[]) => void; gtag: (...a: unknown[]) => void };
 w.dataLayer = w.dataLayer || [];
@@ -16,7 +17,7 @@ function pushEcom(event: string, ecommerce: Dict, params: Dict = {}) {
 /* Consent */
 let gtmLoaded = false;
 function loadGtm() {
-  if (gtmLoaded || !w.__gtm) return;
+  if (gtmLoaded || !w.__gtm || (w as unknown as { __gtmLoaded?: boolean }).__gtmLoaded) return;
   gtmLoaded = true;
   w.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
   const s = document.createElement('script');

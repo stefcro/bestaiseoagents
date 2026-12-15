@@ -43,9 +43,19 @@ const ld = JSON.stringify(graph(...schema)).replace(/</g, '\\u003c');
     window.__entity = entity || null;
     window.__gtm = gtm;
     window.__clarity = clarity;
+    // Google Tag Manager loads on every page. Consent Mode defaults above keep analytics
+    // and ads storage denied until the visitor clicks Accept (see src/scripts/tracking.ts).
+    if (gtm) {
+      dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      var s = document.createElement('script'); s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(gtm);
+      document.head.appendChild(s);
+      window.__gtmLoaded = true;
+    }
   </script>
 </head>
 <body>
+  {gtm && <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${gtm}`} height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>}
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap">
