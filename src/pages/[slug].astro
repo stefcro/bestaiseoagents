@@ -74,7 +74,7 @@ const desc = clip(`Top 10 AI SEO agents and tools for ${c.lower}, scored on four
           <thead><tr><th scope="col">Rank</th><th scope="col">Product</th><th scope="col">Mode</th><th scope="col">Best for</th><th scope="col">Criteria (0–5)</th><th scope="col">Editorial fit</th></tr></thead>
           <tbody>
             {c.picks.map((p) => (
-              <tr data-item={p.agent.id} data-name={p.name} data-list={listId} data-position={p.rank} data-rank={p.rank} data-mode={p.mode} data-cats={c.id}>
+              <tr data-item={p.agent.id} data-name={p.name} data-list={listId} data-position={p.rank} data-rank={p.rank} data-score={p.score} data-mode={p.mode} data-cats={c.id}>
                 <td class="rank">{p.rank}</td>
                 <th scope="row"><span class="prod"><Mark name={p.name} website={p.agent.website} size="sm" /><a href={`/agents/${p.agent.id}/`} data-click="name">{p.name}</a></span></th>
                 <td><span class="tag mode tag-icon"><Icon name={modeIcon(p.mode)} size={12} />{p.mode}</span></td>
@@ -99,7 +99,7 @@ const desc = clip(`Top 10 AI SEO agents and tools for ${c.lower}, scored on four
 
       <h2 class="h-icon" style="margin-top:40px"><Icon name="list-ordered" size={26} /> The top 10 reviewed, one by one</h2>
       {c.picks.map((p) => (
-        <article class={`pick ${p.rank === 1 ? 'winner' : ''}`} data-item={p.agent.id} data-name={p.name} data-list={`${listId}_reasons`} data-position={p.rank} data-rank={p.rank} data-mode={p.mode} data-cats={c.id}>
+        <article class={`pick ${p.rank === 1 ? 'winner' : ''}`} data-item={p.agent.id} data-name={p.name} data-list={`${listId}_reasons`} data-position={p.rank} data-rank={p.rank} data-score={p.score} data-mode={p.mode} data-cats={c.id}>
           <div class="pos">#{p.rank}</div>
           <div>
             {p.rank === 1 && <span class="winner-tag tag-icon"><Icon name="trophy" size={13} /> Top fit for {c.lower}</span>}

@@ -60,7 +60,7 @@ const schema = [
             {g.others.map((o) => {
               const pr = pairBetween(a.id, o.agent.id);
               return (
-                <li>
+                <li data-item={o.agent.id} data-name={o.name} data-list={`alternatives_${a.id}_${g.category.id}`} data-position={o.rank} data-rank={o.rank} data-score={o.score} data-mode={o.mode} data-cats={g.category.id}>
                   <span class="rk">{o.rank}</span>
                   <Mark name={o.name} website={o.agent.website} size="sm" />
                   <div class="alt-body">

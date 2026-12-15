@@ -6,12 +6,11 @@ import { graph } from '../lib/schema';
 
 interface Props {
   title: string; description: string; noindex?: boolean; schema?: object[];
-  pageType: string; pageId: string; entity?: { id: string; name: string; type: string };
+  pageType: string; pageId: string; entity?: { id: string; name: string; type: string; agent_a?: string; agent_b?: string };
 }
 const { title, description, noindex = false, schema = [], pageType, pageId, entity } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const gtm = import.meta.env.PUBLIC_GTM_ID || '';
-const clarity = import.meta.env.PUBLIC_CLARITY_ID || 'ztha4n5xb9';
 const ld = JSON.stringify(graph(...schema)).replace(/</g, '\\u003c');
 ---
 <!doctype html>
@@ -40,10 +39,9 @@ const ld = JSON.stringify(graph(...schema)).replace(/</g, '\\u003c');
   <meta property="og:image" content={`${site.url}/og-default.png`} />
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json" set:html={ld} />
-  <script is:inline define:vars={{ clarity, pageType, pageId, entity }}>
+  <script is:inline define:vars={{ pageType, pageId, entity }}>
     window.__page = { page_type: pageType, page_id: pageId };
     window.__entity = entity || null;
-    window.__clarity = clarity;
   </script>
 </head>
 <body>

@@ -68,7 +68,7 @@ const rows = [
   row('Free trial', pa?.trial ?? 'None published', pb?.trial ?? 'None published'),
 ];
 ---
-<Base title={`${name} (${site.year}): Which AI SEO Tool Fits?`} description={desc} schema={schema} pageType="compare" pageId={`compare:${pair.slug}`}>
+<Base title={`${name} (${site.year}): Which AI SEO Tool Fits?`} description={desc} schema={schema} pageType="comparison" pageId={`compare:${pair.slug}`} entity={{ id: pair.slug, name, type: 'comparison', agent_a: a.id, agent_b: b.id }}>
   <Crumbs items={crumbs} />
   <section class="hero" style="padding-top:28px">
     <div class="wrap">
@@ -176,8 +176,8 @@ const rows = [
           </div>
           <p class="muted">Neither one a fit? These products also rank in the top 5 for the same {shared.length > 1 ? 'tasks' : 'task'}.</p>
           <ul class="alt-list">
-            {others.map((o) => (
-              <li>
+            {others.map((o, i) => (
+              <li data-item={o.id} data-name={o.name} data-list={`compare_${pair.slug}`} data-position={i + 1} data-rank={o.rank} data-score={o.score}>
                 <Mark name={o.name} website={o.website} size="sm" />
                 <span><a href={`/agents/${o.id}/`}>{o.name}</a> <span class="muted">· #{o.rank} in <a href={o.path}>{o.task}</a> · {o.best_for}</span></span>
                 <span class="fitbox"><b>{o.score}</b>/100</span>

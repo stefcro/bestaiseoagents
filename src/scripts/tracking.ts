@@ -1,6 +1,6 @@
 // Tracking plan: see docs/TRACKING.md. All events go to window.dataLayer for GTM.
 // GTM loads on every page from Stef's snippet in Base.astro (no consent defaults, by Stef's choice).
-// Microsoft Clarity loads only after the visitor accepts analytics.
+// Microsoft Clarity is a GTM tag that fires on consent_update/consent_ready with analytics_consent = granted.
 type Dict = Record<string, unknown>;
 const w = window as unknown as { dataLayer: unknown[]; __page: Dict; __entity: Dict | null; __gtm: string; __clarity: string; clarity?: (...a: unknown[]) => void; gtag: (...a: unknown[]) => void };
 w.dataLayer = w.dataLayer || [];
@@ -26,24 +26,10 @@ function loadGtm() {
   s.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(w.__gtm)}`;
   document.head.appendChild(s);
 }
-let clarityLoaded = false;
-function loadClarity() {
-  // Microsoft Clarity, project id from PUBLIC_CLARITY_ID. Same consent gate as GTM.
-  if (clarityLoaded || !w.__clarity) return;
-  clarityLoaded = true;
-  // Same stub as Microsoft's snippet: queue calls until the tag loads.
-  const c = w as unknown as { clarity: { (...a: unknown[]): void; q?: unknown[] } };
-  c.clarity = c.clarity || function (this: unknown) { (c.clarity.q = c.clarity.q || []).push(arguments); };
-  const s = document.createElement('script');
-  s.async = true;
-  s.src = `https://www.clarity.ms/tag/${encodeURIComponent(w.__clarity)}`;
-  document.head.appendChild(s);
-  w.clarity('consent');
-}
 function applyConsent(value: 'granted' | 'denied', fresh: boolean) {
   w.gtag('consent', 'update', { analytics_storage: value });
   push(fresh ? 'consent_update' : 'consent_ready', { analytics_consent: value });
-  if (value === 'granted') { loadGtm(); loadClarity(); }
+  if (value === 'granted') loadGtm();
 }
 const banner = document.getElementById('consent');
 const stored = localStorage.getItem(KEY) as 'granted' | 'denied' | null;
@@ -80,6 +66,7 @@ function itemFrom(el: HTMLElement, index?: number): Dict {
     item_list_name: el.dataset.list,
     index: index ?? Number(el.dataset.position || 0),
     curated_position: el.dataset.rank ? Number(el.dataset.rank) : undefined,
+    editorial_score: el.dataset.score ? Number(el.dataset.score) : undefined,
     filter_state: location.search.replace(/^\?/, ''),
   };
 }
@@ -144,6 +131,9 @@ document.querySelectorAll<HTMLDetailsElement>('.faq details').forEach((d) =>
 if (w.__entity) {
   pushEcom('view_item', { items: [{ item_id: w.__entity.id, item_name: w.__entity.name, item_category: w.__entity.type }] },
     { entity_type: w.__entity.type, entity_id: w.__entity.id });
+}
+if (w.__entity?.type === 'comparison') {
+  push('view_comparison', { agent_a: w.__entity.agent_a, agent_b: w.__entity.agent_b, comparison_id: w.__entity.id });
 }
 if (w.__page.page_type === '404') push('page_not_found', { missing_path: location.pathname, referrer: document.referrer });
 
