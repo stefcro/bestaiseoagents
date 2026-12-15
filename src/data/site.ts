@@ -8,7 +8,7 @@ export const site = {
   researchDesk: 'Best AI SEO Agents research desk',
   // Placeholders until the owner confirms them (see docs/intake.md).
   publisher: 'Best AI SEO Agents',
-  contactEmail: '',
+  contactEmail: 'info@bestaiseoagents.com',
   disclosure:
     'These are editorial fit scores based on vendor documentation and a comparison with published roundups. We did not test these products hands-on. Scores do not measure traffic gains, customer ratings or market consensus.',
   method:

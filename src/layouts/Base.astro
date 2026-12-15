@@ -54,6 +54,7 @@ const ld = JSON.stringify(graph(...schema)).replace(/</g, '\\u003c');
       <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
       <nav class="nav" id="nav" aria-label="Main">
         {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+        <a class="btn small" href="/submit/" data-cta="header_submit">Submit an agent</a>
         <a class="btn small primary" href="/find-an-agent/" data-cta="header_finder">Find an agent</a>
       </nav>
     </div>
@@ -82,6 +83,7 @@ const ld = JSON.stringify(graph(...schema)).replace(/</g, '\\u003c');
             <li><a href="/about/">About and disclosures</a></li>
             <li><a href="/contact/">Contact and corrections</a></li>
             <li><a href="/privacy/">Privacy</a></li>
+            <li><a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></li>
             <li><button class="linkbtn" type="button" data-consent-open>Cookie settings</button></li>
           </ul>
         </div>
