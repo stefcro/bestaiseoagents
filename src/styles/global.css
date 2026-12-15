@@ -281,3 +281,27 @@ td.fit .bar i { display: block; height: 100%; background: var(--accent); }
 .leaders td .who a { font-weight: 700; }
 .leaders td .sc { font-family: var(--display); font-weight: 850; margin-left: auto; }
 .live-row { display: flex; gap: 10px; align-items: center; }
+
+/* Home: top three per task */
+.podiums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+@media (max-width: 1000px) { .podiums { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .podiums { grid-template-columns: 1fr; } }
+.podium { background: var(--white); border: 2px solid var(--ink); border-radius: var(--radius); box-shadow: var(--shadow); display: flex; flex-direction: column; overflow: hidden; }
+.podium header { display: flex; align-items: center; gap: 10px; padding: 14px 18px; background: var(--ink); color: #fff; }
+.podium header .task-icon.sm { background: var(--hl); border-color: var(--hl); }
+.podium h3 { margin: 0; font-size: 1.1rem; }
+.podium h3 a { color: #fff; text-decoration: none; }
+.podium h3 a:hover { text-decoration: underline; }
+.podium ol { list-style: none; margin: 0; padding: 6px 18px; flex: 1; }
+.podium li { display: grid; grid-template-columns: 24px 28px 1fr 56px 28px; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--border); }
+.podium li:last-child { border-bottom: 0; }
+.podium .rk { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: .8rem; font-weight: 800; background: var(--accent-soft); color: var(--accent); }
+.podium .rk1 { background: var(--accent); color: #fff; }
+.podium .nm { font-weight: 650; color: var(--ink); text-decoration: none; line-height: 1.25; font-size: .95rem; }
+.podium .nm:hover { color: var(--accent); text-decoration: underline; }
+.podium .bar { height: 6px; border-radius: 3px; background: var(--accent-soft); overflow: hidden; }
+.podium .bar i { display: block; height: 100%; background: var(--accent); }
+.podium .sc { font-family: var(--display); font-weight: 850; text-align: right; }
+.podium .more { display: flex; align-items: center; gap: 6px; padding: 12px 18px; border-top: 1px solid var(--border); background: var(--paper); font-weight: 700; font-size: .9rem; text-decoration: none; color: var(--accent); }
+.podium .more:hover { background: var(--accent-soft); }
+.podium-note { margin-top: 18px; font-size: .9rem; }

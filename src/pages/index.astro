@@ -67,33 +67,29 @@ const schema = [
         <div><span class="eyebrow">Rankings by need</span><h2>Pick the task, then the agent</h2></div>
         <p class="muted">Ranks are local to each task. The same product can lead one list and be third in another, with different reasons.</p>
       </div>
-      <div class="table-wrap leaders" style="margin-bottom:32px">
-        <table>
-          <caption>Top three in every task, by editorial fit out of 100. Scores apply to one task only.</caption>
-          <thead><tr><th scope="col">Task</th><th scope="col">#1</th><th scope="col">#2</th><th scope="col">#3</th></tr></thead>
-          <tbody>
-            {categories.map((c) => (
-              <tr>
-                <th scope="row"><a class="h-icon" href={c.path}><span class="task-icon sm"><Icon name={taskIcon[c.id]} size={16} /></span>{c.short}</a></th>
-                {c.picks.slice(0, 3).map((p) => <td><span class="who"><Mark name={p.name} website={p.agent.website} size="sm" /><a href={`/agents/${p.agent.id}/`}>{p.name}</a><span class="sc">{p.score}</span></span></td>)}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <div class="grid">
-        {categories.map((c, i) => (
-          <a class="card" href={c.path}>
-            <span class="task-icon"><Icon name={taskIcon[c.id]} size={24} /></span>
-            <span class="num">{String(i + 1).padStart(2, '0')} / {c.short}</span>
-            <h3>Top 10 for {c.lower}</h3>
-            <p class="muted" style="font-size:.95rem">{c.intro}</p>
-            <div class="foot">
-              <ol style="margin:0;padding-left:1.2em">{c.picks.slice(0, 3).map((p) => <li><b>{p.name}</b> <span class="muted">· {p.score}/100</span></li>)}<li style="list-style:none;margin-left:-1.2em" class="muted">+ 7 more</li></ol>
-            </div>
-          </a>
+      <div class="podiums">
+        {categories.map((c) => (
+          <article class="podium">
+            <header>
+              <span class="task-icon sm"><Icon name={taskIcon[c.id]} size={16} /></span>
+              <h3><a href={c.path}>{c.short}</a></h3>
+            </header>
+            <ol>
+              {c.picks.slice(0, 3).map((p, i) => (
+                <li>
+                  <span class={`rk rk${i + 1}`}>{i + 1}</span>
+                  <Mark name={p.name} website={p.agent.website} size="sm" />
+                  <a class="nm" href={`/agents/${p.agent.id}/`}>{p.name}</a>
+                  <span class="bar" aria-hidden="true"><i style={`width:${p.score}%`}></i></span>
+                  <b class="sc">{p.score}</b>
+                </li>
+              ))}
+            </ol>
+            <a class="more" href={c.path}>See all 10 for {c.lower} <Icon name="arrow-right" size={15} /></a>
+          </article>
         ))}
       </div>
+      <p class="muted podium-note">Scores are editorial fit out of 100 and apply to one task only. <a href="/how-we-rank/">How we score</a>.</p>
     </div>
   </section>
 
