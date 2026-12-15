@@ -12,6 +12,7 @@ import { sourceById } from '../../data/sources';
 import { pricingFor, pricingSummary, pricingChecked } from '../../data/pricing';
 import { taskIcon, modeIcon } from '../../data/icons';
 import { breadcrumbs, faqPage } from '../../lib/schema';
+import { pairsFor, pairPath } from '../../data/compare';
 
 export function getStaticPaths() {
   return agents.map((a) => ({ params: { id: a.id }, props: { a } }));
@@ -36,6 +37,7 @@ for (const p of places) {
   }
 }
 const alternatives = [...altMap.values()].slice(0, 6);
+const vsPairs = pairsFor(a.id);
 const related = agents.filter((x) => x.id !== a.id && alternatives.some((y) => y.agent.id === x.id)).slice(0, 3);
 const fallbackRelated = related.length ? related : agents.filter((x) => x.id !== a.id && x.mode === a.mode).slice(0, 3);
 
@@ -158,6 +160,11 @@ const title = a.name.length > 24 ? `${a.name}: Review and Pricing (${site.year})
               </li>
             ))}
           </ul>
+          <p><a class="btn small" href={`/alternatives/${a.id}/`}>See all {a.name} alternatives <Icon name="arrow-right" size={14} /></a></p>
+          {vsPairs.length > 0 && (<>
+            <h2 id="compare" class="h-icon"><Icon name="git-compare" size={24} /> Compare {a.name}</h2>
+            <ul class="pair-links">{vsPairs.map((p) => { const o = p.a.id === a.id ? p.b : p.a; return <li><a href={pairPath(p)}>{a.name} vs {o.name}</a></li>; })}</ul>
+          </>)}
         </>)}
         {also.length > 0 && (<>
           <h2>Also considered for</h2>

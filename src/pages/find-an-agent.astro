@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+import { categories } from '../data/categories';
+import { pickerRows, setupGroups } from '../data/compare';
+import fs from 'node:fs';
+import path from 'node:path';
+import { agentById } from '../data/agents';
+import { taskIcon } from '../data/icons';
+import { breadcrumbs } from '../lib/schema';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Find an agent', path: '/find-an-agent/' }];
+let manifest: Record<string, string> = {};
+try { manifest = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'src/data/logos.json'), 'utf8')); } catch {}
+const logoFor = (id: string) => { const w = agentById[id]?.website; return w ? manifest[new URL(w).hostname.replace(/^www\./, '')] ?? null : null; };
+const rows = pickerRows.map((r) => ({ ...r, setup: setupGroups.find((g) => g.modes.includes(r.mode))?.id ?? 'agent', logo: logoFor(r.id) }));
+const tasks = categories.map((c) => ({ id: c.id, label: c.short, path: c.path }));
+---
+<Base title={`Find the Right AI SEO Agent for Your Task (${site.year})`} description="Answer three questions (task, setup and budget) and get the three best-fitting AI SEO agents from our top 10 lists, plus other options to consider." schema={[breadcrumbs(crumbs)]} pageType="picker" pageId="picker">
+  <Crumbs items={crumbs} />
+  <section class="block" style="padding-top:24px">
+    <div class="wrap">
+      <span class="eyebrow">Agent finder</span>
+      <h1>Find the right AI SEO agent</h1>
+      <p class="lead">Three questions. We match your answers against our top 10 lists and show the three best fits, then other options worth a look.</p>
+
+      <form class="picker" id="picker" onsubmit="return false">
+        <fieldset>
+          <legend><span class="step">1</span> What do you need done?</legend>
+          <div class="choices">
+            {tasks.map((t, i) => <label class="choice"><input type="radio" name="task" value={t.id} checked={i === 0} /><span><Icon name={taskIcon[t.id]} size={18} /> {t.label}</span></label>)}
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend><span class="step">2</span> How do you want it to work?</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="setup" value="" checked /><span>No preference</span></label>
+            {setupGroups.map((g) => <label class="choice" title={g.help}><input type="radio" name="setup" value={g.id} /><span>{g.label}</span></label>)}
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend><span class="step">3</span> What is your budget?</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="budget" value="" checked /><span>Any budget</span></label>
+            <label class="choice"><input type="radio" name="budget" value="100" /><span>Starts under 100/month</span></label>
+            <label class="choice"><input type="radio" name="budget" value="300" /><span>Starts under 300/month</span></label>
+            <label class="choice"><input type="radio" name="budget" value="trial" /><span>Has a free trial</span></label>
+          </div>
+          <p class="muted" style="font-size:.85rem;margin:.6em 0 0">Uses each vendor's lowest published price, in its own currency. Products with no published price only show under "Any budget".</p>
+        </fieldset>
+      </form>
+
+      <div id="results" aria-live="polite">
+        <h2 id="res-title">Best fits</h2>
+        <ol class="pick-results" id="best"></ol>
+        <h2 id="more-title">Other options to consider</h2>
+        <ol class="pick-results small" id="more"></ol>
+        <p id="none" class="muted" hidden>Nothing matches all three answers. Try a wider budget or "No preference" for setup.</p>
+        <p id="seeall"></p>
+      </div>
+
+      <noscript>
+        <p>The finder needs JavaScript. You can browse the full lists instead:</p>
+        <ul>{tasks.map((t) => <li><a href={t.path}>Top 10 AI SEO agents and tools for {t.label}</a></li>)}</ul>
+      </noscript>
+    </div>
+  </section>
+  <script type="application/json" id="picker-data" set:html={JSON.stringify({ rows, tasks })} />
+  <script>
+    const data = JSON.parse(document.getElementById('picker-data')!.textContent!);
+    const form = document.getElementById('picker') as HTMLFormElement;
+    const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+    const card = (r: any) => `<li>
+      <span class="rk">#${r.rank}</span>
+      ${r.logo ? `<span class="mark logo sm"><img src="${r.logo}" alt="" width="28" height="28"></span>` : `<span class="mark sm">${esc(r.name.split(/\s+/).map((w: string) => w[0]).join('').slice(0, 2).toUpperCase())}</span>`}
+      <div><a href="${r.path}"><b>${esc(r.name)}</b></a><br><span class="muted">${esc(r.best_for)} · ${esc(r.mode)} · ${esc(r.price)}</span></div>
+      <span class="fitbox"><b>${r.score}</b>/100</span></li>`;
+    function run() {
+      const f = new FormData(form);
+      const task = f.get('task'), setup = f.get('setup'), budget = f.get('budget');
+      const inTask = data.rows.filter((r: any) => r.task === task);
+      const ok = inTask.filter((r: any) =>
+        (!setup || r.setup === setup) &&
+        (!budget || (budget === 'trial' ? r.trial : r.monthly !== null && r.monthly < Number(budget))));
+      const best = ok.slice(0, 3);
+      const rest = [...ok.slice(3), ...inTask.filter((r: any) => !ok.includes(r))].slice(0, 4);
+      document.getElementById('best')!.innerHTML = best.map(card).join('');
+      document.getElementById('more')!.innerHTML = rest.map(card).join('');
+      document.getElementById('none')!.hidden = best.length > 0;
+      document.getElementById('res-title')!.hidden = best.length === 0;
+      const t = data.tasks.find((x: any) => x.id === task);
+      document.getElementById('seeall')!.innerHTML = `<a class="btn" href="${t.path}">See the full ${esc(t.label)} top 10</a>`;
+      (window as any).dataLayer?.push({ event: 'picker_change', task, setup: setup || 'any', budget: budget || 'any', results: best.length });
+    }
+    form.addEventListener('change', run);
+    run();
+  </script>
+</Base>

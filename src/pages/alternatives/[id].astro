@@ -1,0 +1,84 @@
+---
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Mark from '../../components/Mark.astro';
+import Icon from '../../components/Icon.astro';
+import Faq from '../../components/Faq.astro';
+import { site, fmtDate, clip, lc } from '../../data/site';
+import { type Agent } from '../../data/agents';
+import { rankedAgents, alternativesFor, pairBetween, pairPath } from '../../data/compare';
+import { pricingSummary } from '../../data/pricing';
+import { taskIcon } from '../../data/icons';
+import { breadcrumbs, faqPage, itemList } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return rankedAgents.map((a) => ({ params: { id: a.id }, props: { a } }));
+}
+const { a } = Astro.props as { a: Agent };
+const groups = alternativesFor(a.id);
+const main = groups[0];
+const topAlt = main.others[0];
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Agents', path: '/agents/' }, { name: a.name, path: `/agents/${a.id}/` }, { name: 'Alternatives', path: `/alternatives/${a.id}/` }];
+const faqs = [
+  { q: `What is the best alternative to ${a.name}?`, a: `For ${main.category.lower}, the highest-scoring alternative is ${topAlt.name} (${topAlt.score}/100, #${topAlt.rank}), best for ${lc(topAlt.best_for)}. ${a.name} scores ${main.self.score}/100 (#${main.self.rank}) in the same list.` },
+  ...groups.slice(1).map((g) => ({ q: `What are ${a.name} alternatives for ${g.category.lower}?`, a: g.others.slice(0, 3).map((o) => `${o.name} (${o.score}/100, #${o.rank})`).join(', ') + `. ${a.name} is #${g.self.rank} with ${g.self.score}/100.` })),
+  { q: `Are there cheaper alternatives to ${a.name}?`, a: `${a.name}: ${pricingSummary(a.id)}. Lowest published prices for the top alternatives: ` + main.others.slice(0, 4).map((o) => `${o.name}, ${lc(pricingSummary(o.agent.id))}`).join('; ') + `. Prices are in each vendor's own currency, so check the vendor page before comparing.` },
+];
+const schema = [
+  itemList(`${a.name} alternatives`, main.others.map((o) => ({ name: o.name, path: `/agents/${o.agent.id}/` }))),
+  breadcrumbs(crumbs),
+  faqPage(faqs),
+];
+---
+<Base title={`Best ${a.name} Alternatives (${site.year}), Ranked by Task`} description={clip(`The best ${a.name} alternatives for ${groups.map((g) => g.category.lower).join(' and ')}: ${main.others.slice(0, 3).map((o) => o.name).join(', ')} and more, with scores, pricing and head-to-head comparisons.`)} schema={schema} pageType="alternatives" pageId={`alternatives:${a.id}`} entity={{ id: a.id, name: a.name, type: 'agent' }}>
+  <Crumbs items={crumbs} />
+  <section class="hero" style="padding-top:28px">
+    <div class="wrap profile-head">
+      <Mark name={a.name} website={a.website} size="lg" />
+      <div style="flex:1;min-width:260px">
+        <span class="eyebrow">Alternatives · {groups.map((g) => g.category.short).join(' · ')}</span>
+        <h1 style="font-size:clamp(1.9rem,4vw,3rem)">Best {a.name} alternatives <span class="h1-sub">ranked for {groups.map((g) => g.category.lower).join(' and ')}</span></h1>
+        <div class="answer">
+          <b>Short answer</b>
+          <p>The top-scoring alternative to {a.name} for {main.category.lower} is <a href={`/agents/${topAlt.agent.id}/`}>{topAlt.name}</a> (<b>{topAlt.score}/100</b>), best for {lc(topAlt.best_for)}. {a.name} itself is #{main.self.rank} with {main.self.score}/100.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:36px">
+    <div class="wrap">
+      <div class="disclosure">
+        <span class="when">Reviewed {fmtDate(site.reviewed)}</span>
+        <span>{site.disclosure} <a href="/how-we-rank/">How we score</a>.</span>
+      </div>
+      {groups.map((g) => (
+        <>
+          <h2 class="h-icon" style="margin-top:36px"><Icon name={taskIcon[g.category.id]} size={26} /> {a.name} alternatives for {g.category.lower}</h2>
+          <p class="muted">{a.name} is <b>#{g.self.rank} of 10</b> here with <b>{g.self.score}/100</b>. Every other product in the <a href={g.category.path}>{g.category.lower} top 10</a>:</p>
+          <ol class="alt-rank">
+            {g.others.map((o) => {
+              const pr = pairBetween(a.id, o.agent.id);
+              return (
+                <li>
+                  <span class="rk">{o.rank}</span>
+                  <Mark name={o.name} website={o.agent.website} size="sm" />
+                  <div class="alt-body">
+                    <h3><a href={`/agents/${o.agent.id}/`}>{o.name}</a></h3>
+                    <p>{o.best_for}. <span class="muted">{o.mode} · {pricingSummary(o.agent.id)}</span></p>
+                    <p class="muted" style="font-size:.88rem"><b>Trade-off:</b> {o.tradeoff}</p>
+                    {pr && <a class="vs-link" href={pairPath(pr)}>{a.name} vs {o.agent.name} <Icon name="arrow-right" size={14} /></a>}
+                  </div>
+                  <span class={`fitbox${o.score > g.self.score ? ' win' : ''}`}><b>{o.score}</b>/100</span>
+                </li>
+              );
+            })}
+          </ol>
+        </>
+      ))}
+      <h2 class="h-icon" style="margin-top:40px"><Icon name="circle-help" size={26} /> {a.name} alternatives: FAQ</h2>
+      <Faq faqs={faqs} />
+      <p style="margin-top:24px"><a class="btn" href={`/agents/${a.id}/`}>Back to the {a.name} profile</a> <a class="btn" href="/find-an-agent/">Find an agent for your task</a></p>
+    </div>
+  </section>
+</Base>

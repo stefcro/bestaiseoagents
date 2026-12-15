@@ -18,6 +18,8 @@ export const site = {
 export const nav = [
   { href: '/agents/', label: 'All agents' },
   { href: '/#tasks', label: 'Rankings by task' },
+  { href: '/compare/', label: 'Compare' },
+  { href: '/find-an-agent/', label: 'Find an agent' },
   { href: '/how-we-rank/', label: 'How we score' },
   { href: '/about/', label: 'About' },
 ];

@@ -18,4 +18,5 @@ Astro static site on Vercel (with two serverless form routes). "Best AI SEO Agen
 
 ## Project state (2026-12-15)
 - First build: home, 6 rankings, 16 profiles, directory, method, about, privacy, submit, contact, sitemap, robots, llms.txt, /data/agents.json.
-- Pending: publisher details, GTM ID, Discord/Resend env vars, real vendor logos (initials shown now), comparison and alternatives pages, guides.
+- Built: Top 10 per task, logos at build time, pricing, /compare/ (pairs from top 5 per task, src/data/compare.ts), /alternatives/<id>/, /find-an-agent/ picker.
+- Pending: publisher details, GTM ID, Discord/Resend env vars, guides.

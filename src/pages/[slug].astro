@@ -9,6 +9,7 @@ import Faq from '../components/Faq.astro';
 import { site, fmtDate, clip, lc } from '../data/site';
 import { categories, type Category } from '../data/categories';
 import { itemList, breadcrumbs, faqPage } from '../lib/schema';
+import { pairs, pairPath } from '../data/compare';
 
 export function getStaticPaths() {
   return categories.map((c) => ({ params: { slug: c.slug }, props: { c } }));
@@ -16,8 +17,10 @@ export function getStaticPaths() {
 const { c } = Astro.props as { c: Category };
 const listId = `best_${c.id.replace(/-/g, '_')}`;
 const winner = c.picks[0];
+const runnersUp = c.picks.slice(1, 3).map((p) => p.name + ' (' + p.score + '/100)').join(' and ');
 const crumbs = [{ name: 'Home', path: '/' }, { name: c.short, path: c.path }];
 const others = categories.filter((x) => x.id !== c.id);
+const taskPairs = pairs.filter((p) => p.shared.some((s) => s.category.id === c.id && s.a.rank <= 5 && s.b.rank <= 5));
 const faqs = [
   { q: `What is the best AI SEO agent for ${c.lower}?`, a: `${winner.name} has the highest editorial fit score for ${c.lower} (${winner.score}/100), best for ${lc(winner.best_for)}. ${winner.rationale}` },
   { q: `Which ${c.lower} agent should I choose?`, a: c.picks.slice(0, 5).map((p) => `Choose ${p.name} for ${lc(p.best_for)}.`).join(' ') + ' The full top 10 is above.' },
@@ -40,7 +43,7 @@ const desc = clip(`Top 10 AI SEO agents and tools for ${c.lower}, scored on four
       <span class="eyebrow">Top 10 · {c.short}</span>
       <h1>{c.h1.replace(/ for .*/, ' for ')}<span class="hl">{c.short}</span></h1>
       <p class="lead">{c.intro}</p>
-      <p class="lead" style="font-size:1.02rem"><b>Top fit: {winner.name}</b> ({winner.score}/100), best for {lc(winner.best_for)}. {winner.rationale}</p>
+      <div class="answer"><b>Short answer</b><p>The best AI SEO agent for {c.lower} is <b>{winner.name}</b> ({winner.score}/100), best for {lc(winner.best_for)}. Runners-up: {runnersUp}. {winner.rationale}</p></div>
     </div>
   </section>
 
@@ -146,6 +149,14 @@ const desc = clip(`Top 10 AI SEO agents and tools for ${c.lower}, scored on four
               </article>
             ))}
           </div>
+        </>
+      )}
+
+      {taskPairs.length > 0 && (
+        <>
+          <h2 class="h-icon" style="margin-top:48px"><Icon name="git-compare" size={26} /> Compare the top {c.lower} picks head to head</h2>
+          <ul class="pair-links">{taskPairs.map((p) => <li><a href={pairPath(p)}>{p.a.name} vs {p.b.name}</a></li>)}</ul>
+          <p><a class="btn small" href="/find-an-agent/">Not sure? Use the agent finder <Icon name="arrow-right" size={14} /></a></p>
         </>
       )}
 

@@ -1,0 +1,189 @@
+---
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Mark from '../../components/Mark.astro';
+import Icon from '../../components/Icon.astro';
+import Faq from '../../components/Faq.astro';
+import { site, fmtDate, clip, lc } from '../../data/site';
+import { pairs, pairPath, pairsFor, type Pair } from '../../data/compare';
+import { placementsFor } from '../../data/categories';
+import { pricingFor, pricingSummary, pricingChecked } from '../../data/pricing';
+import { taskIcon, modeIcon } from '../../data/icons';
+import { breadcrumbs, faqPage } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return pairs.map((p) => ({ params: { slug: p.slug }, props: { pair: p } }));
+}
+const { pair } = Astro.props as { pair: Pair };
+const { a, b, shared } = pair;
+const name = `${a.name} vs ${b.name}`;
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Compare', path: '/compare/' }, { name, path: pairPath(pair) }];
+const mult = { A: 8, B: 6, C: 4, D: 2 } as const;
+const pa = pricingFor(a.id), pb = pricingFor(b.id);
+const onlyA = placementsFor(a.id).filter((p) => !shared.some((s) => s.category.id === p.category.id));
+const onlyB = placementsFor(b.id).filter((p) => !shared.some((s) => s.category.id === p.category.id));
+
+function verdictFor(s: Pair['shared'][number]) {
+  const t = s.category.lower;
+  if (s.a.score === s.b.score) return `For ${t}, ${a.name} and ${b.name} tie at ${s.a.score}/100. ${s.a.rank < s.b.rank ? a.name : b.name} ranks higher on our tie-break.`;
+  const [w, l, ws, ls] = s.a.score > s.b.score ? [a, b, s.a, s.b] : [b, a, s.b, s.a];
+  return `For ${t}, ${w.name} scores ${ws.score}/100 (#${ws.rank}) and ${l.name} scores ${ls.score}/100 (#${ls.rank}).`;
+}
+const verdict = shared.map(verdictFor).join(' ');
+
+// Other options: the best-ranked products in the shared tasks that are not in this pair.
+const otherOpts = new Map<string, { name: string; id: string; score: number; rank: number; task: string; path: string; best_for: string; website: string }>();
+for (const s of shared) for (const p of s.category.picks) {
+  if (p.agent.id === a.id || p.agent.id === b.id || otherOpts.has(p.agent.id)) continue;
+  if (otherOpts.size >= 6) break;
+  if (p.rank <= 5) otherOpts.set(p.agent.id, { name: p.name, id: p.agent.id, score: p.score, rank: p.rank, task: s.category.short, path: s.category.path, best_for: p.best_for, website: p.agent.website });
+}
+const others = [...otherOpts.values()];
+const morePairs = [...pairsFor(a.id), ...pairsFor(b.id)].filter((p) => p.slug !== pair.slug).slice(0, 8);
+
+const faqs = [
+  ...shared.map((s) => ({
+    q: `Is ${a.name} or ${b.name} better for ${s.category.lower}?`,
+    a: `${verdictFor(s)} Choose ${a.name} for ${lc(s.a.best_for)}. Choose ${b.name} for ${lc(s.b.best_for)}. Scores are editorial fit out of 100 for this task only, based on vendor documentation reviewed ${fmtDate(site.reviewed)}.`,
+  })),
+  { q: `How much do ${a.name} and ${b.name} cost?`, a: `${a.name}: ${pricingSummary(a.id)}${pa?.trial ? ` (${pa.trial})` : ''}. ${b.name}: ${pricingSummary(b.id)}${pb?.trial ? ` (${pb.trial})` : ''}. Prices are copied from each vendor's pricing page on ${fmtDate(pricingChecked)}, in the vendor's own currency.` },
+  { q: `How do ${a.name} and ${b.name} work?`, a: `${a.name} is a ${lc(a.mode)}. ${b.name} is a ${lc(b.mode)}. A connected workflow needs a separate AI assistant that uses the tool through MCP.` },
+  ...(others.length ? [{ q: `What are other options besides ${a.name} and ${b.name}?`, a: others.slice(0, 3).map((o) => `${o.name} (#${o.rank} for ${lc(o.task)}, ${o.score}/100), best for ${lc(o.best_for)}`).join('; ') + '.' }] : []),
+];
+const schema = [
+  { '@type': 'WebPage', name, url: site.url + pairPath(pair), dateModified: site.reviewed, isPartOf: { '@id': `${site.url}/#website` },
+    about: [a, b].map((x) => ({ '@type': 'SoftwareApplication', name: x.name, url: x.website, applicationCategory: 'BusinessApplication' })) },
+  breadcrumbs(crumbs),
+  faqPage(faqs),
+];
+const desc = clip(`${name} compared: ${shared.map((s) => `${s.category.lower} ${s.a.score} vs ${s.b.score}/100`).join(', ')}. Pricing, setup, best fit and other options, with vendor sources.`);
+const row = (label: string, x: string, y: string) => ({ label, x, y });
+const rows = [
+  row('Vendor', a.vendor, b.vendor),
+  row('How it works', a.mode, b.mode),
+  row('Best for', a.bestFor, b.bestFor),
+  row('Lowest published price', pricingSummary(a.id), pricingSummary(b.id)),
+  row('Free trial', pa?.trial ?? 'None published', pb?.trial ?? 'None published'),
+];
+---
+<Base title={`${name} (${site.year}): Which AI SEO Tool Fits?`} description={desc} schema={schema} pageType="compare" pageId={`compare:${pair.slug}`}>
+  <Crumbs items={crumbs} />
+  <section class="hero" style="padding-top:28px">
+    <div class="wrap">
+      <div class="vs-head">
+        <Mark name={a.name} website={a.website} size="lg" />
+        <span class="vs">vs</span>
+        <Mark name={b.name} website={b.website} size="lg" />
+      </div>
+      <span class="eyebrow">Head to head · {shared.map((s) => s.category.short).join(' · ')}</span>
+      <h1 style="font-size:clamp(1.9rem,4vw,3rem)">{name} <span class="h1-sub">compared for {shared.map((s) => s.category.lower).join(' and ')}</span></h1>
+      <div class="answer">
+        <b>Short answer</b>
+        <p>{verdict} Pick {a.name} for {lc(shared[0].a.best_for)}. Pick {b.name} for {lc(shared[0].b.best_for)}.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:36px">
+    <div class="wrap">
+      <div class="disclosure">
+        <span class="when">Reviewed {fmtDate(site.reviewed)}</span>
+        <span>{site.disclosure} <a href="/how-we-rank/">How we score</a>.</span>
+      </div>
+
+      <h2 class="h-icon" style="margin-top:32px"><Icon name="table" size={26} /> {name} at a glance</h2>
+      <div class="table-wrap vs-table">
+        <table>
+          <caption>Facts from each vendor's documentation and pricing page, checked {fmtDate(pricingChecked)}.</caption>
+          <thead><tr><th scope="col"></th><th scope="col"><a href={`/agents/${a.id}/`}>{a.name}</a></th><th scope="col"><a href={`/agents/${b.id}/`}>{b.name}</a></th></tr></thead>
+          <tbody>
+            {shared.map((s) => (
+              <tr><th scope="row">{s.category.short} fit</th>
+                <td><span class={`fitbox${s.a.score >= s.b.score ? ' win' : ''}`}><b>{s.a.score}</b>/100</span> <span class="muted">#{s.a.rank} of 10</span></td>
+                <td><span class={`fitbox${s.b.score >= s.a.score ? ' win' : ''}`}><b>{s.b.score}</b>/100</span> <span class="muted">#{s.b.rank} of 10</span></td></tr>
+            ))}
+            {onlyA.map((p) => <tr><th scope="row">{p.category.short} fit</th><td><span class="fitbox"><b>{p.pick.score}</b>/100</span> <span class="muted">#{p.pick.rank}</span></td><td class="muted">Not in the top 10</td></tr>)}
+            {onlyB.map((p) => <tr><th scope="row">{p.category.short} fit</th><td class="muted">Not in the top 10</td><td><span class="fitbox"><b>{p.pick.score}</b>/100</span> <span class="muted">#{p.pick.rank}</span></td></tr>)}
+            {rows.map((r) => <tr><th scope="row">{r.label}</th><td>{r.x}</td><td>{r.y}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+
+      {shared.map((s) => (
+        <>
+          <h2 class="h-icon" style="margin-top:40px"><Icon name={taskIcon[s.category.id]} size={26} /> {name} for {s.category.lower}</h2>
+          <p>{verdictFor(s)}</p>
+          <div class="table-wrap score-table">
+            <table>
+              <caption>Criterion scores (0 to 5) and weighted points for <a href={s.category.path}>{s.category.lower}</a>.</caption>
+              <thead><tr><th scope="col">Criterion</th><th scope="col">Weight</th><th scope="col">{a.name}</th><th scope="col">{b.name}</th></tr></thead>
+              <tbody>
+                {s.category.criteria.map((k) => (
+                  <tr><th scope="row">{k.label}<br /><span class="muted" style="font-weight:400;font-size:.85rem">{k.question}</span></th><td>{k.weight}%</td>
+                    <td>{s.a.scores[k.key]}/5 <span class="muted">· {s.a.scores[k.key] * mult[k.key]} pts</span></td>
+                    <td>{s.b.scores[k.key]}/5 <span class="muted">· {s.b.scores[k.key] * mult[k.key]} pts</span></td></tr>
+                ))}
+                <tr class="total"><th scope="row">Editorial fit</th><td>100%</td><td><b>{s.a.score}/100</b></td><td><b>{s.b.score}/100</b></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="fit-grid">
+            <div class="fit-box good">
+              <h3 class="h-icon"><Icon name="circle-check" size={20} /> Choose {a.name} if</h3>
+              <p>You need {lc(s.a.best_for)}. {s.a.rationale}</p>
+              <p class="muted"><b>Trade-off:</b> {s.a.tradeoff}</p>
+            </div>
+            <div class="fit-box good">
+              <h3 class="h-icon"><Icon name="circle-check" size={20} /> Choose {b.name} if</h3>
+              <p>You need {lc(s.b.best_for)}. {s.b.rationale}</p>
+              <p class="muted"><b>Trade-off:</b> {s.b.tradeoff}</p>
+            </div>
+          </div>
+        </>
+      ))}
+
+      <h2 class="h-icon" style="margin-top:40px"><Icon name="tag" size={26} /> {name} pricing</h2>
+      <div class="fit-grid">
+        {[[a, pa], [b, pb]].map(([x, p]: any) => (
+          <div class="fit-box">
+            <h3 style="margin-top:0">{x.name}</h3>
+            {p ? (
+              <>
+                <ul>{p.plans.map((pl: any) => <li><b>{pl.name}:</b> {pl.price}{pl.note && <span class="muted"> ({pl.note})</span>}</li>)}</ul>
+                {p.trial && <p class="muted">{p.trial}</p>}
+                <p class="muted" style="font-size:.88rem">Source: <a href={p.url} rel="noopener nofollow" target="_blank">{p.title}</a>, checked {fmtDate(pricingChecked)}.</p>
+              </>
+            ) : <p>Not published.</p>}
+          </div>
+        ))}
+      </div>
+
+      {others.length > 0 && (
+        <>
+          <h2 class="h-icon" style="margin-top:40px"><Icon name="compass" size={26} /> Other options to consider</h2>
+          <p class="muted">Neither one a fit? These products also rank in the top 5 for the same {shared.length > 1 ? 'tasks' : 'task'}.</p>
+          <ul class="alt-list">
+            {others.map((o) => (
+              <li>
+                <Mark name={o.name} website={o.website} size="sm" />
+                <span><a href={`/agents/${o.id}/`}>{o.name}</a> <span class="muted">· #{o.rank} in <a href={o.path}>{o.task}</a> · {o.best_for}</span></span>
+                <span class="fitbox"><b>{o.score}</b>/100</span>
+              </li>
+            ))}
+          </ul>
+          <p><a href={`/alternatives/${a.id}/`}>All {a.name} alternatives</a> · <a href={`/alternatives/${b.id}/`}>All {b.name} alternatives</a></p>
+        </>
+      )}
+
+      <h2 class="h-icon" style="margin-top:40px"><Icon name="circle-help" size={26} /> {name}: FAQ</h2>
+      <Faq faqs={faqs} />
+
+      {morePairs.length > 0 && (
+        <>
+          <h2 style="margin-top:40px">More comparisons</h2>
+          <ul class="pair-links">{morePairs.map((p) => <li><a href={pairPath(p)}>{p.a.name} vs {p.b.name}</a></li>)}</ul>
+        </>
+      )}
+    </div>
+  </section>
+</Base>
