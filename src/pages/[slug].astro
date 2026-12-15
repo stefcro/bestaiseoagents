@@ -4,6 +4,7 @@ import Crumbs from '../components/Crumbs.astro';
 import Sources from '../components/Sources.astro';
 import Mark from '../components/Mark.astro';
 import Icon from '../components/Icon.astro';
+import PairCard from '../components/PairCard.astro';
 import { taskIcon, modeIcon } from '../data/icons';
 import Faq from '../components/Faq.astro';
 import { site, fmtDate, clip, lc } from '../data/site';
@@ -20,7 +21,7 @@ const winner = c.picks[0];
 const runnersUp = c.picks.slice(1, 3).map((p) => p.name + ' (' + p.score + '/100)').join(' and ');
 const crumbs = [{ name: 'Home', path: '/' }, { name: c.short, path: c.path }];
 const others = categories.filter((x) => x.id !== c.id);
-const taskPairs = pairs.filter((p) => p.shared.some((s) => s.category.id === c.id && s.a.rank <= 5 && s.b.rank <= 5));
+const taskPairs = pairs.filter((p) => p.shared.some((s) => s.category.id === c.id && s.a.rank <= 5 && s.b.rank <= 5)).sort((x, y) => { const r = (p: any) => { const s = p.shared.find((z: any) => z.category.id === c.id); return s.a.rank + s.b.rank * 1.01; }; return r(x) - r(y); });
 const faqs = [
   { q: `What is the best AI SEO agent for ${c.lower}?`, a: `${winner.name} has the highest editorial fit score for ${c.lower} (${winner.score}/100), best for ${lc(winner.best_for)}. ${winner.rationale}` },
   { q: `Which ${c.lower} agent should I choose?`, a: c.picks.slice(0, 5).map((p) => `Choose ${p.name} for ${lc(p.best_for)}.`).join(' ') + ' The full top 10 is above.' },
@@ -155,7 +156,8 @@ const desc = clip(`Top 10 AI SEO agents and tools for ${c.lower}, scored on four
       {taskPairs.length > 0 && (
         <>
           <h2 class="h-icon" style="margin-top:48px"><Icon name="git-compare" size={26} /> Compare the top {c.lower} picks head to head</h2>
-          <ul class="pair-links">{taskPairs.map((p) => <li><a href={pairPath(p)}>{p.a.name} vs {p.b.name}</a></li>)}</ul>
+          <div class="pair-grid">{taskPairs.slice(0, 6).map((p) => <PairCard pair={p} task={c.id} />)}</div>
+          <p><a href="/compare/">All comparisons</a></p>
           <p><a class="btn small" href="/find-an-agent/">Not sure? Use the agent finder <Icon name="arrow-right" size={14} /></a></p>
         </>
       )}

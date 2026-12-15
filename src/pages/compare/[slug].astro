@@ -4,6 +4,7 @@ import Crumbs from '../../components/Crumbs.astro';
 import Mark from '../../components/Mark.astro';
 import Icon from '../../components/Icon.astro';
 import Faq from '../../components/Faq.astro';
+import PairCard from '../../components/PairCard.astro';
 import { site, fmtDate, clip, lc } from '../../data/site';
 import { pairs, pairPath, pairsFor, type Pair } from '../../data/compare';
 import { placementsFor } from '../../data/categories';
@@ -39,7 +40,8 @@ for (const s of shared) for (const p of s.category.picks) {
   if (p.rank <= 5) otherOpts.set(p.agent.id, { name: p.name, id: p.agent.id, score: p.score, rank: p.rank, task: s.category.short, path: s.category.path, best_for: p.best_for, website: p.agent.website });
 }
 const others = [...otherOpts.values()];
-const morePairs = [...pairsFor(a.id), ...pairsFor(b.id)].filter((p) => p.slug !== pair.slug).slice(0, 8);
+const simA = pairsFor(a.id).filter((p) => p.slug !== pair.slug).slice(0, 6);
+const simB = pairsFor(b.id).filter((p) => p.slug !== pair.slug && !simA.includes(p)).slice(0, 6);
 
 const faqs = [
   ...shared.map((s) => ({
@@ -158,9 +160,20 @@ const rows = [
         ))}
       </div>
 
+      {[[a, simA], [b, simB]].map(([x, list]: any) => list.length > 0 && (
+        <>
+          <h2 class="h-icon" style="margin-top:40px"><Icon name="git-compare" size={26} /> Similar {x.name} comparisons</h2>
+          <div class="pair-grid">{list.map((p: any) => <PairCard pair={p} />)}</div>
+        </>
+      ))}
+
       {others.length > 0 && (
         <>
           <h2 class="h-icon" style="margin-top:40px"><Icon name="compass" size={26} /> Other options to consider</h2>
+          <div class="alt-links">
+            <a class="btn small" href={`/alternatives/${a.id}/`}><Mark name={a.name} website={a.website} size="sm" /> All {a.name} alternatives <Icon name="arrow-right" size={14} /></a>
+            <a class="btn small" href={`/alternatives/${b.id}/`}><Mark name={b.name} website={b.website} size="sm" /> All {b.name} alternatives <Icon name="arrow-right" size={14} /></a>
+          </div>
           <p class="muted">Neither one a fit? These products also rank in the top 5 for the same {shared.length > 1 ? 'tasks' : 'task'}.</p>
           <ul class="alt-list">
             {others.map((o) => (
@@ -171,19 +184,12 @@ const rows = [
               </li>
             ))}
           </ul>
-          <p><a href={`/alternatives/${a.id}/`}>All {a.name} alternatives</a> · <a href={`/alternatives/${b.id}/`}>All {b.name} alternatives</a></p>
         </>
       )}
 
       <h2 class="h-icon" style="margin-top:40px"><Icon name="circle-help" size={26} /> {name}: FAQ</h2>
       <Faq faqs={faqs} />
 
-      {morePairs.length > 0 && (
-        <>
-          <h2 style="margin-top:40px">More comparisons</h2>
-          <ul class="pair-links">{morePairs.map((p) => <li><a href={pairPath(p)}>{p.a.name} vs {p.b.name}</a></li>)}</ul>
-        </>
-      )}
     </div>
   </section>
 </Base>

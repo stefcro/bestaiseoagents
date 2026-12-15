@@ -2,13 +2,15 @@
 import Base from '../../layouts/Base.astro';
 import Crumbs from '../../components/Crumbs.astro';
 import Icon from '../../components/Icon.astro';
+import PairCard from '../../components/PairCard.astro';
 import { site } from '../../data/site';
 import { categories } from '../../data/categories';
 import { pairs, pairPath } from '../../data/compare';
 import { taskIcon } from '../../data/icons';
 import { breadcrumbs, itemList } from '../../lib/schema';
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Compare', path: '/compare/' }];
-const byTask = categories.map((c) => ({ c, list: pairs.filter((p) => p.shared.some((s) => s.category.id === c.id && s.a.rank <= 5 && s.b.rank <= 5)) }));
+const rankSum = (p: any, id: string) => { const s = p.shared.find((x: any) => x.category.id === id); return s.a.rank + s.b.rank * 1.01; };
+const byTask = categories.map((c) => ({ c, list: pairs.filter((p) => p.shared.some((s) => s.category.id === c.id && s.a.rank <= 5 && s.b.rank <= 5)).sort((x, y) => rankSum(x, c.id) - rankSum(y, c.id)) }));
 ---
 <Base title={`Compare AI SEO Agents Head to Head (${site.year})`} description={`${pairs.length} side-by-side comparisons of AI SEO agents and tools: task scores, pricing, setup and who each one fits, with other options to consider.`} schema={[itemList('AI SEO agent comparisons', pairs.map((p) => ({ name: `${p.a.name} vs ${p.b.name}`, path: pairPath(p) }))), breadcrumbs(crumbs)]} pageType="compare_hub" pageId="compare:hub">
   <Crumbs items={crumbs} />
@@ -17,14 +19,14 @@ const byTask = categories.map((c) => ({ c, list: pairs.filter((p) => p.shared.so
       <span class="eyebrow">Head to head</span>
       <h1>Compare AI SEO agents</h1>
       <p class="lead">{pairs.length} comparisons between products that rank in the top 5 of the same task. Each one shows both scores, pricing and setup side by side, then suggests other options. Not sure where to start? Try the <a href="/find-an-agent/">agent finder</a>.</p>
-      <div class="podiums">
-        {byTask.map(({ c, list }) => (
-          <article class="podium">
-            <header><span class="task-icon sm"><Icon name={taskIcon[c.id]} size={16} /></span><h2 class="podium-h"><a href={c.path}>{c.short}</a></h2></header>
-            <ul class="pair-list">{list.map((p) => <li><a href={pairPath(p)}>{p.a.name} <span class="muted">vs</span> {p.b.name}</a></li>)}</ul>
-          </article>
-        ))}
-      </div>
+      <nav class="jump" aria-label="Jump to task">{byTask.map(({ c }) => <a href={`#${c.id}`}><Icon name={taskIcon[c.id]} size={15} /> {c.short}</a>)}</nav>
+      {byTask.map(({ c, list }) => (
+        <section class="pair-section" id={c.id}>
+          <h2 class="h-icon"><span class="task-icon sm"><Icon name={taskIcon[c.id]} size={16} /></span> {c.short} comparisons</h2>
+          <div class="pair-grid">{list.map((p) => <PairCard pair={p} task={c.id} />)}</div>
+          <p class="muted" style="font-size:.9rem;margin-top:10px">Scores are editorial fit out of 100 for {c.lower}. <a href={c.path}>See the full top 10</a>.</p>
+        </section>
+      ))}
     </div>
   </section>
 </Base>

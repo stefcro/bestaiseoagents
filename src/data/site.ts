@@ -16,12 +16,9 @@ export const site = {
 };
 
 export const nav = [
-  { href: '/agents/', label: 'All agents' },
-  { href: '/#tasks', label: 'Rankings by task' },
+  { href: '/#tasks', label: 'Rankings' },
   { href: '/compare/', label: 'Compare' },
-  { href: '/find-an-agent/', label: 'Find an agent' },
-  { href: '/how-we-rank/', label: 'How we score' },
-  { href: '/about/', label: 'About' },
+  { href: '/agents/', label: 'All agents' },
 ];
 
 export function fmtDate(iso: string) {

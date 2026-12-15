@@ -5,6 +5,7 @@ import Mark from '../../components/Mark.astro';
 import Icon from '../../components/Icon.astro';
 import Faq from '../../components/Faq.astro';
 import AgentCard from '../../components/AgentCard.astro';
+import PairCard from '../../components/PairCard.astro';
 import { site, fmtDate, clip, lc } from '../../data/site';
 import { agents, type Agent } from '../../data/agents';
 import { placementsFor, alsoFor } from '../../data/categories';
@@ -150,7 +151,7 @@ const title = a.name.length > 24 ? `${a.name}: Review and Pricing (${site.year})
           </div>
 
           <h2 id="alternatives" class="h-icon"><Icon name="scale" size={24} /> {a.name} alternatives</h2>
-          <p class="muted">Products scored close to {a.name} in the same task lists.</p>
+          <p class="muted">Products scored close to {a.name} in the same task lists. <a href={`/alternatives/${a.id}/`}><b>See all {a.name} alternatives</b></a>.</p>
           <ul class="alt-list">
             {alternatives.map((x) => (
               <li>
@@ -160,10 +161,9 @@ const title = a.name.length > 24 ? `${a.name}: Review and Pricing (${site.year})
               </li>
             ))}
           </ul>
-          <p><a class="btn small" href={`/alternatives/${a.id}/`}>See all {a.name} alternatives <Icon name="arrow-right" size={14} /></a></p>
           {vsPairs.length > 0 && (<>
             <h2 id="compare" class="h-icon"><Icon name="git-compare" size={24} /> Compare {a.name}</h2>
-            <ul class="pair-links">{vsPairs.map((p) => { const o = p.a.id === a.id ? p.b : p.a; return <li><a href={pairPath(p)}>{a.name} vs {o.name}</a></li>; })}</ul>
+            <div class="pair-grid">{vsPairs.map((p) => <PairCard pair={p} />)}</div>
           </>)}
         </>)}
         {also.length > 0 && (<>

@@ -1,0 +1,21 @@
+---
+// One head-to-head comparison as a card: both logos, names and the score in the given task.
+import Mark from './Mark.astro';
+import { pairPath, type Pair } from '../data/compare';
+const { pair, task } = Astro.props as { pair: Pair; task?: string };
+const s = pair.shared.find((x) => x.category.id === task) ?? pair.shared[0];
+---
+<a class="pair-card" href={pairPath(pair)}>
+  <span class="pc-side">
+    <Mark name={pair.a.name} website={pair.a.website} />
+    <span class="pc-name">{pair.a.name}</span>
+    <span class="fitbox"><b>{s.a.score}</b>/100</span>
+  </span>
+  <span class="pc-vs">vs</span>
+  <span class="pc-side">
+    <Mark name={pair.b.name} website={pair.b.website} />
+    <span class="pc-name">{pair.b.name}</span>
+    <span class="fitbox"><b>{s.b.score}</b>/100</span>
+  </span>
+  <span class="pc-task">{s.category.short}</span>
+</a>
