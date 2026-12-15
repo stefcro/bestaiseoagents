@@ -63,11 +63,11 @@ const ld = JSON.stringify(graph(...schema)).replace(/</g, '\\u003c');
     <div class="wrap">
       <div class="foot-grid">
         <div>
-          <h2>Rankings by task</h2>
+          <p class="foot-h">Rankings by task</p>
           <ul>{categories.map((c) => <li><a href={c.path}>Top 10 for {c.lower}</a></li>)}</ul>
         </div>
         <div>
-          <h2>Directory</h2>
+          <p class="foot-h">Directory</p>
           <ul>
             <li><a href="/agents/">All AI SEO agents</a></li>
             <li><a href="/submit/">Submit an agent</a></li>
@@ -76,7 +76,7 @@ const ld = JSON.stringify(graph(...schema)).replace(/</g, '\\u003c');
           </ul>
         </div>
         <div>
-          <h2>Research</h2>
+          <p class="foot-h">Research</p>
           <ul>
             <li><a href="/how-we-rank/">How we score</a></li>
             <li><a href="/about/">About and disclosures</a></li>

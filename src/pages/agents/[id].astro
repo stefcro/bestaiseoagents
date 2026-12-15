@@ -66,7 +66,7 @@ const title = a.name.length > 24 ? `${a.name}: Review and Pricing (${site.year})
       <Mark name={a.name} website={a.website} size="lg" />
       <div style="flex:1;min-width:260px">
         <span class="eyebrow eyebrow-icon"><Icon name={modeIcon(a.mode)} size={15} /> {a.vendor} · {a.mode}</span>
-        <h1 style="font-size:clamp(1.9rem,4vw,3rem)">{a.name}</h1>
+        <h1 style="font-size:clamp(1.9rem,4vw,3rem)">{a.name} <span class="h1-sub">review: pricing, features and fit</span></h1>
         <p class="lead">{a.bestFor}.</p>
         {best && (
           <p class="rankline"><Icon name="trophy" size={18} /> <b>#{best.pick.rank} of {best.category.picks.length}</b> for <a href={best.category.path}>{best.category.lower}</a> · <b>{best.pick.score}/100</b> editorial fit{places.length > 1 && <span class="muted"> · ranked in {places.length} tasks</span>}</p>
@@ -88,10 +88,10 @@ const title = a.name.length > 24 ? `${a.name}: Review and Pricing (${site.year})
   <section class="block">
     <div class="wrap layout">
       <div class="prose">
-        <h2 id="overview" class="h-icon" style="margin-top:0"><Icon name="info" size={24} /> Overview</h2>
+        <h2 id="overview" class="h-icon" style="margin-top:0"><Icon name="info" size={24} /> What is {a.name}?</h2>
         <p>{a.summary}</p>
 
-        <h2 id="features" class="h-icon"><Icon name="list-checks" size={24} /> What it does</h2>
+        <h2 id="features" class="h-icon"><Icon name="list-checks" size={24} /> {a.name} features</h2>
         <ul class="facts">{a.capabilities.map((f) => <li>{f.text} {f.status === 'unverified' ? <span class="status warn">Not yet confirmed</span> : <span class="status">Verified</span>}{f.sources.map((s) => <a class="ref" href={`#src-${refNo(s)}`}>[{refNo(s)}]</a>)}</li>)}</ul>
 
         <h2 id="controls" class="h-icon"><Icon name="shield-check" size={24} /> Review and approval controls</h2>
@@ -100,7 +100,7 @@ const title = a.name.length > 24 ? `${a.name}: Review and Pricing (${site.year})
         <h2 id="needs" class="h-icon"><Icon name="key-round" size={24} /> What you need</h2>
         <ul class="facts">{a.requirements.map((f) => <li>{f.text}{f.sources.map((s) => <a class="ref" href={`#src-${refNo(s)}`}>[{refNo(s)}]</a>)}</li>)}</ul>
 
-        <h2 id="pricing" class="h-icon"><Icon name="tag" size={24} /> Pricing</h2>
+        <h2 id="pricing" class="h-icon"><Icon name="tag" size={24} /> {a.name} pricing</h2>
         {price ? (
           <>
             <div class="table-wrap price-table">
@@ -147,7 +147,7 @@ const title = a.name.length > 24 ? `${a.name}: Review and Pricing (${site.year})
             </div>
           </div>
 
-          <h2 id="alternatives" class="h-icon"><Icon name="scale" size={24} /> Alternatives</h2>
+          <h2 id="alternatives" class="h-icon"><Icon name="scale" size={24} /> {a.name} alternatives</h2>
           <p class="muted">Products scored close to {a.name} in the same task lists.</p>
           <ul class="alt-list">
             {alternatives.map((x) => (
@@ -164,7 +164,7 @@ const title = a.name.length > 24 ? `${a.name}: Review and Pricing (${site.year})
           <ul>{also.map((c) => <li><a href={c.path}>{c.h1}</a></li>)}</ul>
         </>)}
 
-        <h2 id="faq" class="h-icon"><Icon name="circle-help" size={24} /> FAQ</h2>
+        <h2 id="faq" class="h-icon"><Icon name="circle-help" size={24} /> {a.name} FAQ</h2>
         <Faq faqs={faqs} />
 
         <h2 id="sources" class="h-icon"><Icon name="book-open" size={24} /> Sources</h2>
@@ -197,7 +197,7 @@ const title = a.name.length > 24 ? `${a.name}: Review and Pricing (${site.year})
   {fallbackRelated.length > 0 && (
     <section class="block alt">
       <div class="wrap">
-        <h2>Similar products</h2>
+        <h2>Similar AI SEO tools to {a.name}</h2>
         <div class="grid">{fallbackRelated.map((r, i) => <AgentCard agent={r} list={`profile_alternatives:${a.id}`} position={i + 1} />)}</div>
       </div>
     </section>

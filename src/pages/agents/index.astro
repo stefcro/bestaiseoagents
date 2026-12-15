@@ -25,6 +25,7 @@ const crumbs = [{ name: 'Home', path: '/' }, { name: 'Agents', path: '/agents/' 
         <label for="mode">Mode<select id="mode"><option value="">All modes</option>{modes.map((m) => <option value={m}>{m}</option>)}</select></label>
         <span id="count" class="muted" aria-live="polite" style="font-family:var(--mono);font-size:.85rem">{agents.length} agents</span>
       </div>
+      <h2 class="dir-h2">Every AI SEO agent and tool we profile</h2>
       <div class="grid">{sorted.map((a, i) => <AgentCard agent={a} list="agent_directory" position={i + 1} />)}</div>
       <p id="empty" hidden>No agents match. Try another task or <a href="/#tasks">browse the rankings</a>.</p>
     </div>

@@ -38,7 +38,7 @@ const desc = clip(`Top 10 AI SEO agents and tools for ${c.lower}, scored on four
     <div class="wrap">
       <span class="task-icon"><Icon name={taskIcon[c.id]} size={24} /></span>
       <span class="eyebrow">Top 10 · {c.short}</span>
-      <h1>{c.h1.replace(/ for .*/, ' for ')}<span class="hl">{c.lower}</span></h1>
+      <h1>{c.h1.replace(/ for .*/, ' for ')}<span class="hl">{c.short}</span></h1>
       <p class="lead">{c.intro}</p>
       <p class="lead" style="font-size:1.02rem"><b>Top fit: {winner.name}</b> ({winner.score}/100), best for {lc(winner.best_for)}. {winner.rationale}</p>
     </div>
@@ -63,7 +63,8 @@ const desc = clip(`Top 10 AI SEO agents and tools for ${c.lower}, scored on four
         ))}
       </div>
 
-      <div class="table-wrap" style="margin-top:28px">
+      <h2 class="h-icon" style="margin-top:40px"><Icon name="table" size={26} /> Top 10 AI SEO agents for {c.lower} compared</h2>
+      <div class="table-wrap" style="margin-top:16px">
         <table class="ranked">
           <caption>{c.short}: the top 10 compared. Scores are editorial fit out of 100 for this task only.</caption>
           <thead><tr><th scope="col">Rank</th><th scope="col">Product</th><th scope="col">Mode</th><th scope="col">Best for</th><th scope="col">Criteria (0–5)</th><th scope="col">Editorial fit</th></tr></thead>
@@ -92,7 +93,7 @@ const desc = clip(`Top 10 AI SEO agents and tools for ${c.lower}, scored on four
         </dl>
       </details>
 
-      <h2 class="h-icon" style="margin-top:40px"><Icon name="list-ordered" size={26} /> The top 10, one by one</h2>
+      <h2 class="h-icon" style="margin-top:40px"><Icon name="list-ordered" size={26} /> The top 10 reviewed, one by one</h2>
       {c.picks.map((p) => (
         <article class={`pick ${p.rank === 1 ? 'winner' : ''}`} data-item={p.agent.id} data-name={p.name} data-list={`${listId}_reasons`} data-position={p.rank} data-rank={p.rank} data-mode={p.mode} data-cats={c.id}>
           <div class="pos">#{p.rank}</div>
@@ -100,7 +101,7 @@ const desc = clip(`Top 10 AI SEO agents and tools for ${c.lower}, scored on four
             {p.rank === 1 && <span class="winner-tag tag-icon"><Icon name="trophy" size={13} /> Top fit for {c.lower}</span>}
             <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
               <Mark name={p.name} website={p.agent.website} />
-              <h3 style="margin:0;flex:1;min-width:180px"><a href={`/agents/${p.agent.id}/`} data-click="name">{p.name}</a></h3>
+              <h3 style="margin:0;flex:1;min-width:180px"><a href={`/agents/${p.agent.id}/`} data-click="name"><span class="sr-only">#{p.rank}. </span>{p.name}</a></h3>
               <span class="fit-badge"><b>{p.score}</b>/100 <small>editorial fit</small></span>
             </div>
             <dl>
@@ -148,10 +149,10 @@ const desc = clip(`Top 10 AI SEO agents and tools for ${c.lower}, scored on four
         </>
       )}
 
-      <h2 style="margin-top:48px">Other tasks</h2>
+      <h2 style="margin-top:48px">AI SEO agent rankings for other tasks</h2>
       <ul>{others.map((o) => <li><a href={o.path}>Best AI SEO agents for {o.lower}</a> · top fit: {o.picks[0].name}</li>)}</ul>
 
-      <h2 style="margin-top:40px">FAQ</h2>
+      <h2 style="margin-top:40px">AI agents for {c.lower}: FAQ</h2>
       <Faq faqs={faqs} />
     </div>
   </section>

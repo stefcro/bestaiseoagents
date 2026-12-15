@@ -182,7 +182,7 @@ th[scope=row] { font-family: var(--font); font-size: 1rem; text-transform: none;
 .site-footer { margin-top: 64px; background: var(--ink); color: #dfe5f2; padding: 48px 0 28px; border-top: 8px solid; border-image: repeating-linear-gradient(90deg, var(--hl) 0 24px, var(--accent) 24px 48px) 8; }
 .site-footer a { color: #fff; }
 .foot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 28px; }
-.site-footer h2 { font-size: 1rem; color: var(--hl); font-family: var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+.site-footer .foot-h { margin: 0 0 .6em; font-weight: 700; font-size: 1rem; color: var(--hl); font-family: var(--mono); text-transform: uppercase; letter-spacing: .06em; }
 .site-footer ul { list-style: none; padding: 0; margin: 0; }
 .site-footer li { margin-bottom: 6px; font-size: .92rem; }
 .foot-note { margin-top: 32px; font-size: .82rem; color: #aab4cc; border-top: 1px solid #26314f; padding-top: 18px; }
@@ -307,3 +307,5 @@ td.fit .bar i { display: block; height: 100%; background: var(--accent); }
 .podium-note { margin-top: 18px; font-size: .9rem; }
 .live-score { flex: none; font-size: .78rem; color: var(--muted); background: var(--accent-soft); border: 1.5px solid var(--accent); border-radius: 8px; padding: 3px 8px; line-height: 1.2; white-space: nowrap; }
 .live-score b { font-family: var(--display); font-size: 1rem; font-weight: 850; color: var(--accent); }
+.h1-sub { display: block; font-size: .42em; font-family: var(--body, inherit); font-weight: 600; color: var(--muted); letter-spacing: 0; margin-top: .35em; }
+.dir-h2 { font-size: 1.25rem; margin: 28px 0 16px; }

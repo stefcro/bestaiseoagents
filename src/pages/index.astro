@@ -64,7 +64,7 @@ const schema = [
   <section class="block" id="tasks">
     <div class="wrap">
       <div class="section-head">
-        <div><span class="eyebrow">Rankings by need</span><h2>Pick the task, then the agent</h2></div>
+        <div><span class="eyebrow">Rankings by need</span><h2>Top AI SEO agents for each task</h2></div>
         <p class="muted">Ranks are local to each task. The same product can lead one list and be third in another, with different reasons.</p>
       </div>
       <div class="podiums">
@@ -96,7 +96,7 @@ const schema = [
   <section class="block alt">
     <div class="wrap">
       <div class="section-head">
-        <div><span class="eyebrow">Directory</span><h2>Agents in the rankings</h2></div>
+        <div><span class="eyebrow">Directory</span><h2>Top-rated AI SEO agents and tools</h2></div>
         <a class="btn small" href="/agents/">All {agents.length} agents</a>
       </div>
       <div class="grid">{ranked.slice(0, 12).map((a, i) => <AgentCard agent={a} list="home_agent_cards" position={i + 1} />)}</div>
@@ -106,7 +106,7 @@ const schema = [
   <section class="block">
     <div class="wrap">
       <div class="section-head">
-        <div><span class="eyebrow">Newly researched</span><h2>Also worth a look</h2></div>
+        <div><span class="eyebrow">Newly researched</span><h2>More AI SEO agents worth a look</h2></div>
         <p class="muted">Products we documented this cycle that are not in a top 10. Each task page says where they could fit.</p>
       </div>
       <div class="grid">{added.map((a, i) => <AgentCard agent={a} list="home_researched_cards" position={i + 1} />)}</div>
@@ -116,7 +116,7 @@ const schema = [
   <section class="block alt">
     <div class="wrap" style="max-width:860px">
       <span class="eyebrow">Questions</span>
-      <h2>FAQ</h2>
+      <h2>AI SEO agents: frequently asked questions</h2>
       <Faq faqs={faqs} />
     </div>
   </section>
