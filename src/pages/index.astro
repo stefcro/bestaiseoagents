@@ -43,7 +43,7 @@ const schema = [
       </div>
       <div class="live-card" aria-hidden="true">
         <span class="eyebrow">Top fit per task</span>
-        <ol>{categories.map((c) => <li><span class="live-row"><Mark name={c.picks[0].name} website={c.picks[0].agent.website} size="sm" /><span><span class="task">{c.short}</span><br /><b>{c.picks[0].name}</b></span></span><span>{c.picks[0].score}</span></li>)}</ol>
+        <ol>{categories.map((c) => <li><span class="live-row"><Mark name={c.picks[0].name} website={c.picks[0].agent.website} size="sm" /><span><span class="task">{c.short}</span><br /><b>{c.picks[0].name}</b></span></span><span class="live-score"><b>{c.picks[0].score}</b>/100</span></li>)}</ol>
       </div>
     </div>
   </section>
