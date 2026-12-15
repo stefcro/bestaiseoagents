@@ -1,7 +1,7 @@
 // Tracking plan: see docs/TRACKING.md. All events go to window.dataLayer for GTM.
 // GTM (and through it GA4 and Clarity) loads only after the visitor accepts analytics.
 type Dict = Record<string, unknown>;
-const w = window as unknown as { dataLayer: unknown[]; __page: Dict; __entity: Dict | null; __gtm: string; gtag: (...a: unknown[]) => void };
+const w = window as unknown as { dataLayer: unknown[]; __page: Dict; __entity: Dict | null; __gtm: string; __clarity: string; clarity?: (...a: unknown[]) => void; gtag: (...a: unknown[]) => void };
 w.dataLayer = w.dataLayer || [];
 const KEY = 'site_consent';
 
@@ -24,10 +24,24 @@ function loadGtm() {
   s.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(w.__gtm)}`;
   document.head.appendChild(s);
 }
+let clarityLoaded = false;
+function loadClarity() {
+  // Microsoft Clarity, project id from PUBLIC_CLARITY_ID. Same consent gate as GTM.
+  if (clarityLoaded || !w.__clarity) return;
+  clarityLoaded = true;
+  // Same stub as Microsoft's snippet: queue calls until the tag loads.
+  const c = w as unknown as { clarity: { (...a: unknown[]): void; q?: unknown[] } };
+  c.clarity = c.clarity || function (this: unknown) { (c.clarity.q = c.clarity.q || []).push(arguments); };
+  const s = document.createElement('script');
+  s.async = true;
+  s.src = `https://www.clarity.ms/tag/${encodeURIComponent(w.__clarity)}`;
+  document.head.appendChild(s);
+  w.clarity('consent');
+}
 function applyConsent(value: 'granted' | 'denied', fresh: boolean) {
   w.gtag('consent', 'update', { analytics_storage: value });
   push(fresh ? 'consent_update' : 'consent_ready', { analytics_consent: value });
-  if (value === 'granted') loadGtm();
+  if (value === 'granted') { loadGtm(); loadClarity(); }
 }
 const banner = document.getElementById('consent');
 const stored = localStorage.getItem(KEY) as 'granted' | 'denied' | null;
