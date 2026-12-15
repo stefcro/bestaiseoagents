@@ -19,6 +19,7 @@ export const nav = [
   { href: '/#tasks', label: 'Rankings' },
   { href: '/compare/', label: 'Compare' },
   { href: '/agents/', label: 'All agents' },
+  { href: '/find-an-agent/', label: 'Agent finder' },
 ];
 
 export function fmtDate(iso: string) {
