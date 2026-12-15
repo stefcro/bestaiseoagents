@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import AgentCard from '../../components/AgentCard.astro';
+import { site } from '../../data/site';
+import { agents } from '../../data/agents';
+import { categories } from '../../data/categories';
+import { itemList, breadcrumbs } from '../../lib/schema';
+const modes = [...new Set(agents.map((a) => a.mode))].sort();
+// Ranked agents first (by best placement), then newly researched ones, alphabetical within each.
+const best = (id: string) => Math.min(...categories.flatMap((c) => c.picks.filter((p) => p.agent.id === id).map((p) => p.rank)), 99);
+const sorted = [...agents].sort((x, y) => best(x.id) - best(y.id) || x.name.localeCompare(y.name));
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Agents', path: '/agents/' }];
+---
+<Base title={`All AI SEO Agents (${site.year}): Directory and Profiles`} description={`Browse ${agents.length} AI SEO agents by task and mode: built-in assistants, connected MCP workflows and configurable agents, each with sourced profiles.`} schema={[itemList('AI SEO agents', sorted.map((a) => ({ name: a.name, path: `/agents/${a.id}/` }))), breadcrumbs(crumbs)]} pageType="directory" pageId="directory:agents">
+  <Crumbs items={crumbs} />
+  <section class="block" style="padding-top:24px" data-directory>
+    <div class="wrap">
+      <span class="eyebrow">Directory</span>
+      <h1>All AI SEO agents</h1>
+      <p class="lead">{agents.length} agents with sourced profiles. Filter by the task you need or by how the agent works. For ranked picks, start with a <a href="/#tasks">task ranking</a>.</p>
+      <div class="filters">
+        <label for="q">Search<input id="q" type="search" placeholder="Name or feature" /></label>
+        <label for="task">Task<select id="task"><option value="">All tasks</option>{categories.map((c) => <option value={c.id}>{c.short}</option>)}</select></label>
+        <label for="mode">Mode<select id="mode"><option value="">All modes</option>{modes.map((m) => <option value={m}>{m}</option>)}</select></label>
+        <span id="count" class="muted" aria-live="polite" style="font-family:var(--mono);font-size:.85rem">{agents.length} agents</span>
+      </div>
+      <div class="grid">{sorted.map((a, i) => <AgentCard agent={a} list="agent_directory" position={i + 1} />)}</div>
+      <p id="empty" hidden>No agents match. Try another task or <a href="/#tasks">browse the rankings</a>.</p>
+    </div>
+  </section>
+</Base>

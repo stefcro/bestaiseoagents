@@ -1,0 +1,14 @@
+---
+// Inline Lucide icon (ISC licence), read at build time so no icon JS ships to the browser.
+import fs from 'node:fs';
+import path from 'node:path';
+const { name, size = 20, label, class: cls = '' } = Astro.props as { name: string; size?: number; label?: string; class?: string };
+const file = path.join(process.cwd(), 'node_modules/lucide-static/icons', `${name}.svg`);
+let svg = fs.readFileSync(file, 'utf8').replace(/<!--[\s\S]*?-->/g, '').trim();
+svg = svg
+  .replace(/\swidth="\d+"/, ` width="${size}"`)
+  .replace(/\sheight="\d+"/, ` height="${size}"`)
+  .replace(/\sclass="[^"]*"/, '')
+  .replace('<svg', `<svg class="icon ${cls}" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true" focusable="false"'}`);
+---
+<Fragment set:html={svg} />

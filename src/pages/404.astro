@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { categories } from '../data/categories';
+---
+<Base title="Page Not Found | Best AI SEO Agents" description="This page does not exist. Browse the AI SEO agent rankings by task or the full directory." noindex pageType="404" pageId="404">
+  <section class="block"><div class="wrap" style="max-width:720px">
+    <h1>Page not found</h1>
+    <p class="lead">Try a ranking instead:</p>
+    <ul>{categories.map((c) => <li><a href={c.path}>{c.h1}</a></li>)}</ul>
+    <a class="btn" href="/agents/">All agents</a>
+  </div></section>
+</Base>

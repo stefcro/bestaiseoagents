@@ -1,0 +1,31 @@
+---
+import Mark from './Mark.astro';
+import Icon from './Icon.astro';
+import { modeIcon } from '../data/icons';
+import { pricingSummary } from '../data/pricing';
+import type { Agent } from '../data/agents';
+import { placementsFor, alsoFor } from '../data/categories';
+const { agent, list, position } = Astro.props as { agent: Agent; list: string; position: number };
+const places = placementsFor(agent.id);
+const also = alsoFor(agent.id);
+const cats = [...new Set([...places.map((p) => p.category.id), ...also.map((c) => c.id)])];
+---
+<article class="card lift" data-item={agent.id} data-name={agent.name} data-list={list} data-position={position}
+  data-mode={agent.mode} data-cats={cats.join(' ')} data-category={agent.mode}>
+  <div style="display:flex;gap:14px;align-items:center">
+    <Mark name={agent.name} website={agent.website} />
+    <div>
+      <h3 style="margin:0"><a href={`/agents/${agent.id}/`} data-click="name">{agent.name}</a></h3>
+      <span class="muted" style="font-size:.85rem">{agent.vendor}</span>
+    </div>
+  </div>
+  <div class="tags"><span class="tag mode tag-icon"><Icon name={modeIcon(agent.mode)} size={12} />{agent.mode}</span>{agent.added && <span class="tag new">Newly researched</span>}</div>
+  <p style="margin:.4em 0">{agent.bestFor}</p>
+  <p class="muted" style="font-size:.85rem;margin:0 0 .3em"><Icon name="tag" size={13} /> {pricingSummary(agent.id)}</p>
+  {places.length > 0 && <p class="muted" style="font-size:.88rem;margin:0">{places.map((p, i) => (<>{i > 0 && ', '}#{p.pick.rank} in <a href={p.category.path}>{p.category.short}</a> ({p.pick.score})</>))}</p>}
+  {places.length === 0 && also.length > 0 && <p class="muted" style="font-size:.88rem;margin:0">Also considered for {also.map((c, i) => (<>{i > 0 && ', '}<a href={c.path}>{c.short}</a></>))}</p>}
+  <div class="foot btns">
+    <a class="btn small" href={`/agents/${agent.id}/`} data-click="profile">Profile</a>
+    <a class="btn small" href={agent.website} rel="noopener" target="_blank" data-click="website" data-outbound={agent.id}>Website <Icon name="external-link" size={14} /></a>
+  </div>
+</article>

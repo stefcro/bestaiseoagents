@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import { categories } from '../data/categories';
+import { breadcrumbs } from '../lib/schema';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Submit an agent', path: '/submit/' }];
+---
+<Base title="Submit an AI SEO Agent for Review | Best AI SEO Agents" description="Submit an AI SEO agent for free review. Send documentation links for each capability; listing is free and positions are never sold." schema={[breadcrumbs(crumbs)]} pageType="submit" pageId="submit">
+  <Crumbs items={crumbs} />
+  <section class="block" style="padding-top:24px"><div class="wrap" style="max-width:820px">
+    <span class="eyebrow">Free listing</span>
+    <h1>Submit an AI SEO agent</h1>
+    <p class="lead">Listing is free. We review the documentation you link; submitting does not guarantee inclusion or a position.</p>
+    <form class="form" method="post" action="/api/submit/" data-form="submit_agent">
+      <label>Agent or product name<input name="name" required maxlength="120" /></label>
+      <label>Website<input name="website" type="url" required maxlength="300" placeholder="https://" /></label>
+      <label>Main task<select name="task">{categories.map((c) => <option value={c.id}>{c.short}</option>)}<option value="other">Other</option></select></label>
+      <label>How it works<select name="mode"><option>Built-in assistant</option><option>Connected workflow (MCP)</option><option>Configurable agent</option><option>Autonomous deployment</option><option>Other</option></select></label>
+      <label>Pricing (as published)<input name="pricing" maxlength="300" /></label>
+      <label>Review and approval controls<textarea name="controls" rows="3" maxlength="1500"></textarea></label>
+      <label>Documentation links, one per line<textarea name="evidence" rows="5" maxlength="3000" required></textarea></label>
+      <label>Your name<input name="contact_name" required maxlength="120" /></label>
+      <label>Work email<input name="email" type="email" required maxlength="200" /></label>
+      <label>Role<input name="role" maxlength="120" /></label>
+      <input class="hp" name="company_url" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <label class="check"><input type="checkbox" name="consent" required /> <span>I agree that you may store these details to review the listing, as described in the <a href="/privacy/">privacy policy</a>.</span></label>
+      <div><button class="btn primary" type="submit">Submit for review</button></div>
+      <p class="form-status" aria-live="polite"></p>
+    </form>
+  </div></section>
+</Base>

@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import { site, fmtDate } from '../data/site';
+import { categories, methodology } from '../data/categories';
+import { breadcrumbs } from '../lib/schema';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'How we score', path: '/how-we-rank/' }];
+const ex = categories[0];
+---
+<Base title="How We Score AI SEO Agents: Criteria, Weights and Sources" description="How we score AI SEO agents and tools for each task: four weighted criteria, a 0 to 5 scale and an editorial fit score out of 100, from vendor documentation." schema={[breadcrumbs(crumbs)]} pageType="method" pageId="method">
+  <Crumbs items={crumbs} />
+  <section class="block" style="padding-top:24px"><div class="wrap prose" style="max-width:820px">
+    <span class="eyebrow">Method</span>
+    <h1>How we score AI SEO agents</h1>
+    <p class="lead">We score the top 10 products for each of six tasks. Each score is an editorial fit score out of 100 for that task only: we never average scores into an overall ranking, and we never show them as stars.</p>
+    <h2>The scale</h2>
+    <p>Each product gets 0 to 5 on four criteria chosen for the task:</p>
+    <ul>{methodology.scale.split(/, (?=\d =)/).map((x) => <li>{x.replace(/\.$/, '')}</li>)}</ul>
+    <h2>The formula</h2>
+    <p>Editorial fit = <b>8 × A + 6 × B + 4 × C + 2 × D</b>, where A to D are the four criteria in order of weight (40%, 30%, 20% and 10%). A product with 5 on everything scores 100.</p>
+    <p><b>Ties:</b> {methodology.tie_break}</p>
+    <h2>Criteria by task</h2>
+    <div class="table-wrap"><table>
+      <caption>The four criteria and weights for each task</caption>
+      <thead><tr><th scope="col">Task</th>{['A (40%)', 'B (30%)', 'C (20%)', 'D (10%)'].map((h) => <th scope="col">{h}</th>)}</tr></thead>
+      <tbody>{categories.map((c) => <tr><th scope="row"><a href={c.path}>{c.short}</a></th>{c.criteria.map((k) => <td>{k.label}</td>)}</tr>)}</tbody>
+    </table></div>
+    <h2>What gets on the list</h2>
+    <p>{methodology.selection}</p>
+    <h2>What carries no weight</h2>
+    <p>{methodology.excluded}</p>
+    <h2>Modes</h2>
+    <ul>
+      <li><b>AI-assisted tool:</b> AI features inside a product you operate yourself. We keep these distinct from agents.</li>
+      <li><b>Built-in assistant:</b> the agent lives inside the vendor’s product.</li>
+      <li><b>Connected workflow:</b> you use a separate AI assistant such as Claude or ChatGPT. MCP (Model Context Protocol) is the connection that lets the assistant use the named tool.</li>
+      <li><b>Configurable agent, workflow or automation:</b> you define triggers, steps, schedules and approvals.</li>
+      <li><b>Approval workflow, developer workflow:</b> how changes reach your site, and who approves them.</li>
+      <li><b>Vendor beta:</b> access may be limited; confirm before planning around it.</li>
+    </ul>
+    <h2>Evidence and published roundups</h2>
+    <p>{site.disclosure} Every card links the vendor pages we used, and every profile fact carries a source. If a vendor does not publish a price, we say so rather than estimate it. We do not show star ratings, testimonials or performance claims.</p>
+    <p>{methodology.external_review} Each task page lists the roundups we compared against.</p>
+    <h2>Buyer tests</h2>
+    <p>Each list ends its comparison with a test you can run in a trial. For example, for {ex.lower}: “{ex.buyer_test}”</p>
+    <h2>Newly researched products</h2>
+    <p>Products we document between full reviews appear under “Also worth considering”, unscored, until an editor scores them. After any change we recalculate the whole category.</p>
+    <h2>Freshness</h2>
+    <p>Last full review: {fmtDate(site.reviewed)}. Next review: {fmtDate(site.nextReview)}. We recheck availability and sources before each review, and quarterly.</p>
+    <p>Spotted something out of date? <a href="/contact/?topic=correction">Send a correction</a> with a public source.</p>
+  </div></section>
+</Base>

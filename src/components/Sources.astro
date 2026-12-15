@@ -1,0 +1,6 @@
+---
+import { sourceByUrl, sourceById } from '../data/sources';
+const { urls = [], ids = [] } = Astro.props as { urls?: string[]; ids?: string[] };
+const list = [...urls.map((u) => sourceByUrl[u] ?? { url: u, title: u, publisher: '' }), ...ids.map((i) => sourceById[i])].filter(Boolean);
+---
+<span class="src">{list.map((s, i) => (<>{i > 0 && ' · '}<a href={s.url} rel="noopener nofollow" target="_blank" data-track="source">{s.publisher && !s.title.startsWith(s.publisher) ? `${s.publisher}: ${s.title}` : s.title}</a></>))}</span>

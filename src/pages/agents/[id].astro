@@ -1,0 +1,205 @@
+---
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Mark from '../../components/Mark.astro';
+import Icon from '../../components/Icon.astro';
+import Faq from '../../components/Faq.astro';
+import AgentCard from '../../components/AgentCard.astro';
+import { site, fmtDate, clip, lc } from '../../data/site';
+import { agents, type Agent } from '../../data/agents';
+import { placementsFor, alsoFor } from '../../data/categories';
+import { sourceById } from '../../data/sources';
+import { pricingFor, pricingSummary, pricingChecked } from '../../data/pricing';
+import { taskIcon, modeIcon } from '../../data/icons';
+import { breadcrumbs, faqPage } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return agents.map((a) => ({ params: { id: a.id }, props: { a } }));
+}
+const { a } = Astro.props as { a: Agent };
+const places = placementsFor(a.id).sort((x, y) => y.pick.score - x.pick.score);
+const best = places[0];
+const also = alsoFor(a.id);
+const price = pricingFor(a.id);
+const priceLine = pricingSummary(a.id);
+const showFeaturePrice = !price || !/not (published|stated)|not yet checked/i.test(a.pricing.text);
+const allSrc = [...new Set([a.pricing, ...a.capabilities, ...a.controls, ...a.requirements].flatMap((f) => f.sources))];
+const refNo = (id: string) => allSrc.indexOf(id) + 1;
+const mult = { A: 8, B: 6, C: 4, D: 2 } as const;
+
+// Alternatives: the products ranked next to this one in each list it appears in.
+const altMap = new Map<string, { agent: Agent; name: string; score: number; rank: number; task: string; path: string }>();
+for (const p of places) {
+  for (const q of p.category.picks) {
+    if (q.agent.id === a.id || Math.abs(q.rank - p.pick.rank) > 2) continue;
+    if (!altMap.has(q.agent.id)) altMap.set(q.agent.id, { agent: q.agent, name: q.name, score: q.score, rank: q.rank, task: p.category.short, path: p.category.path });
+  }
+}
+const alternatives = [...altMap.values()].slice(0, 6);
+const related = agents.filter((x) => x.id !== a.id && alternatives.some((y) => y.agent.id === x.id)).slice(0, 3);
+const fallbackRelated = related.length ? related : agents.filter((x) => x.id !== a.id && x.mode === a.mode).slice(0, 3);
+
+const toc = [
+  ['overview', 'Overview'], ['features', 'What it does'], ['controls', 'Review controls'], ['needs', 'What you need'], ['pricing', 'Pricing'],
+  ...(places.length ? [['score', 'How we scored it'], ['fit', 'Who it’s best for'], ['alternatives', 'Alternatives']] : []),
+  ['faq', 'FAQ'], ['sources', 'Sources'],
+];
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Agents', path: '/agents/' }, { name: a.name, path: `/agents/${a.id}/` }];
+const faqs = [
+  { q: `What is ${a.name}?`, a: a.summary },
+  { q: `How much does ${a.name} cost?`, a: price ? `${priceLine}${price.trial ? `. ${price.trial}` : ''}. ${price.note ?? ''} Prices from ${price.vendor}’s pricing page, checked ${fmtDate(pricingChecked)}.`.replace(/\s+/g, ' ').trim() : a.pricing.text },
+  { q: `What is ${a.name} best for?`, a: places.length ? places.map((p) => `#${p.pick.rank} for ${p.category.lower}, ${p.pick.score}/100 editorial fit (${lc(p.pick.best_for)})`).join('; ') + '.' : a.bestFor + '.' },
+  { q: `Can I review ${a.name}’s changes before they go live?`, a: a.controls.map((c) => c.text).join(' ') },
+];
+const schema = [
+  { '@type': 'WebPage', name: `${a.name} review`, url: `${site.url}/agents/${a.id}/`, dateModified: a.researched, isPartOf: { '@id': `${site.url}/#website` } },
+  { '@type': 'SoftwareApplication', name: a.name, url: a.website, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', description: a.summary, publisher: { '@type': 'Organization', name: a.vendor, url: a.website } },
+  breadcrumbs(crumbs),
+  faqPage(faqs),
+];
+const title = a.name.length > 24 ? `${a.name}: Review and Pricing (${site.year})` : `${a.name}: Features, Pricing and Fit (${site.year})`;
+---
+<Base title={title} description={clip(`${a.name} by ${a.vendor}: ${a.bestFor}. ${priceLine === 'Not published' ? 'Features' : `Pricing ${lc(priceLine)}, features`} and review controls, linked to vendor sources.`)} schema={schema} pageType="agent_profile" pageId={`agent:${a.id}`} entity={{ id: a.id, name: a.name, type: 'agent' }}>
+  <Crumbs items={crumbs} />
+  <section class="hero" style="padding-top:28px">
+    <div class="wrap profile-head">
+      <Mark name={a.name} website={a.website} size="lg" />
+      <div style="flex:1;min-width:260px">
+        <span class="eyebrow eyebrow-icon"><Icon name={modeIcon(a.mode)} size={15} /> {a.vendor} · {a.mode}</span>
+        <h1 style="font-size:clamp(1.9rem,4vw,3rem)">{a.name}</h1>
+        <p class="lead">{a.bestFor}.</p>
+        {best && (
+          <p class="rankline"><Icon name="trophy" size={18} /> <b>#{best.pick.rank} of {best.category.picks.length}</b> for <a href={best.category.path}>{best.category.lower}</a> · <b>{best.pick.score}/100</b> editorial fit{places.length > 1 && <span class="muted"> · ranked in {places.length} tasks</span>}</p>
+        )}
+        <div class="tags">
+          {places.map((p) => <a class="tag tag-icon" href={p.category.path}><Icon name={taskIcon[p.category.id]} size={13} /> #{p.pick.rank} {p.category.short} · {p.pick.score}</a>)}
+          {a.added && <span class="tag new">Newly researched, not yet scored</span>}
+        </div>
+        <div class="stamp"><span>Researched <b>{fmtDate(a.researched)}</b></span><span>Next review <b>{fmtDate(a.nextReview)}</b></span><span>By the <b>research desk</b></span></div>
+        <div class="btns">
+          <a class="btn primary" href={a.website} rel="noopener" target="_blank" data-outbound={a.id}>Visit {a.vendor} <Icon name="external-link" size={16} /></a>
+          <a class="btn" href="#pricing">See pricing</a>
+          {best && <a class="btn" href={best.category.path}>See the {best.category.lower} top 10</a>}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap layout">
+      <div class="prose">
+        <h2 id="overview" class="h-icon" style="margin-top:0"><Icon name="info" size={24} /> Overview</h2>
+        <p>{a.summary}</p>
+
+        <h2 id="features" class="h-icon"><Icon name="list-checks" size={24} /> What it does</h2>
+        <ul class="facts">{a.capabilities.map((f) => <li>{f.text} {f.status === 'unverified' ? <span class="status warn">Not yet confirmed</span> : <span class="status">Verified</span>}{f.sources.map((s) => <a class="ref" href={`#src-${refNo(s)}`}>[{refNo(s)}]</a>)}</li>)}</ul>
+
+        <h2 id="controls" class="h-icon"><Icon name="shield-check" size={24} /> Review and approval controls</h2>
+        <ul class="facts">{a.controls.map((f) => <li>{f.text}{f.sources.map((s) => <a class="ref" href={`#src-${refNo(s)}`}>[{refNo(s)}]</a>)}</li>)}</ul>
+
+        <h2 id="needs" class="h-icon"><Icon name="key-round" size={24} /> What you need</h2>
+        <ul class="facts">{a.requirements.map((f) => <li>{f.text}{f.sources.map((s) => <a class="ref" href={`#src-${refNo(s)}`}>[{refNo(s)}]</a>)}</li>)}</ul>
+
+        <h2 id="pricing" class="h-icon"><Icon name="tag" size={24} /> Pricing</h2>
+        {price ? (
+          <>
+            <div class="table-wrap price-table">
+              <table>
+                <caption>{price.vendor} plans as published on {fmtDate(pricingChecked)}</caption>
+                <thead><tr><th scope="col">Plan</th><th scope="col">Price</th><th scope="col">Notes</th></tr></thead>
+                <tbody>{price.plans.map((pl) => <tr><th scope="row">{pl.name}</th><td><b>{pl.price}</b></td><td class="muted">{pl.note ?? ''}</td></tr>)}</tbody>
+              </table>
+            </div>
+            <ul class="price-notes">
+              {price.trial && <li><Icon name="check" size={16} /> {price.trial}</li>}
+              {price.note && <li><Icon name="info" size={16} /> {price.note}</li>}
+              <li><Icon name="book-open" size={16} /> Source: <a href={price.url} rel="noopener nofollow" target="_blank" data-track="pricing_source">{price.title}</a>, checked {fmtDate(pricingChecked)}.</li>
+            </ul>
+          </>
+        ) : <p>No pricing published on the pages we checked.</p>}
+        {showFeaturePrice && <p><b>For this feature:</b> {a.pricing.text}{a.pricing.sources.map((s) => <a class="ref" href={`#src-${refNo(s)}`}>[{refNo(s)}]</a>)} <span class="muted">Prices change; confirm on the vendor page before buying.</span></p>}
+
+        {places.length > 0 && (<>
+          <h2 id="score" class="h-icon"><Icon name="calculator" size={24} /> How we scored {a.name}</h2>
+          <p class="muted">Each criterion is scored 0 to 5 and weighted 40/30/20/10. Points add up to an editorial fit score out of 100 for that task only. <a href="/how-we-rank/">Method</a>.</p>
+          {places.map((p) => (
+            <div class="table-wrap score-table">
+              <table>
+                <caption><a href={p.category.path}>{p.category.short}</a>: #{p.pick.rank} of {p.category.picks.length}{p.pick.name !== a.name ? ` (as ${p.pick.name})` : ''}</caption>
+                <thead><tr><th scope="col">Criterion</th><th scope="col">Weight</th><th scope="col">Score /5</th><th scope="col">Points</th></tr></thead>
+                <tbody>
+                  {p.category.criteria.map((k) => <tr><th scope="row">{k.label}<br /><span class="muted" style="font-weight:400;font-size:.85rem">{k.question}</span></th><td>{k.weight}%</td><td>{p.pick.scores[k.key]}</td><td>{mult[k.key] * p.pick.scores[k.key]}</td></tr>)}
+                  <tr class="total"><th scope="row">Editorial fit</th><td>100%</td><td></td><td><b>{p.pick.score}/100</b></td></tr>
+                </tbody>
+              </table>
+            </div>
+          ))}
+
+          <h2 id="fit" class="h-icon"><Icon name="users" size={24} /> Who {a.name} is best for</h2>
+          <div class="fit-grid">
+            <div class="fit-box good">
+              <h3 class="h-icon"><Icon name="thumbs-up" size={20} /> Good fit when</h3>
+              <ul>{places.map((p) => <li><b>{p.pick.best_for}</b> ({p.category.lower}). {p.pick.rationale}</li>)}</ul>
+            </div>
+            <div class="fit-box bad">
+              <h3 class="h-icon"><Icon name="thumbs-down" size={20} /> Watch out for</h3>
+              <ul>{places.map((p) => <li>{p.pick.tradeoff}</li>)}</ul>
+            </div>
+          </div>
+
+          <h2 id="alternatives" class="h-icon"><Icon name="scale" size={24} /> Alternatives</h2>
+          <p class="muted">Products scored close to {a.name} in the same task lists.</p>
+          <ul class="alt-list">
+            {alternatives.map((x) => (
+              <li>
+                <Mark name={x.name} website={x.agent.website} size="sm" />
+                <span><a href={`/agents/${x.agent.id}/`}>{x.name}</a> <span class="muted">· #{x.rank} in <a href={x.path}>{x.task}</a></span></span>
+                <b>{x.score}</b>
+              </li>
+            ))}
+          </ul>
+        </>)}
+        {also.length > 0 && (<>
+          <h2>Also considered for</h2>
+          <ul>{also.map((c) => <li><a href={c.path}>{c.h1}</a></li>)}</ul>
+        </>)}
+
+        <h2 id="faq" class="h-icon"><Icon name="circle-help" size={24} /> FAQ</h2>
+        <Faq faqs={faqs} />
+
+        <h2 id="sources" class="h-icon"><Icon name="book-open" size={24} /> Sources</h2>
+        <ol>
+          {allSrc.map((id) => { const s = sourceById[id]; return <li id={`src-${refNo(id)}`}><a href={s.url} rel="noopener nofollow" target="_blank">{s.title}</a> · {s.publisher} · accessed {fmtDate(s.accessed)}</li>; })}
+          {price && !allSrc.some((id) => sourceById[id].url === price.url) && <li><a href={price.url} rel="noopener nofollow" target="_blank">{price.title}</a> · {price.vendor} · accessed {fmtDate(pricingChecked)}</li>}
+        </ol>
+        <p class="muted">Spotted an error? <a href={`/contact/?topic=correction&about=${encodeURIComponent(a.name)}`}>Suggest a correction</a> with a public source.</p>
+      </div>
+      <aside class="side" aria-label="Summary">
+        <div class="side-head"><Mark name={a.name} website={a.website} size="sm" /><b>{a.name}</b></div>
+        <dl>
+          {best && (<><dt>Best editorial fit</dt><dd class="side-score">{best.pick.score}<span>/100</span></dd></>)}
+          <dt>Rankings</dt><dd>{places.length ? places.map((p) => <div><a href={p.category.path}>#{p.pick.rank} {p.category.short}</a> <span class="muted">· {p.pick.score}</span></div>) : 'Not scored yet'}</dd>
+          <dt>Pricing</dt><dd>{priceLine}{price?.trial && <div class="muted" style="font-weight:400">{price.trial}</div>}</dd>
+          <dt>Mode</dt><dd>{a.mode}</dd>
+          <dt>Vendor</dt><dd>{a.vendor}</dd>
+        </dl>
+        <nav class="toc" aria-label="On this page">
+          <span class="eyebrow" style="margin:16px 0 6px">On this page</span>
+          <ol>{toc.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ol>
+        </nav>
+        <div class="claim">
+          <b>Is this your product?</b>
+          <p><a href={`/contact/?topic=listing&about=${encodeURIComponent(a.name)}`}>Send us sources</a> to update this profile. Listing is free.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+  {fallbackRelated.length > 0 && (
+    <section class="block alt">
+      <div class="wrap">
+        <h2>Similar products</h2>
+        <div class="grid">{fallbackRelated.map((r, i) => <AgentCard agent={r} list={`profile_alternatives:${a.id}`} position={i + 1} />)}</div>
+      </div>
+    </section>
+  )}
+</Base>

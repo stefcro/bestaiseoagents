@@ -1,0 +1,9 @@
+node_modules
+dist
+.astro
+.vercel
+.env*
+public/og-default.png
+public/apple-touch-icon.png
+public/logos/
+src/data/logos.json

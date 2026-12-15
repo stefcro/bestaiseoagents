@@ -1,0 +1,127 @@
+---
+import Base from '../layouts/Base.astro';
+import AgentCard from '../components/AgentCard.astro';
+import Faq from '../components/Faq.astro';
+import Mark from '../components/Mark.astro';
+import Icon from '../components/Icon.astro';
+import { taskIcon } from '../data/icons';
+import { site, fmtDate } from '../data/site';
+import { categories } from '../data/categories';
+import { agents } from '../data/agents';
+import { itemList, faqPage } from '../lib/schema';
+
+const ranked = agents.filter((a) => !a.added && categories.some((c) => c.picks.some((p) => p.agent.id === a.id)));
+const added = agents.filter((a) => a.added);
+const placements = categories.reduce((n, c) => n + c.picks.length, 0);
+const vendors = [...new Map(agents.map((a) => [new URL(a.website).hostname, a])).values()];
+const faqs = [
+  { q: 'What is the best AI SEO agent?', a: `It depends on the task. The highest editorial fit scores right now are ${categories.map((c) => `${c.picks[0].name} for ${c.lower}`).join(', ')}. Scores apply to one task and are never combined into an overall score.` },
+  { q: 'What is an AI SEO agent?', a: 'Software that carries out SEO work with some autonomy: researching keywords, crawling a site, drafting a brief or a fix, or monitoring AI answers. Some are built into an SEO product; others are connected workflows where your own AI assistant uses the vendor’s tools through MCP.' },
+  { q: 'What is a connected workflow or MCP?', a: 'A connected workflow means you use a separate AI assistant, such as Claude or ChatGPT, and connect it to the vendor’s data. MCP (Model Context Protocol) is the connection that lets the assistant use the vendor’s tools.' },
+  { q: 'How are the agents ranked?', a: `${site.method} The full method is on our How we score page.` },
+  { q: 'Have you tested these agents hands-on?', a: 'No. Scores are based on vendor documentation, which we link on every card, and a comparison with published roundups. Each list includes a buyer test you can run yourself.' },
+  { q: 'Do vendors pay to be listed?', a: 'No. Listing is free and positions are not sold. If paid placements are ever offered, they will be labelled Sponsored and kept apart from the rankings.' },
+];
+const schema = [
+  { '@type': 'CollectionPage', '@id': `${site.url}/#webpage`, name: `Best AI SEO Agents in ${site.year}`, url: `${site.url}/`, dateModified: site.reviewed, isPartOf: { '@id': `${site.url}/#website` } },
+  itemList('AI SEO agent rankings by task', categories.map((c) => ({ name: c.h1, path: c.path }))),
+  faqPage(faqs),
+];
+---
+<Base title={`Best AI SEO Agents and Tools by Task (${site.year})`} description={`Top 10 AI SEO agents and tools for keyword research, audits, briefs, refreshes, AI search visibility and local SEO, scored on weighted criteria with sources.`} schema={schema} pageType="home" pageId="home">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Independent research · {site.year}</span>
+        <h1>Best AI SEO agents and tools <span class="hl">by task</span></h1>
+        <p class="lead">Start with the job you need done. A local business choosing a tool for review replies has different priorities from a developer fixing a site audit, so we score the top 10 for each of six tasks on four weighted criteria and link the vendor documentation behind every entry. <a href="/how-we-rank/">How we score</a>.</p>
+        <div class="stamp"><span>Reviewed <b>{fmtDate(site.reviewed)}</b></span><span>Next review <b>{fmtDate(site.nextReview)}</b></span><span>By the <b>research desk</b></span></div>
+        <div class="btns">
+          <a class="btn primary" href="#tasks" data-cta="hero_rankings">See the rankings</a>
+          <a class="btn" href="/agents/" data-cta="hero_directory">Browse all agents</a>
+        </div>
+      </div>
+      <div class="live-card" aria-hidden="true">
+        <span class="eyebrow">Top fit per task</span>
+        <ol>{categories.map((c) => <li><span class="live-row"><Mark name={c.picks[0].name} website={c.picks[0].agent.website} size="sm" /><span><span class="task">{c.short}</span><br /><b>{c.picks[0].name}</b></span></span><span>{c.picks[0].score}</span></li>)}</ol>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="stats">
+      <div><b>{categories.length}</b><span>Ranked tasks</span></div>
+      <div><b>{placements}</b><span>Scored entries</span></div>
+      <div><b>{agents.length}</b><span>Products profiled</span></div>
+      <div><b>{new Date(site.reviewed).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' })}</b><span>Last review</span></div>
+    </div>
+  </div>
+
+  <div class="logo-strip" aria-label="Vendors we cover" style="margin-top:40px">
+    <ul>{[...vendors, ...vendors].map((a, i) => <li aria-hidden={i >= vendors.length ? 'true' : undefined}><Mark name={a.vendor} website={a.website} size="sm" />{a.vendor}</li>)}</ul>
+  </div>
+
+  <section class="block" id="tasks">
+    <div class="wrap">
+      <div class="section-head">
+        <div><span class="eyebrow">Rankings by need</span><h2>Pick the task, then the agent</h2></div>
+        <p class="muted">Ranks are local to each task. The same product can lead one list and be third in another, with different reasons.</p>
+      </div>
+      <div class="table-wrap leaders" style="margin-bottom:32px">
+        <table>
+          <caption>Top three in every task, by editorial fit out of 100. Scores apply to one task only.</caption>
+          <thead><tr><th scope="col">Task</th><th scope="col">#1</th><th scope="col">#2</th><th scope="col">#3</th></tr></thead>
+          <tbody>
+            {categories.map((c) => (
+              <tr>
+                <th scope="row"><a class="h-icon" href={c.path}><span class="task-icon sm"><Icon name={taskIcon[c.id]} size={16} /></span>{c.short}</a></th>
+                {c.picks.slice(0, 3).map((p) => <td><span class="who"><Mark name={p.name} website={p.agent.website} size="sm" /><a href={`/agents/${p.agent.id}/`}>{p.name}</a><span class="sc">{p.score}</span></span></td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div class="grid">
+        {categories.map((c, i) => (
+          <a class="card" href={c.path}>
+            <span class="task-icon"><Icon name={taskIcon[c.id]} size={24} /></span>
+            <span class="num">{String(i + 1).padStart(2, '0')} / {c.short}</span>
+            <h3>Top 10 for {c.lower}</h3>
+            <p class="muted" style="font-size:.95rem">{c.intro}</p>
+            <div class="foot">
+              <ol style="margin:0;padding-left:1.2em">{c.picks.slice(0, 3).map((p) => <li><b>{p.name}</b> <span class="muted">· {p.score}/100</span></li>)}<li style="list-style:none;margin-left:-1.2em" class="muted">+ 7 more</li></ol>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt">
+    <div class="wrap">
+      <div class="section-head">
+        <div><span class="eyebrow">Directory</span><h2>Agents in the rankings</h2></div>
+        <a class="btn small" href="/agents/">All {agents.length} agents</a>
+      </div>
+      <div class="grid">{ranked.slice(0, 12).map((a, i) => <AgentCard agent={a} list="home_agent_cards" position={i + 1} />)}</div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head">
+        <div><span class="eyebrow">Newly researched</span><h2>Also worth a look</h2></div>
+        <p class="muted">Products we documented this cycle that are not in a top 10. Each task page says where they could fit.</p>
+      </div>
+      <div class="grid">{added.map((a, i) => <AgentCard agent={a} list="home_researched_cards" position={i + 1} />)}</div>
+    </div>
+  </section>
+
+  <section class="block alt">
+    <div class="wrap" style="max-width:860px">
+      <span class="eyebrow">Questions</span>
+      <h2>FAQ</h2>
+      <Faq faqs={faqs} />
+    </div>
+  </section>
+</Base>
