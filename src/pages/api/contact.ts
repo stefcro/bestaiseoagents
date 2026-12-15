@@ -6,5 +6,5 @@ export const POST: APIRoute = ({ request, clientAddress }) =>
     required: ['message', 'contact_name', 'email'],
     limits: { topic: 40, about: 200, message: 4000, contact_name: 120, email: 200 },
     subject: (d) => `Contact (${d.topic || 'general'}): ${d.about || d.contact_name}`,
-    color: 0xffd23f,
+    color: 0x5eead4,
   });

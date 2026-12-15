@@ -21,15 +21,34 @@ export function rateLimited(ip: string, max = 5, windowMs = 10 * 60 * 1000) {
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
 
-async function sendDiscord(title: string, fields: Field[], color: number) {
+const LABELS: Record<string, string> = {
+  name: 'Agent / product', website: 'Website', task: 'Main task', mode: 'How it works', pricing: 'Pricing',
+  controls: 'Review controls', evidence: 'Documentation links', contact_name: 'Contact name', email: 'Email',
+  role: 'Role', topic: 'Topic', about: 'About', message: 'Message',
+};
+const SHORT = new Set(['task', 'mode', 'contact_name', 'email', 'role', 'topic', 'pricing']);
+const label = (k: string) => LABELS[k] || k.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase());
+
+async function sendDiscord(title: string, fields: Field[], color: number, meta: { form: string; page?: string }) {
   const url = env('DISCORD_WEBHOOK_URL');
   if (!url) return false;
+  const site = fields.find((f) => f.name === 'website')?.value;
   const embed = {
-    title: title.slice(0, 256), color,
-    fields: fields.slice(0, 25).map((f) => ({ name: f.name.slice(0, 256), value: (f.value || '—').slice(0, 1024) })),
+    title: title.slice(0, 256),
+    ...(site && /^https?:\/\//.test(site) ? { url: site } : {}),
+    color,
+    fields: fields.slice(0, 25).map((f) => ({
+      name: label(f.name).slice(0, 256),
+      value: (f.name === 'email' ? f.value : f.value || '—').slice(0, 1024),
+      inline: SHORT.has(f.name) && f.value.length < 60,
+    })),
+    footer: { text: `bestaiseoagents.com · ${meta.form}${meta.page ? ` · from ${meta.page}` : ''}`.slice(0, 2048) },
     timestamp: new Date().toISOString(),
   };
-  const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: `@here ${title}`.slice(0, 2000), embeds: [embed], allowed_mentions: { parse: ['everyone'] } }) });
+  const res = await fetch(url, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username: 'Best AI SEO Agents', content: `**${title}**`.slice(0, 2000), embeds: [embed], allowed_mentions: { parse: [] } }),
+  });
   return res.ok;
 }
 
@@ -45,8 +64,8 @@ async function sendEmail(subject: string, fields: Field[], replyTo?: string) {
   return res.ok;
 }
 
-export async function notifyAll(subject: string, fields: Field[], color: number, replyTo?: string) {
-  const results = await Promise.allSettled([sendDiscord(subject, fields, color), sendEmail(subject, fields, replyTo)]);
+export async function notifyAll(subject: string, fields: Field[], color: number, replyTo?: string, meta: { form: string; page?: string } = { form: 'form' }) {
+  const results = await Promise.allSettled([sendDiscord(subject, fields, color, meta), sendEmail(subject, fields.map((f) => ({ name: label(f.name), value: f.value })), replyTo)]);
   return results.some((r) => r.status === 'fulfilled' && r.value === true);
 }
 
@@ -73,6 +92,8 @@ export async function handleForm(
   if (!form.get('consent')) return reply(400, { ok: false, error: 'Please tick the consent box.', field: 'consent' });
   if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return reply(400, { ok: false, error: 'Please enter a valid email.', field: 'email' });
   const fields = Object.entries(d).filter(([, v]) => v).map(([name, value]) => ({ name, value }));
-  const ok = await notifyAll(spec.subject(d), fields, spec.color, d.email);
+  let page = '';
+  try { page = new URL(request.headers.get('referer') || '').pathname; } catch {}
+  const ok = await notifyAll(spec.subject(d), fields, spec.color, d.email, { form: new URL(request.url).pathname.replace(/^\/api\/|\/$/g, ''), page });
   return ok ? reply(200, { ok: true }) : reply(502, { ok: false, error: 'We could not deliver your message. Please try again shortly.' });
 }
