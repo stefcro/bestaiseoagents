@@ -58,16 +58,17 @@
         ],
         "fingerprint": "1797343430487",
         "firingTriggerId": [
-          "2147479573"
+          "141"
         ],
         "consentSettings": {
           "consentStatus": "NOT_SET"
-        }
+        },
+        "tagFiringOption": "ONCE_PER_LOAD"
       },
       {
         "accountId": "6437536815",
         "containerId": "327922521",
-        "tagId": "140",
+        "tagId": "142",
         "name": "GA4 Event - Listing impressions, clicks, detail views",
         "type": "gaawe",
         "parameter": [
@@ -204,7 +205,7 @@
           }
         ],
         "firingTriggerId": [
-          "137"
+          "139"
         ],
         "tagFiringOption": "ONCE_PER_EVENT",
         "parentFolderId": "100",
@@ -215,7 +216,7 @@
       {
         "accountId": "6437536815",
         "containerId": "327922521",
-        "tagId": "141",
+        "tagId": "143",
         "name": "GA4 Event - Interactions",
         "type": "gaawe",
         "parameter": [
@@ -717,7 +718,7 @@
           }
         ],
         "firingTriggerId": [
-          "138"
+          "140"
         ],
         "tagFiringOption": "ONCE_PER_EVENT",
         "parentFolderId": "100",
@@ -728,8 +729,8 @@
       {
         "accountId": "6437536815",
         "containerId": "327922521",
-        "tagId": "142",
-        "name": "Microsoft Clarity (after cookie Accept)",
+        "tagId": "144",
+        "name": "Microsoft Clarity (consent granted)",
         "type": "html",
         "parameter": [
           {
@@ -744,7 +745,7 @@
           }
         ],
         "firingTriggerId": [
-          "139"
+          "141"
         ],
         "tagFiringOption": "ONCE_PER_LOAD",
         "parentFolderId": "100",
@@ -892,8 +893,8 @@
       {
         "accountId": "6437536815",
         "containerId": "327922521",
-        "triggerId": "137",
-        "name": "CE - Listing ecommerce events",
+        "triggerId": "139",
+        "name": "CE - Listing ecommerce events (consent granted)",
         "type": "CUSTOM_EVENT",
         "customEventFilter": [
           {
@@ -912,13 +913,30 @@
             ]
           }
         ],
-        "parentFolderId": "100"
+        "parentFolderId": "100",
+        "filter": [
+          {
+            "type": "EQUALS",
+            "parameter": [
+              {
+                "type": "TEMPLATE",
+                "key": "arg0",
+                "value": "{{DLV - analytics_consent}}"
+              },
+              {
+                "type": "TEMPLATE",
+                "key": "arg1",
+                "value": "granted"
+              }
+            ]
+          }
+        ]
       },
       {
         "accountId": "6437536815",
         "containerId": "327922521",
-        "triggerId": "138",
-        "name": "CE - Interaction events",
+        "triggerId": "140",
+        "name": "CE - Interaction events (consent granted)",
         "type": "CUSTOM_EVENT",
         "customEventFilter": [
           {
@@ -937,12 +955,29 @@
             ]
           }
         ],
-        "parentFolderId": "100"
+        "parentFolderId": "100",
+        "filter": [
+          {
+            "type": "EQUALS",
+            "parameter": [
+              {
+                "type": "TEMPLATE",
+                "key": "arg0",
+                "value": "{{DLV - analytics_consent}}"
+              },
+              {
+                "type": "TEMPLATE",
+                "key": "arg1",
+                "value": "granted"
+              }
+            ]
+          }
+        ]
       },
       {
         "accountId": "6437536815",
         "containerId": "327922521",
-        "triggerId": "139",
+        "triggerId": "141",
         "name": "CE - Analytics consent granted",
         "type": "CUSTOM_EVENT",
         "customEventFilter": [
@@ -1737,6 +1772,56 @@
         "accountId": "6437536815",
         "containerId": "327922521",
         "variableId": "131",
+        "name": "DLV - consent_source",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "setDefaultValue",
+            "value": "false"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "consent_source"
+          }
+        ],
+        "parentFolderId": "100"
+      },
+      {
+        "accountId": "6437536815",
+        "containerId": "327922521",
+        "variableId": "132",
+        "name": "DLV - consent_region",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "setDefaultValue",
+            "value": "false"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "consent_region"
+          }
+        ],
+        "parentFolderId": "100"
+      },
+      {
+        "accountId": "6437536815",
+        "containerId": "327922521",
+        "variableId": "133",
         "name": "DLV - task",
         "type": "v",
         "parameter": [
@@ -1761,7 +1846,7 @@
       {
         "accountId": "6437536815",
         "containerId": "327922521",
-        "variableId": "132",
+        "variableId": "134",
         "name": "DLV - setup",
         "type": "v",
         "parameter": [
@@ -1786,7 +1871,7 @@
       {
         "accountId": "6437536815",
         "containerId": "327922521",
-        "variableId": "133",
+        "variableId": "135",
         "name": "DLV - budget",
         "type": "v",
         "parameter": [
@@ -1811,7 +1896,7 @@
       {
         "accountId": "6437536815",
         "containerId": "327922521",
-        "variableId": "134",
+        "variableId": "136",
         "name": "DLV - results",
         "type": "v",
         "parameter": [
@@ -1836,7 +1921,7 @@
       {
         "accountId": "6437536815",
         "containerId": "327922521",
-        "variableId": "135",
+        "variableId": "137",
         "name": "Const - GA4 Measurement ID",
         "type": "c",
         "parameter": [
@@ -1851,7 +1936,7 @@
       {
         "accountId": "6437536815",
         "containerId": "327922521",
-        "variableId": "136",
+        "variableId": "138",
         "name": "Const - Clarity Project ID",
         "type": "c",
         "parameter": [

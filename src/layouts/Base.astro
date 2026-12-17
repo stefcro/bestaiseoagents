@@ -94,7 +94,7 @@ const ld = JSON.stringify(graph(...schema)).replace(/</g, '\\u003c');
   </footer>
   <div class="consent" id="consent" hidden role="dialog" aria-labelledby="consent-title">
     <strong id="consent-title">Analytics cookies</strong>
-    <p style="margin:.4em 0 0">We use analytics only if you agree, to see which pages and listings are useful. See our <a href="/privacy/">privacy policy</a>.</p>
+    <p id="consent-text" style="margin:.4em 0 0">We use analytics only if you agree, to see which pages and listings are useful. See our <a href="/privacy/">privacy policy</a>.</p>
     <div class="btns"><button class="btn small" data-consent="denied">Reject</button><button class="btn small" data-consent="granted">Accept</button></div>
   </div>
   <script src="../scripts/tracking.ts"></script>

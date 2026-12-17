@@ -1,48 +1,78 @@
 // Tracking plan: see docs/TRACKING.md. All events go to window.dataLayer for GTM.
-// GTM loads on every page from Stef's snippet in Base.astro (no consent defaults, by Stef's choice).
-// Microsoft Clarity is a GTM tag that fires on consent_update/consent_ready with analytics_consent = granted.
+// GTM loads on every page from Stef's snippet in Base.astro (no Consent Mode defaults, by Stef's choice).
+// Region-based consent: /api/geo says whether the visitor's country needs opt-in (EU/EEA, UK, CH).
+//   opt-in countries: no analytics until Accept.  Everywhere else: analytics on unless the visitor clicks Reject.
+// GTM tags (GA4 + Clarity) fire only while analytics_consent = granted; see docs/gtm.
 type Dict = Record<string, unknown>;
-const w = window as unknown as { dataLayer: unknown[]; __page: Dict; __entity: Dict | null; __gtm: string; __clarity: string; clarity?: (...a: unknown[]) => void; gtag: (...a: unknown[]) => void };
+type Consent = 'granted' | 'denied';
+const w = window as unknown as { dataLayer: unknown[]; __page: Dict; __entity: Dict | null; clarity?: (...a: unknown[]) => void; gtag: (...a: unknown[]) => void };
 w.dataLayer = w.dataLayer || [];
 w.gtag = w.gtag || function () { w.dataLayer.push(arguments); };
 const KEY = 'site_consent';
+const REGION_KEY = 'site_consent_region';
 
+// Events wait until the consent state is known, so GTM always sees analytics_consent first.
+let ready = false;
+const pending: Dict[] = [];
+function send(o: Dict) { if (ready) w.dataLayer.push(o); else pending.push(o); }
 function push(event: string, params: Dict = {}) {
-  w.dataLayer.push({ event, ...w.__page, ...params });
+  send({ event, ...w.__page, ...params });
 }
 function pushEcom(event: string, ecommerce: Dict, params: Dict = {}) {
-  w.dataLayer.push({ ecommerce: null });
-  w.dataLayer.push({ event, ...w.__page, ...params, ecommerce });
+  send({ ecommerce: null });
+  send({ event, ...w.__page, ...params, ecommerce });
 }
 
 /* Consent */
-let gtmLoaded = false;
-function loadGtm() {
-  if (gtmLoaded || !w.__gtm || (w as unknown as { __gtmLoaded?: boolean }).__gtmLoaded) return;
-  gtmLoaded = true;
-  w.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
-  const s = document.createElement('script');
-  s.async = true;
-  s.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(w.__gtm)}`;
-  document.head.appendChild(s);
-}
-function applyConsent(value: 'granted' | 'denied', fresh: boolean) {
+function applyConsent(value: Consent, fresh: boolean, source: string) {
   w.gtag('consent', 'update', { analytics_storage: value });
-  push(fresh ? 'consent_update' : 'consent_ready', { analytics_consent: value });
-  if (value === 'granted') loadGtm();
+  if (value === 'denied' && typeof w.clarity === 'function') w.clarity('consent', false);
+  w.dataLayer.push({ event: fresh ? 'consent_update' : 'consent_ready', ...w.__page, analytics_consent: value, consent_source: source, consent_region: region });
+  if (!ready) { ready = true; pending.splice(0).forEach((o) => w.dataLayer.push(o)); }
 }
 const banner = document.getElementById('consent');
-const stored = localStorage.getItem(KEY) as 'granted' | 'denied' | null;
-if (stored) applyConsent(stored, false); else if (banner) banner.hidden = false;
+const bannerText = document.getElementById('consent-text');
+const acceptBtn = document.querySelector<HTMLButtonElement>('[data-consent="granted"]');
+let region: 'opt_in' | 'opt_out' = (sessionStorage.getItem(REGION_KEY) as 'opt_in' | 'opt_out') || 'opt_in';
+function showBanner() {
+  if (!banner) return;
+  if (region === 'opt_out') {
+    if (bannerText) bannerText.innerHTML = 'We use analytics cookies to see which pages and listings are useful. Choose Reject to turn them off. See our <a href="/privacy/">privacy policy</a>.';
+    if (acceptBtn) acceptBtn.textContent = 'OK';
+  }
+  banner.hidden = false;
+}
+async function getRegion(): Promise<'opt_in' | 'opt_out'> {
+  const cached = sessionStorage.getItem(REGION_KEY) as 'opt_in' | 'opt_out' | null;
+  if (cached) return cached;
+  try {
+    const ctl = new AbortController();
+    const t = setTimeout(() => ctl.abort(), 2000);
+    const r = await fetch('/api/geo/', { signal: ctl.signal, headers: { Accept: 'application/json' } });
+    clearTimeout(t);
+    const d = await r.json();
+    const v = d.optIn === false ? 'opt_out' : 'opt_in';
+    sessionStorage.setItem(REGION_KEY, v);
+    return v;
+  } catch { return 'opt_in'; }
+}
+const stored = localStorage.getItem(KEY) as Consent | null;
+(async () => {
+  region = await getRegion();
+  if (stored) { applyConsent(stored, false, 'stored'); return; }
+  showBanner();
+  // Outside opt-in regions analytics runs by default until the visitor clicks Reject.
+  applyConsent(region === 'opt_out' ? 'granted' : 'denied', false, 'region_default');
+})();
 document.querySelectorAll<HTMLButtonElement>('[data-consent]').forEach((b) =>
   b.addEventListener('click', () => {
-    const v = b.dataset.consent as 'granted' | 'denied';
+    const v = b.dataset.consent as Consent;
     localStorage.setItem(KEY, v);
     if (banner) banner.hidden = true;
-    applyConsent(v, true);
+    applyConsent(v, true, 'banner');
   }),
 );
-document.querySelectorAll('[data-consent-open]').forEach((b) => b.addEventListener('click', () => { if (banner) banner.hidden = false; }));
+document.querySelectorAll('[data-consent-open]').forEach((b) => b.addEventListener('click', showBanner));
 
 /* Menu */
 const menuBtn = document.querySelector<HTMLButtonElement>('.menu-btn');
