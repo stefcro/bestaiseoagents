@@ -63,6 +63,7 @@ async function sendEmail(subject: string, fields: Field[], replyTo?: string) {
     method: 'POST', headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({ from, to: to.split(',').map((s) => s.trim()), subject, html, text, ...(replyTo ? { reply_to: replyTo } : {}) }),
   });
+  if (res.ok) console.log('email: delivered', res.status);
   if (!res.ok) console.error('email: resend returned', res.status, (await res.text()).slice(0, 300));
   return res.ok;
 }
