@@ -29,9 +29,9 @@ const LABELS: Record<string, string> = {
 const SHORT = new Set(['task', 'mode', 'contact_name', 'email', 'role', 'topic', 'pricing']);
 const label = (k: string) => LABELS[k] || k.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase());
 
-async function sendDiscord(title: string, fields: Field[], color: number, meta: { form: string; page?: string }) {
+export async function sendDiscord(title: string, fields: Field[], color: number, meta: { form: string; page?: string }) {
   const url = env('DISCORD_WEBHOOK_URL');
-  if (!url) return false;
+  if (!url) { console.error('discord: DISCORD_WEBHOOK_URL is not set'); return false; }
   const site = fields.find((f) => f.name === 'website')?.value;
   const embed = {
     title: title.slice(0, 256),
@@ -49,6 +49,8 @@ async function sendDiscord(title: string, fields: Field[], color: number, meta: 
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ username: 'Best AI SEO Agents', content: `**${title}**`.slice(0, 2000), embeds: [embed], allowed_mentions: { parse: [] } }),
   });
+  if (!res.ok) console.error('discord: webhook returned', res.status, (await res.text()).slice(0, 300));
+  else console.log('discord: delivered', res.status);
   return res.ok;
 }
 
@@ -61,11 +63,13 @@ async function sendEmail(subject: string, fields: Field[], replyTo?: string) {
     method: 'POST', headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({ from, to: to.split(',').map((s) => s.trim()), subject, html, text, ...(replyTo ? { reply_to: replyTo } : {}) }),
   });
+  if (!res.ok) console.error('email: resend returned', res.status, (await res.text()).slice(0, 300));
   return res.ok;
 }
 
 export async function notifyAll(subject: string, fields: Field[], color: number, replyTo?: string, meta: { form: string; page?: string } = { form: 'form' }) {
   const results = await Promise.allSettled([sendDiscord(subject, fields, color, meta), sendEmail(subject, fields.map((f) => ({ name: label(f.name), value: f.value })), replyTo)]);
+  results.forEach((r, i) => { if (r.status === 'rejected') console.error(i ? 'email' : 'discord', 'failed:', String(r.reason)); });
   return results.some((r) => r.status === 'fulfilled' && r.value === true);
 }
 
