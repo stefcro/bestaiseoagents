@@ -44,7 +44,7 @@ const schema = [
           <Mark name={s.name} person={s.id} size="lg" />
           <h1>{s.name} <span class="h1-sub">{s.role}</span></h1>
         </div>
-        <p class="rk-meta"><span>Researched <b>{fmtDate(s.researched)}</b></span><span><b>{s.facts.length}</b> sourced facts</span>{s.editor && <span><b>Runs this site</b></span>}</p>
+        <p class="rk-meta"><span>Researched <b>{fmtDate(s.researched)}</b></span><span><b>{s.facts.length}</b> sourced facts</span></p>
         <p class="lead">{s.knownFor}.</p>
         <div class="btns" style="margin-top:18px">
           <a class="btn primary" href={s.website} rel="noopener" target="_blank" data-outbound={s.id}>Visit {host} <Icon name="external-link" size={16} /></a>

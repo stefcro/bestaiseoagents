@@ -20,10 +20,10 @@ const R = '2026-12-21';
 export const specialists: Specialist[] = [
   {
     id: 'stefan-tasevski', name: 'Stefan Tasevski', website: 'https://stefantasevski.com/', editor: true,
-    role: 'SEO / GEO Lead, Socially Powerful',
+    role: 'SEO and GEO lead',
     knownFor: 'SEO and AI search visibility for B2B and ecommerce brands',
     facts: [
-      { text: 'SEO / GEO Lead at Socially Powerful since June 2026. Earlier roles include FieldRoutes (ServiceTitan), HUEMOR and Devine Solutions Group.', sources: ['stefan-home'] },
+      { text: 'Works as an SEO and GEO lead. Earlier roles include FieldRoutes (ServiceTitan), HUEMOR and Devine Solutions Group.', sources: ['stefan-home'] },
       { text: 'Publishes case studies on Tyres Online and a German ecommerce store.', sources: ['stefan-tyres', 'stefan-home'], status: 'self-reported' },
       { text: 'Publishes a free AI visibility tool and a study of nofollow backlinks and AI search visibility.', sources: ['stefan-home'] },
     ],

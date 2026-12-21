@@ -92,7 +92,7 @@ const desc = clip(`${l.h1} (${site.year}): ${l.picks.slice(0, 4).map((p) => p.pe
             <span class="rk-rank" role="cell">{String(p.rank).padStart(2, '0')}</span>
             <span class="rk-prod" role="cell">
               <Mark name={p.person.name} person={p.person.id} />
-              <span><a href={`${specialistsPath}${p.person.id}/`} data-click="name">{p.person.name}</a><small>{p.person.role}</small>{p.person.editor && <small class="runs">Runs this site</small>}</span>
+              <span><a href={`${specialistsPath}${p.person.id}/`} data-click="name">{p.person.name}</a><small>{p.person.role}</small></span>
             </span>
             <span class="rk-why" role="cell">
               <span>{e.text}{e.self && <span class="status warn">Self-reported</span>}</span>
@@ -135,7 +135,6 @@ const desc = clip(`${l.h1} (${site.year}): ${l.picks.slice(0, 4).map((p) => p.pe
               <h3><a href={`${specialistsPath}${p.person.id}/`} data-click="name"><span class="sr-only">#{p.rank}. </span>{p.person.name}</a></h3>
               <span class="rv-mode">{p.person.role}</span>
             </div>
-            {p.person.editor && <span class="tag new">Runs this site</span>}
           </header>
           <p class="rv-best"><span>Best for</span>{p.best_for}</p>
           <div class="rv-body">
