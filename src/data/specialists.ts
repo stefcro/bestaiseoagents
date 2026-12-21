@@ -11,7 +11,6 @@ export type Specialist = {
   role: string; // current role or company, as the sources state it
   knownFor: string; // our one-line summary, max ~90 chars
   facts: PersonFact[];
-  editor?: boolean; // runs this site: disclosed wherever the person is listed
   // Optional longer profile, in the person's own account of their work: written from their own site and description of their work.
   profile?: { intro: string; focus: { title: string; text: string }[]; sources: string[] };
   researched: string;
@@ -21,7 +20,7 @@ const R = '2026-12-21';
 
 export const specialists: Specialist[] = [
   {
-    id: 'stefan-tasevski', name: 'Stefan Tasevski', website: 'https://stefantasevski.com/', editor: true,
+    id: 'stefan-tasevski', name: 'Stefan Tasevski', website: 'https://stefantasevski.com/',
     role: 'SEO and GEO lead',
     knownFor: 'E-E-A-T-led SEO, GEO and CRO for B2B SaaS and ecommerce brands',
     profile: {
@@ -406,7 +405,6 @@ export const specialists: Specialist[] = [
 ];
 
 export const specialistById = Object.fromEntries(specialists.map((s) => [s.id, s]));
-export const editor = specialists.find((s) => s.editor)!;
 
 export type SpecialistPick = { rank: number; best_for: string; why: string; lead?: string; evidence?: string[]; person: Specialist };
 export type SpecialistList = {

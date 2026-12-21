@@ -8,7 +8,7 @@ import Icon from '../components/Icon.astro';
 import Faq from '../components/Faq.astro';
 import { sourceById } from '../data/sources';
 import { site, fmtDate, clip, lc } from '../data/site';
-import { specialistLists, specialistMeta, specialistsPath, editor, type SpecialistList } from '../data/specialists';
+import { specialistLists, specialistMeta, specialistsPath, type SpecialistList } from '../data/specialists';
 import { itemList, breadcrumbs, faqPage } from '../lib/schema';
 
 export function getStaticPaths() {
@@ -17,14 +17,12 @@ export function getStaticPaths() {
 const { l } = Astro.props as { l: SpecialistList };
 const listId = `specialists_${l.id.replace(/-/g, '_')}`;
 const top = l.picks[0];
-const editorPick = l.picks.find((p) => p.person.editor);
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'SEO specialists', path: specialistsPath }, { name: l.short, path: l.path }];
 const others = specialistLists.filter((x) => x.id !== l.id);
 const faqs = [
   { q: `Who is the best ${l.short} specialist?`, a: `${top.person.name} is first on our ${l.short} list, best for ${lc(top.best_for)}. ${top.why}` },
   { q: `Which ${l.short} specialist should I hire?`, a: l.picks.slice(0, 5).map((p) => `${p.person.name} for ${lc(p.best_for)}.`).join(' ') + ` The full list of ${l.picks.length} is above.` },
   { q: 'How did you choose these specialists?', a: `We looked at ${specialistMeta.criteria.map((c) => lc(c.label)).join(', ')}, using the person’s own site and independent roundups. Reviewed ${fmtDate(specialistMeta.reviewed)}. Paid inclusions are accepted and labelled Sponsored.` },
-  { q: 'Is anyone on this list connected to this site?', a: `Yes. ${editor.name}, who runs this site, is #${editorPick?.rank} on this list. His entry links to his own site, like everyone else’s.` },
   { q: 'How should I test a specialist before hiring?', a: l.hire_test },
 ];
 const schema = [
