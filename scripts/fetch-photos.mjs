@@ -11,9 +11,14 @@ await fs.mkdir(outDir, { recursive: true });
 const urls = JSON.parse(await fs.readFile(path.join(root, 'src/data/specialist-photos.json'), 'utf8'));
 const manifest = {};
 try { Object.assign(manifest, JSON.parse(await fs.readFile(manifestPath, 'utf8'))); } catch {}
-const UA = 'Mozilla/5.0 (compatible; BestAISEOAgentsBot/1.0; photo fetch)';
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
 
-async function one(id, url) {
+async function one(id, urls) {
+  let last = 'no url';
+  for (const url of [urls].flat()) { last = await tryOne(id, url); if (last.endsWith('ok')) return last; }
+  return last;
+}
+async function tryOne(id, url) {
   const ctl = new AbortController();
   const t = setTimeout(() => ctl.abort(), 10000);
   try {

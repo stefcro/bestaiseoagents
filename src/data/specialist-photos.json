@@ -1,17 +1,27 @@
 {
- "_note": "Portrait URLs from each person's own site (or employer's team page). scripts/fetch-photos.mjs downloads them at build time; anyone missing falls back to initials.",
+ "_note": "Portrait URLs from each person's own site, employer, publisher or conference speaker page. A list is tried in order. scripts/fetch-photos.mjs downloads them at build time; anyone missing falls back to initials.",
  "stefan-tasevski": "https://stefantasevski.com/assets/stefan.webp",
  "kevin-indig": "https://static.wixstatic.com/media/53a78e_187860df01884b4a89c7c250139c0c02~mv2.png/v1/fill/w_980,h_1376,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/Kevin%20Indig%20Profile%20Picture.png",
  "eli-schwartz": "https://static.wixstatic.com/media/80139c_f62b8a3fccc64681a83a6971ba5f97a4~mv2.jpeg/v1/fill/w_1280,h_720,al_c/80139c_f62b8a3fccc64681a83a6971ba5f97a4~mv2.jpeg",
- "gaetano-dinardi": "https://gaetanoimport-com.ekstaging.com/wp-content/uploads/2022/04/gaetano-dinardi-compressed.png",
+ "gaetano-dinardi": [
+  "https://officialgaetano.com/wp-content/uploads/2022/04/gaetano-dinardi-compressed.png",
+  "https://gaetanoimport-com.ekstaging.com/wp-content/uploads/2022/04/gaetano-dinardi-compressed.png"
+ ],
  "alex-birkett": "https://alexbirkett.com/wp-content/uploads/2022/05/20220507_124943_2022_05_07_Alex-Birkett_Alex%40beomniscient.com_karissa%40beomniscient.com_GFX-50S_117-mm_Shotby_YannikLove_034_RT-Upload_.jpg",
  "matt-bowers": "https://mattb.rs/_next/image?url=%2Fimages%2Fmb-avatar.avif&w=640&q=75",
- "aleyda-solis": "https://www.aleydasolis.com/wp-content/uploads/2023/06/aleyda-solis-profile-pic-1024x1024.png",
+ "aleyda-solis": [
+  "https://cdn.sanity.io/images/k9rf0rwu/production/3c1edab49187448dcf3b6de28dede9bf1a618a68-2048x2048.png?rect=129,0,1791,2048&w=640&h=732&auto=format",
+  "https://www.aleydasolis.com/wp-content/uploads/2025/03/aleyda_solis.png",
+  "https://www.aleydasolis.com/wp-content/uploads/2023/06/aleyda-solis-profile-pic-1024x1024.png"
+ ],
  "brodie-clark": "https://brodieclark.com/wp-content/uploads/2019/11/brodie-clark-seo-consultant.jpeg",
  "luke-carthy": "https://lukecarthy.com/wp-content/uploads/2026/11/luke-carthy-headshot.jpg",
  "sam-underwood": "https://www.samunderwood.co.uk/_astro/sam.BGonTOA4_Z2i6KMw.jpg",
  "louis-smith": "https://www.louissmith.co.uk/__l5e/assets-v1/b8cd6d62-d2b6-4f83-893f-571716633615/louis-smith-portrait.png",
- "nick-leroy": "https://nickleroy.com/wp-content/uploads/2025/04/cropped-NLeRoy_headshot-270x270.png",
+ "nick-leroy": [
+  "https://nickleroy.com/wp-content/uploads/2025/04/cropped-NLeRoy_headshot-270x270.png",
+  "https://nickleroy.com/wp-content/themes/trydo-child/assets/images/home-hero-v3/nick-cutout.webp"
+ ],
  "lily-ray": "https://lilyray.nyc/wp-content/uploads/2018/05/lily_ray_205.jpg",
  "josh-blyskal": "https://www.joshblyskal.com/images/headshot.jpg",
  "mostafa-elbermawy": "https://cdn.prod.website-files.com/6220244ad6c7a7e70fbf6593/6a71c635b7ba790f1150b122_Polaroid_BlueGlasses%201%20(1).png",
@@ -22,5 +32,15 @@
  "rand-fishkin": "https://sparktoro.com/img/team/rand.f17631d065a324e116d18f97610a0f01.jpg",
  "mark-williams-cook": "https://withcandour.co.uk/img/asset/YXNzZXRzL3RlYW0tbWVtYmVycy9tYXJrX3dpbGxpYW1zLWNvb2suanBn/mark_williams-cook.jpg?w=560&h=560&fit=crop&fm=webp&s=dd832a4dd3006623853a2374e533ca72",
  "ana-precup": "https://anaprecup.com/wp-content/uploads/2026/08/poza-ana-precup.avif",
- "edward-sturm": "https://edwardsturm.com/wp-content/uploads/2022/12/Edward-Sturm-Speaking.png"
+ "edward-sturm": "https://edwardsturm.com/wp-content/uploads/2022/12/Edward-Sturm-Speaking.png",
+ "mike-king": "https://cdn.sanity.io/images/k9rf0rwu/production/f8c30f4bb518079224b29cd72876b62981a6008f-3071x3071.jpg?rect=194,0,2685,3071&w=640&h=732&auto=format",
+ "taylor-scher": "https://cdn.prod.website-files.com/685eaef54a56f141a1596d39/68631f25674fe7ab3665b5bd_6dd21b6b2bd82f12e5a963b64a4c3aca_taylor-scher-pop-out-headshot.webp",
+ "john-henry-scherck": "https://cdn.prod.website-files.com/6196a720ff4de65ab5e912bb/61e202a41141f705f4baeeae_JH-Circle-Test.jpg",
+ "andrew-shotland": "https://www.localseoguide.com/assets/andrew-shotland.jpg",
+ "ethan-smith": "https://graphite.io/images/researcher-ethan.webp",
+ "ross-hudgens": "https://www.siegemedia.com/wp-content/uploads/2014/10/ross-headshot-bw-light-gray-background-800x800-1.jpg",
+ "tom-critchlow": "https://tomcritchlow.com/images/tomsmallnew.JPG",
+ "areej-abuali": "https://cdn.koganpage.com/convert/media/public/image/author_areej-abuali.jpg/r%5Bwidth%5D=1280/author_areej-abuali.jpg",
+ "chris-long": "https://cdn.sanity.io/images/k9rf0rwu/production/1e43b948bd06301d91a57920347e6d9ea722e881-236x214.jpg?rect=25,0,187,214&w=640&h=732&auto=format",
+ "metehan-yesilyurt": "https://cdn.sanity.io/images/k9rf0rwu/production/f42d1ccab8fb424b54c0e191e4e613df640e10c6-2000x2000.png?rect=126,0,1749,2000&w=640&h=732&auto=format"
 }
