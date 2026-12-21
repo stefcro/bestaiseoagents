@@ -4,11 +4,12 @@ import Crumbs from '../components/Crumbs.astro';
 import Sources from '../components/Sources.astro';
 import Mark from '../components/Mark.astro';
 import Icon from '../components/Icon.astro';
-import PairCard from '../components/PairCard.astro';
+import ScoreRing from '../components/ScoreRing.astro';
 import { taskIcon, modeIcon } from '../data/icons';
 import Faq from '../components/Faq.astro';
 import { site, fmtDate, clip, lc } from '../data/site';
 import { categories, type Category } from '../data/categories';
+import { sourceByUrl } from '../data/sources';
 import { itemList, breadcrumbs, faqPage } from '../lib/schema';
 import { pairs, pairPath } from '../data/compare';
 
@@ -19,7 +20,7 @@ const { c } = Astro.props as { c: Category };
 const listId = `best_${c.id.replace(/-/g, '_')}`;
 const winner = c.picks[0];
 const runnersUp = c.picks.slice(1, 3).map((p) => p.name + ' (' + p.score + '/100)').join(' and ');
-const crumbs = [{ name: 'Home', path: '/' }, { name: c.short, path: c.path }];
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Rankings', path: '/#tasks' }, { name: c.short, path: c.path }];
 const others = categories.filter((x) => x.id !== c.id);
 const taskPairs = pairs.filter((p) => p.shared.some((s) => s.category.id === c.id && s.a.rank <= 5 && s.b.rank <= 5)).sort((x, y) => { const r = (p: any) => { const s = p.shared.find((z: any) => z.category.id === c.id); return s.a.rank + s.b.rank * 1.01; }; return r(x) - r(y); });
 const faqs = [
@@ -31,62 +32,92 @@ const faqs = [
 const schema = [
   { '@type': 'CollectionPage', name: c.h1, url: site.url + c.path, dateModified: site.reviewed, isPartOf: { '@id': `${site.url}/#website` } },
   itemList(c.h1, c.picks.map((p) => ({ name: p.name, path: `/agents/${p.agent.id}/` }))),
-  breadcrumbs(crumbs),
+  breadcrumbs([{ name: 'Home', path: '/' }, { name: c.short, path: c.path }]),
   faqPage(faqs),
 ];
 const desc = clip(`Top 10 AI SEO agents and tools for ${c.lower}, scored on four weighted criteria: ${c.picks.slice(0, 3).map((p) => p.name).join(', ')} and more, with vendor sources.`);
+
+// Short date, e.g. "15 Dec 2026", for source chips.
+const shortDate = (iso: string) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const host = (u: string) => new URL(u).hostname.replace(/^www\./, '');
+// The first sentence of the rationale is the headline reason; its first source backs it.
+const lead = (s: string) => (s.match(/^.+?[.!?](?=\s|$)/)?.[0] ?? s);
+const chip = (urls: string[]) => { const u = urls[0]; const s = sourceByUrl[u]; return { url: u, host: host(u), date: shortDate(s?.accessed ?? site.reviewed) }; };
+const modes = [...new Set(c.picks.map((p) => p.mode))];
+const podium = [c.picks[1], c.picks[0], c.picks[2]].filter(Boolean);
+const shades = ['s1', 's2', 's3', 's4'];
 ---
 <Base title={`${c.h1} (${site.year})`} description={desc} schema={schema} pageType="ranking" pageId={`ranking:${c.id}`}>
-  <Crumbs items={crumbs} />
-  <section class="hero" style="padding-top:28px">
-    <div class="wrap">
-      <span class="task-icon"><Icon name={taskIcon[c.id]} size={24} /></span>
-      <span class="eyebrow">Top 10 · {c.short}</span>
-      <h1>{c.h1.replace(/ for .*/, ' for ')}<span class="hl">{c.short}</span></h1>
-      <p class="lead">{c.intro}</p>
-      <div class="answer"><b>Short answer</b><p>The best AI SEO agent for {c.lower} is <b>{winner.name}</b> ({winner.score}/100), best for {lc(winner.best_for)}. Runners-up: {runnersUp}. {winner.rationale}</p></div>
+  <section class="rk-hero">
+    <Crumbs items={crumbs} />
+    <div class="wrap rk-hero-grid">
+      <div>
+        <span class="rk-kicker"><Icon name={taskIcon[c.id]} size={15} /> Top 10 · {c.short}</span>
+        <h1>{c.h1.replace(/ for .*/, ' for ')}<span class="hl">{c.lower}</span></h1>
+        <p class="rk-meta">
+          <span><b>{c.picks.length}</b> products scored</span>
+          <span>Reviewed <b>{shortDate(site.reviewed)}</b></span>
+          <a href="/how-we-rank/">How we score</a>
+        </p>
+        <p class="lead">{c.intro}</p>
+        <div class="answer rk-answer"><b>Short answer</b><p>The best AI SEO agent for {c.lower} is <b>{winner.name}</b> ({winner.score}/100), best for {lc(winner.best_for)}. Runners-up: {runnersUp}. {winner.rationale}</p></div>
+        <nav class="rk-jump" aria-label="On this page">
+          <a href="#table">Top 10 table</a><a href="#scoring">Scoring</a><a href="#reviews">Reviews</a>{taskPairs.length > 0 && <a href="#h2h">Head to head</a>}<a href="#faq">FAQ</a>
+        </nav>
+      </div>
+      <ol class="rk-podium" aria-label={`Top three for ${c.lower}`}>
+        {podium.map((p) => (
+          <li class={`pod pod-${p.rank}`} style={`order:${p.rank === 1 ? 2 : p.rank === 2 ? 1 : 3}`}>
+            <a href={`/agents/${p.agent.id}/`} data-click="podium" data-item={p.agent.id}>
+              <span class="pod-rank">#{p.rank}</span>
+              <Mark name={p.name} website={p.agent.website} />
+              <span class="pod-name">{p.name}</span>
+              <ScoreRing score={p.score} size={p.rank === 1 ? 84 : 64} inverse={p.rank === 1} />
+              <span class="pod-for">{p.best_for}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 
-  <section class="block" style="padding-top:36px">
+  <div class="rk-strip">
+    <div class="wrap"><Icon name="info" size={16} /><span>{site.disclosure} <a href="/how-we-rank/">Method</a></span></div>
+  </div>
+
+  <section class="rk-section" id="table">
     <div class="wrap">
-      <div class="disclosure">
-        <span class="when">Reviewed {fmtDate(site.reviewed)}</span>
-        <span>{site.disclosure} <a href="/how-we-rank/">How we score</a>.</span>
+      <div class="rk-head">
+        <h2>Top 10 AI SEO agents for {c.lower} compared</h2>
+        <p class="muted">Ranked by editorial fit for this task only. Each reason links to the vendor page it comes from.</p>
       </div>
-
-      <h2 class="h-icon" style="margin-top:32px"><Icon name="scale" size={26} /> How we scored {c.lower}</h2>
-      <p class="muted" style="margin-top:0">Each product gets 0 to 5 on four criteria. The weights below turn those into an editorial fit score out of 100. Price, affiliate payouts and review counts carry no weight.</p>
-      <div class="criteria">
-        {c.criteria.map((k) => (
-          <div class="crit">
-            <span class="w">{k.weight}%</span>
-            <h3>{k.label}</h3>
-            <p>{k.question}</p>
+      <div class="rk-filter" role="group" aria-label="Filter by mode">
+        <span class="rk-filter-label">Mode</span>
+        <button type="button" class="chip on" data-mode-filter="" aria-pressed="true">All</button>
+        {modes.map((m) => <button type="button" class="chip" data-mode-filter={m} aria-pressed="false"><Icon name={modeIcon(m)} size={13} />{m}</button>)}
+        <span class="rk-count" aria-live="polite"><b data-count>{c.picks.length}</b> of {c.picks.length} listed</span>
+      </div>
+      <div class="rk-table" role="table" aria-label={`${c.short}: the top 10 compared`}>
+        <div class="rk-tr rk-th" role="row">
+          <span role="columnheader">Rank</span><span role="columnheader">Product</span><span role="columnheader">Why it ranks</span><span role="columnheader">Best for</span><span role="columnheader" class="r">Fit score</span>
+        </div>
+        {c.picks.map((p) => { const ch = chip(p.sources); return (
+          <div class={`rk-tr ${p.rank === 1 ? 'top' : ''}`} role="row" data-item={p.agent.id} data-name={p.name} data-list={listId} data-position={p.rank} data-rank={p.rank} data-score={p.score} data-mode={p.mode} data-cats={c.id}>
+            <span class="rk-rank" role="cell">{String(p.rank).padStart(2, '0')}</span>
+            <span class="rk-prod" role="cell">
+              <Mark name={p.name} website={p.agent.website} />
+              <span><a href={`/agents/${p.agent.id}/`} data-click="name">{p.name}</a><small class="tag-icon"><Icon name={modeIcon(p.mode)} size={12} />{p.mode}</small></span>
+            </span>
+            <span class="rk-why" role="cell">
+              <span>{lead(p.rationale)}</span>
+              <a class="src-chip" href={ch.url} rel="noopener nofollow" target="_blank" data-track="source"><i aria-hidden="true"></i>{ch.host} · {ch.date}</a>
+            </span>
+            <span class="rk-for" role="cell"><span class="rk-label">Best for</span>{p.best_for}</span>
+            <span class="rk-score" role="cell"><b>{p.score}</b><span class="of">/100</span><span class="bar" aria-hidden="true"><i style={`width:${p.score}%`}></i></span></span>
           </div>
-        ))}
+        ); })}
       </div>
-
-      <h2 class="h-icon" style="margin-top:40px"><Icon name="table" size={26} /> Top 10 AI SEO agents for {c.lower} compared</h2>
-      <div class="table-wrap" style="margin-top:16px">
-        <table class="ranked">
-          <caption>{c.short}: the top 10 compared. Scores are editorial fit out of 100 for this task only.</caption>
-          <thead><tr><th scope="col">Rank</th><th scope="col">Product</th><th scope="col">Mode</th><th scope="col">Best for</th><th scope="col">Criteria (0–5)</th><th scope="col">Editorial fit</th></tr></thead>
-          <tbody>
-            {c.picks.map((p) => (
-              <tr data-item={p.agent.id} data-name={p.name} data-list={listId} data-position={p.rank} data-rank={p.rank} data-score={p.score} data-mode={p.mode} data-cats={c.id}>
-                <td class="rank">{p.rank}</td>
-                <th scope="row"><span class="prod"><Mark name={p.name} website={p.agent.website} size="sm" /><a href={`/agents/${p.agent.id}/`} data-click="name">{p.name}</a></span></th>
-                <td><span class="tag mode tag-icon"><Icon name={modeIcon(p.mode)} size={12} />{p.mode}</span></td>
-                <td>{p.best_for}</td>
-                <td class="crit-scores">{c.criteria.map((k, i) => <span>{i > 0 && ' · '}{k.label} <b>{p.scores[k.key]}</b></span>)}</td>
-                <td class="fit"><b>{p.score}</b><span class="of">/100</span><span class="bar" aria-hidden="true"><i style={`width:${p.score}%`}></i></span></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
+      <p class="rk-note">A filter hides rows and keeps their rank numbers. Price, affiliate payouts and review counts carry no weight.</p>
       <details class="modes">
         <summary class="h-icon"><Icon name="info" size={18} /> What the modes mean</summary>
         <dl>
@@ -96,49 +127,64 @@ const desc = clip(`Top 10 AI SEO agents and tools for ${c.lower}, scored on four
           <dt class="h-icon"><Icon name="sliders-horizontal" size={16} /> Configurable agent, workflow or automation</dt><dd>You set the rules, schedule or triggers and the product runs the steps, usually with approval settings.</dd>
         </dl>
       </details>
+    </div>
+  </section>
 
-      <h2 class="h-icon" style="margin-top:40px"><Icon name="list-ordered" size={26} /> The top 10 reviewed, one by one</h2>
-      {c.picks.map((p) => (
-        <article class={`pick ${p.rank === 1 ? 'winner' : ''}`} data-item={p.agent.id} data-name={p.name} data-list={`${listId}_reasons`} data-position={p.rank} data-rank={p.rank} data-score={p.score} data-mode={p.mode} data-cats={c.id}>
-          <div class="pos">#{p.rank}</div>
-          <div>
-            {p.rank === 1 && <span class="winner-tag tag-icon"><Icon name="trophy" size={13} /> Top fit for {c.lower}</span>}
-            <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
-              <Mark name={p.name} website={p.agent.website} />
-              <h3 style="margin:0;flex:1;min-width:180px"><a href={`/agents/${p.agent.id}/`} data-click="name"><span class="sr-only">#{p.rank}. </span>{p.name}</a></h3>
-              <span class="fit-badge"><b>{p.score}</b>/100 <small>editorial fit</small></span>
-            </div>
-            <dl>
-              <dt>Mode</dt><dd><span class="tag mode tag-icon"><Icon name={modeIcon(p.mode)} size={12} />{p.mode}</span></dd>
-              <dt>Best fit</dt><dd><b>{p.best_for}</b></dd>
-              <dt>Why</dt><dd>{p.rationale}</dd>
-              <dt>Tradeoff</dt><dd>{p.tradeoff}</dd>
-              <dt>Criteria</dt><dd class="crit-scores">{c.criteria.map((k, i) => <span>{i > 0 && ' · '}{k.label} <b>{p.scores[k.key]}/5</b></span>)}</dd>
-              <dt>Vendor sources</dt><dd><Sources urls={p.sources} /></dd>
-            </dl>
-            <div class="btns">
-              <a class="btn small" href={`/agents/${p.agent.id}/`} data-click="profile">Full profile</a>
-              <a class="btn small" href={p.agent.website} rel="noopener" target="_blank" data-click="website" data-outbound={p.agent.id}>Visit {p.agent.vendor} <Icon name="external-link" size={14} /></a>
-            </div>
+  <section class="rk-section rk-band" id="scoring">
+    <div class="wrap">
+      <h2>How this ranking is scored</h2>
+      <p class="rk-sub">Each product gets 0 to 5 on four criteria. The weights turn those into an editorial fit score out of 100.</p>
+      <div class="weights">
+        {c.criteria.map((k, i) => (
+          <div class="wt" style={`flex:${k.weight} 1 0`}>
+            <span class={`wt-bar ${shades[i]}`}>{k.weight}</span>
+            <h3>{k.label}</h3>
+            <p>{k.question}</p>
           </div>
+        ))}
+      </div>
+      <a class="btn dark" href="/how-we-rank/">The full method <Icon name="arrow-right" size={16} /></a>
+    </div>
+  </section>
+
+  <section class="rk-section" id="reviews">
+    <div class="wrap">
+      <div class="rk-head"><h2>The top 10 reviewed, one by one</h2></div>
+      {c.picks.map((p) => (
+        <article class={`rv ${p.rank === 1 ? 'top' : ''}`} id={`rank-${p.rank}`} data-item={p.agent.id} data-name={p.name} data-list={`${listId}_reasons`} data-position={p.rank} data-rank={p.rank} data-score={p.score} data-mode={p.mode} data-cats={c.id}>
+          <header class="rv-head">
+            <span class="rv-rank">#{p.rank}</span>
+            <Mark name={p.name} website={p.agent.website} size="lg" />
+            <div class="rv-title">
+              {p.rank === 1 && <span class="winner-tag tag-icon"><Icon name="trophy" size={13} /> Top fit for {c.lower}</span>}
+              <h3><a href={`/agents/${p.agent.id}/`} data-click="name"><span class="sr-only">#{p.rank}. </span>{p.name}</a></h3>
+              <span class="rv-mode tag-icon"><Icon name={modeIcon(p.mode)} size={13} />{p.mode}</span>
+            </div>
+            <ScoreRing score={p.score} size={72} />
+          </header>
+          <p class="rv-best"><span>Best fit</span>{p.best_for}</p>
+          <div class="rv-body">
+            <div><h4>Why it ranks</h4><p>{p.rationale}</p></div>
+            <div><h4>Tradeoff</h4><p>{p.tradeoff}</p></div>
+          </div>
+          <ul class="rv-crit" aria-label="Criteria scores, 0 to 5">
+            {c.criteria.map((k) => (
+              <li><span>{k.label}</span><span class="pips" aria-hidden="true">{[1, 2, 3, 4, 5].map((n) => <i class={n <= p.scores[k.key] ? 'on' : ''}></i>)}</span><b>{p.scores[k.key]}/5</b></li>
+            ))}
+          </ul>
+          <footer class="rv-foot">
+            <span class="rv-src"><span class="rk-label">Sources</span><Sources urls={p.sources} /></span>
+            <span class="btns">
+              <a class="btn small" href={`/agents/${p.agent.id}/`} data-click="profile">Full profile</a>
+              <a class="btn small primary" href={p.agent.website} rel="noopener" target="_blank" data-click="website" data-outbound={p.agent.id}>Visit {p.agent.vendor} <Icon name="external-link" size={14} /></a>
+            </span>
+          </footer>
         </article>
       ))}
 
-      <h2 class="h-icon" style="margin-top:40px"><Icon name="book-open" size={26} /> How our list compares with published roundups</h2>
-      <p>{c.external_comparison}</p>
-      <p class="muted" style="font-size:.92rem">We use roundups to challenge our picks, not to score them. Their publishers may have commercial relationships, define the category differently or draw on the same vendor material.</p>
-      <ul class="roundups">
-        {c.roundups.map((r) => <li><a href={r.url} rel="noopener nofollow" target="_blank" data-track="roundup">{r.title}</a> <span class="muted">· {r.publisher}</span></li>)}
-      </ul>
-
-      <div class="buyer-test">
-        <h2 class="h-icon"><Icon name="flask-conical" size={26} /> Try this before you buy</h2>
-        <p>{c.buyer_test}</p>
-      </div>
-
       {c.alsoConsider.length > 0 && (
-        <>
-          <h2 style="margin-top:40px">Also worth considering</h2>
+        <div class="also">
+          <h2>Also worth considering</h2>
           <p class="muted">Documented this research cycle but not scored for this task. Shown in no particular order.</p>
           <div class="grid">
             {c.alsoConsider.map((x, i) => (
@@ -150,23 +196,75 @@ const desc = clip(`Top 10 AI SEO agents and tools for ${c.lower}, scored on four
               </article>
             ))}
           </div>
-        </>
+        </div>
       )}
-
-      {taskPairs.length > 0 && (
-        <>
-          <h2 class="h-icon" style="margin-top:48px"><Icon name="git-compare" size={26} /> Compare the top {c.lower} picks head to head</h2>
-          <div class="pair-grid">{taskPairs.slice(0, 6).map((p) => <PairCard pair={p} task={c.id} />)}</div>
-          <p><a href="/compare/">All comparisons</a></p>
-          <p><a class="btn small" href="/find-an-agent/">Not sure? Use the agent finder <Icon name="arrow-right" size={14} /></a></p>
-        </>
-      )}
-
-      <h2 style="margin-top:48px">AI SEO agent rankings for other tasks</h2>
-      <ul>{others.map((o) => <li><a href={o.path}>Best AI SEO agents for {o.lower}</a> · top fit: {o.picks[0].name}</li>)}</ul>
-
-      <h2 style="margin-top:40px">AI agents for {c.lower}: FAQ</h2>
-      <Faq faqs={faqs} />
     </div>
   </section>
+
+  <section class="rk-section rk-band">
+    <div class="wrap rk-two">
+      <div>
+        <h2 class="h-icon"><Icon name="book-open" size={26} /> How our list compares with published roundups</h2>
+        <p>{c.external_comparison}</p>
+        <p class="muted" style="font-size:.92rem">We use roundups to challenge our picks, not to score them. Their publishers may have commercial relationships, define the category differently or draw on the same vendor material.</p>
+        <ul class="roundups">
+          {c.roundups.map((r) => <li><a href={r.url} rel="noopener nofollow" target="_blank" data-track="roundup">{r.title}</a> <span class="muted">· {r.publisher}</span></li>)}
+        </ul>
+      </div>
+      <div class="buyer-test">
+        <h2 class="h-icon"><Icon name="flask-conical" size={26} /> Try this before you buy</h2>
+        <p>{c.buyer_test}</p>
+      </div>
+    </div>
+  </section>
+
+  {taskPairs.length > 0 && (
+    <section class="rk-section" id="h2h">
+      <div class="wrap">
+        <div class="rk-head"><h2>Head to head</h2><p class="muted">The leading picks for {c.lower}, compared on the same sources.</p></div>
+        <div class="h2h">
+          {taskPairs.slice(0, 9).map((pr) => { const s = pr.shared.find((x) => x.category.id === c.id)!; return (
+            <a class="h2h-card" href={pairPath(pr)}>
+              <span class="h2h-marks"><Mark name={pr.a.name} website={pr.a.website} size="sm" /><em>vs</em><Mark name={pr.b.name} website={pr.b.website} size="sm" /></span>
+              <span class="h2h-names"><b>{pr.a.name}</b> vs <b>{pr.b.name}</b></span>
+              <span class="h2h-scores">#{s.a.rank} · {s.a.score}/100 <span>vs</span> #{s.b.rank} · {s.b.score}/100</span>
+            </a>
+          ); })}
+        </div>
+        <p class="btns" style="margin-top:20px"><a class="btn small" href="/compare/">All comparisons <Icon name="arrow-right" size={14} /></a><a class="btn small" href="/find-an-agent/">Not sure? Use the agent finder <Icon name="arrow-right" size={14} /></a></p>
+      </div>
+    </section>
+  )}
+
+  <section class="rk-section" id="faq">
+    <div class="wrap rk-faq">
+      <div>
+        <h2>AI agents for {c.lower}: FAQ</h2>
+        <Faq faqs={faqs} />
+      </div>
+      <aside>
+        <div class="missing">
+          <h2>Missing from this ranking?</h2>
+          <p>If you make an AI SEO agent for {c.lower} and publish documentation for it, send it in. It is scored once we can check it against the vendor’s own pages.</p>
+          <p class="btns"><a class="btn primary" href="/submit/" data-cta="ranking_submit">Submit an agent</a></p>
+          <a class="arrow-link" href="/contact/">Correct a listing <Icon name="arrow-right" size={14} /></a>
+        </div>
+        <h3 class="more-h">More rankings</h3>
+        <ul class="more-chips">{others.map((o) => <li><a href={o.path} title={`Top fit: ${o.picks[0].name}`}><Icon name={taskIcon[o.id]} size={13} />{o.short}</a></li>)}</ul>
+      </aside>
+    </div>
+  </section>
+
+  <script>
+    const btns = document.querySelectorAll<HTMLButtonElement>('[data-mode-filter]');
+    const rows = document.querySelectorAll<HTMLElement>('.rk-table .rk-tr[data-mode]');
+    const count = document.querySelector('[data-count]');
+    btns.forEach((b) => b.addEventListener('click', () => {
+      const m = b.dataset.modeFilter;
+      btns.forEach((x) => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); });
+      let n = 0;
+      rows.forEach((r) => { const show = !m || r.dataset.mode === m; r.hidden = !show; if (show) n++; });
+      if (count) count.textContent = String(n);
+    }));
+  </script>
 </Base>

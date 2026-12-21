@@ -18,12 +18,16 @@ const rows = pickerRows.map((r) => ({ ...r, setup: setupGroups.find((g) => g.mod
 const tasks = categories.map((c) => ({ id: c.id, label: c.short, path: c.path }));
 ---
 <Base title={`Find the Right AI SEO Agent for Your Task (${site.year})`} description="Answer three questions (task, setup and budget) and get the three best-fitting AI SEO agents from our top 10 lists, plus other options to consider." schema={[breadcrumbs(crumbs)]} pageType="picker" pageId="picker">
-  <Crumbs items={crumbs} />
-  <section class="block" style="padding-top:24px">
+  <section class="rk-hero page-hero">
+    <Crumbs items={crumbs} />
     <div class="wrap">
-      <span class="eyebrow">Agent finder</span>
+      <span class="rk-kicker">Agent finder</span>
       <h1>Find the right AI SEO agent</h1>
       <p class="lead">Three questions. We match your answers against our top 10 lists and show the three best fits, then other options worth a look.</p>
+    </div>
+  </section>
+  <section class="block">
+    <div class="wrap">
 
       <form class="picker" id="picker" onsubmit="return false">
         <fieldset>

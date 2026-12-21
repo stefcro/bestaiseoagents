@@ -6,11 +6,15 @@ import { breadcrumbs } from '../lib/schema';
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Submit an agent', path: '/submit/' }];
 ---
 <Base title="Submit an AI SEO Agent for Review | Best AI SEO Agents" description="Submit an AI SEO agent for free review. Send documentation links for each capability; listing is free and positions are never sold." schema={[breadcrumbs(crumbs)]} pageType="submit" pageId="submit">
-  <Crumbs items={crumbs} />
-  <section class="block" style="padding-top:24px"><div class="wrap" style="max-width:820px">
-    <span class="eyebrow">Free listing</span>
-    <h1>Submit an AI SEO agent</h1>
-    <p class="lead">Listing is free. We review the documentation you link; submitting does not guarantee inclusion or a position.</p>
+  <section class="rk-hero page-hero">
+    <Crumbs items={crumbs} />
+    <div class="wrap">
+      <span class="rk-kicker">Free listing</span>
+      <h1>Submit an AI SEO agent</h1>
+      <p class="lead">Listing is free. We review the documentation you link; submitting does not guarantee inclusion or a position.</p>
+    </div>
+  </section>
+  <section class="block"><div class="wrap" style="max-width:820px">
     <form class="form" method="post" action="/api/submit/" data-form="submit_agent">
       <label>Agent or product name<input name="name" required maxlength="120" /></label>
       <label>Website<input name="website" type="url" required maxlength="300" placeholder="https://" /></label>

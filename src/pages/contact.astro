@@ -5,10 +5,14 @@ import { breadcrumbs } from '../lib/schema';
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact/' }];
 ---
 <Base title="Contact and Corrections | Best AI SEO Agents" description="Contact the Best AI SEO Agents research desk about a correction, listing, partnership, press or privacy request. Please include a public source." schema={[breadcrumbs(crumbs), { '@type': 'ContactPage', name: 'Contact' }]} pageType="contact" pageId="contact">
-  <Crumbs items={crumbs} />
-  <section class="block" style="padding-top:24px"><div class="wrap" style="max-width:820px">
-    <h1>Contact and corrections</h1>
-    <p class="lead">For a correction, please include a public source we can check.</p>
+  <section class="rk-hero page-hero">
+    <Crumbs items={crumbs} />
+    <div class="wrap">
+      <h1>Contact and corrections</h1>
+      <p class="lead">For a correction, please include a public source we can check.</p>
+    </div>
+  </section>
+  <section class="block"><div class="wrap" style="max-width:820px">
     <form class="form" method="post" action="/api/contact/" data-form="contact">
       <label>Topic<select name="topic" id="topic"><option value="general">General</option><option value="correction">Correction</option><option value="listing">Listing</option><option value="partnership">Partnership</option><option value="press">Press</option><option value="privacy">Privacy</option><option value="other">Other</option></select></label>
       <label>Agent or page this is about<input name="about" id="about" maxlength="200" placeholder="Name or URL" /></label>

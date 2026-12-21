@@ -4,6 +4,7 @@ import Crumbs from '../../components/Crumbs.astro';
 import Mark from '../../components/Mark.astro';
 import Icon from '../../components/Icon.astro';
 import Faq from '../../components/Faq.astro';
+import ScoreRing from '../../components/ScoreRing.astro';
 import PairCard from '../../components/PairCard.astro';
 import { site, fmtDate, clip, lc } from '../../data/site';
 import { pairs, pairPath, pairsFor, type Pair } from '../../data/compare';
@@ -69,31 +70,38 @@ const rows = [
 ];
 ---
 <Base title={`${name} (${site.year}): Which AI SEO Tool Fits?`} description={desc} schema={schema} pageType="comparison" pageId={`compare:${pair.slug}`} entity={{ id: pair.slug, name, type: 'comparison', agent_a: a.id, agent_b: b.id }}>
-  <Crumbs items={crumbs} />
-  <section class="hero" style="padding-top:28px">
-    <div class="wrap">
-      <div class="vs-head">
-        <Mark name={a.name} website={a.website} size="lg" />
-        <span class="vs">vs</span>
-        <Mark name={b.name} website={b.website} size="lg" />
+  <section class="rk-hero">
+    <Crumbs items={crumbs} />
+    <div class="wrap rk-hero-grid">
+      <div>
+        <span class="rk-kicker"><Icon name="git-compare" size={15} /> Head to head · {shared.map((s) => s.category.short).join(' · ')}</span>
+        <h1>{a.name} <span class="vs-word">vs</span> {b.name} <span class="h1-sub">compared for {shared.map((s) => s.category.lower).join(' and ')}</span></h1>
+        <p class="rk-meta"><span>Reviewed <b>{fmtDate(site.reviewed)}</b></span><span>Pricing checked <b>{fmtDate(pricingChecked)}</b></span><a href="/how-we-rank/">How we score</a></p>
+        <div class="answer rk-answer">
+          <b>Short answer</b>
+          <p>{verdict} Pick {a.name} for {lc(shared[0].a.best_for)}. Pick {b.name} for {lc(shared[0].b.best_for)}.</p>
+        </div>
       </div>
-      <span class="eyebrow">Head to head · {shared.map((s) => s.category.short).join(' · ')}</span>
-      <h1 style="font-size:clamp(1.9rem,4vw,3rem)">{name} <span class="h1-sub">compared for {shared.map((s) => s.category.lower).join(' and ')}</span></h1>
-      <div class="answer">
-        <b>Short answer</b>
-        <p>{verdict} Pick {a.name} for {lc(shared[0].a.best_for)}. Pick {b.name} for {lc(shared[0].b.best_for)}.</p>
+      <div class="faceoff">
+        {[[a, shared[0].a, shared[0].b], [b, shared[0].b, shared[0].a]].map(([x, me, them]: any, i) => (
+          <a class={`fo-card ${me.score > them.score || (me.score === them.score && me.rank < them.rank) ? 'win' : ''}`} href={`/agents/${x.id}/`}>
+            {(me.score > them.score || (me.score === them.score && me.rank < them.rank)) && <span class="fo-flag">Higher fit</span>}
+            <Mark name={x.name} website={x.website} size="lg" />
+            <span class="fo-name">{x.name}</span>
+            <ScoreRing score={me.score} size={76} inverse={me.score > them.score || (me.score === them.score && me.rank < them.rank)} />
+            <span class="fo-rank">#{me.rank} for {shared[0].category.lower}</span>
+          </a>
+        ))}
+        <span class="fo-vs" aria-hidden="true">vs</span>
       </div>
     </div>
   </section>
+  <div class="rk-strip"><div class="wrap"><Icon name="info" size={16} /><span>{site.disclosure} <a href="/how-we-rank/">Method</a></span></div></div>
 
   <section class="block" style="padding-top:36px">
     <div class="wrap">
-      <div class="disclosure">
-        <span class="when">Reviewed {fmtDate(site.reviewed)}</span>
-        <span>{site.disclosure} <a href="/how-we-rank/">How we score</a>.</span>
-      </div>
 
-      <h2 class="h-icon" style="margin-top:32px"><Icon name="table" size={26} /> {name} at a glance</h2>
+      <h2 class="h-icon" style="margin-top:0"><Icon name="table" size={26} /> {name} at a glance</h2>
       <div class="table-wrap vs-table">
         <table>
           <caption>Facts from each vendor's documentation and pricing page, checked {fmtDate(pricingChecked)}.</caption>
@@ -101,8 +109,8 @@ const rows = [
           <tbody>
             {shared.map((s) => (
               <tr><th scope="row">{s.category.short} fit</th>
-                <td><span class={`fitbox${s.a.score >= s.b.score ? ' win' : ''}`}><b>{s.a.score}</b>/100</span> <span class="muted">#{s.a.rank} of 10</span></td>
-                <td><span class={`fitbox${s.b.score >= s.a.score ? ' win' : ''}`}><b>{s.b.score}</b>/100</span> <span class="muted">#{s.b.rank} of 10</span></td></tr>
+                <td><span class={`fitbox${s.a.score >= s.b.score ? ' win' : ''}`}><b>{s.a.score}</b>/100</span> <span class="muted">#{s.a.rank} of {s.category.picks.length}</span></td>
+                <td><span class={`fitbox${s.b.score >= s.a.score ? ' win' : ''}`}><b>{s.b.score}</b>/100</span> <span class="muted">#{s.b.rank} of {s.category.picks.length}</span></td></tr>
             ))}
             {onlyA.map((p) => <tr><th scope="row">{p.category.short} fit</th><td><span class="fitbox"><b>{p.pick.score}</b>/100</span> <span class="muted">#{p.pick.rank}</span></td><td class="muted">Not in the top 10</td></tr>)}
             {onlyB.map((p) => <tr><th scope="row">{p.category.short} fit</th><td class="muted">Not in the top 10</td><td><span class="fitbox"><b>{p.pick.score}</b>/100</span> <span class="muted">#{p.pick.rank}</span></td></tr>)}
@@ -115,19 +123,18 @@ const rows = [
         <>
           <h2 class="h-icon" style="margin-top:40px"><Icon name={taskIcon[s.category.id]} size={26} /> {name} for {s.category.lower}</h2>
           <p>{verdictFor(s)}</p>
-          <div class="table-wrap score-table">
-            <table>
-              <caption>Criterion scores (0 to 5) and weighted points for <a href={s.category.path}>{s.category.lower}</a>.</caption>
-              <thead><tr><th scope="col">Criterion</th><th scope="col">Weight</th><th scope="col">{a.name}</th><th scope="col">{b.name}</th></tr></thead>
-              <tbody>
-                {s.category.criteria.map((k) => (
-                  <tr><th scope="row">{k.label}<br /><span class="muted" style="font-weight:400;font-size:.85rem">{k.question}</span></th><td>{k.weight}%</td>
-                    <td>{s.a.scores[k.key]}/5 <span class="muted">· {s.a.scores[k.key] * mult[k.key]} pts</span></td>
-                    <td>{s.b.scores[k.key]}/5 <span class="muted">· {s.b.scores[k.key] * mult[k.key]} pts</span></td></tr>
-                ))}
-                <tr class="total"><th scope="row">Editorial fit</th><td>100%</td><td><b>{s.a.score}/100</b></td><td><b>{s.b.score}/100</b></td></tr>
-              </tbody>
-            </table>
+          <div class="crit-card dual">
+            <div class="crit-card-h dual-h"><span>Criterion</span><b>{a.name}</b><b>{b.name}</b></div>
+            <ul class="crit-rows">
+              {s.category.criteria.map((k) => (
+                <li>
+                  <span class="cr-l">{k.label}<small>{k.weight}% · {k.question}</small></span>
+                  <span class="cr-side"><span class="pips" aria-hidden="true">{[1, 2, 3, 4, 5].map((n) => <i class={n <= s.a.scores[k.key] ? 'on' : ''}></i>)}</span><b>{s.a.scores[k.key]}/5</b></span>
+                  <span class="cr-side"><span class="pips alt" aria-hidden="true">{[1, 2, 3, 4, 5].map((n) => <i class={n <= s.b.scores[k.key] ? 'on' : ''}></i>)}</span><b>{s.b.scores[k.key]}/5</b></span>
+                </li>
+              ))}
+              <li class="total"><span class="cr-l">Editorial fit</span><span class="cr-side"><b>{s.a.score}/100</b></span><span class="cr-side"><b>{s.b.score}/100</b></span></li>
+            </ul>
           </div>
           <div class="fit-grid">
             <div class="fit-box good">

@@ -6,10 +6,14 @@ import { breadcrumbs } from '../lib/schema';
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Privacy', path: '/privacy/' }];
 ---
 <Base title="Privacy Policy | Best AI SEO Agents" description="What Best AI SEO Agents collects: analytics with region-based consent, form submissions for listings and corrections, how long we keep data and your rights." schema={[breadcrumbs(crumbs)]} pageType="privacy" pageId="privacy">
-  <Crumbs items={crumbs} />
-  <section class="block" style="padding-top:24px"><div class="wrap prose" style="max-width:820px">
-    <h1>Privacy policy</h1>
-    <p class="muted">Last updated {fmtDate(site.reviewed)}.</p>
+  <section class="rk-hero page-hero">
+    <Crumbs items={crumbs} />
+    <div class="wrap">
+      <h1>Privacy policy</h1>
+      <p class="muted">Last updated {fmtDate(site.reviewed)}.</p>
+    </div>
+  </section>
+  <section class="block"><div class="wrap prose" style="max-width:820px">
     <h2>Analytics</h2>
     <p>We use Google Tag Manager to load Google Analytics 4 and Microsoft Clarity, which records anonymised sessions and heatmaps and masks form inputs. If you visit from the EU, EEA, UK or Switzerland, these analytics tools load only after you choose Accept in the cookie banner. Elsewhere they run by default, and you can turn them off by choosing Reject. Your choice is stored in your browser’s local storage, and you can change it any time with “Cookie settings” in the footer.</p>
     <p>We measure which listings are seen and clicked so that we can report aggregated, anonymous listing statistics, for example to vendors. These reports never identify individual visitors.</p>

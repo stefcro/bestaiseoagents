@@ -4,6 +4,7 @@ import Crumbs from '../../components/Crumbs.astro';
 import Mark from '../../components/Mark.astro';
 import Icon from '../../components/Icon.astro';
 import Faq from '../../components/Faq.astro';
+import ScoreRing from '../../components/ScoreRing.astro';
 import AgentCard from '../../components/AgentCard.astro';
 import PairCard from '../../components/PairCard.astro';
 import { site, fmtDate, clip, lc } from '../../data/site';
@@ -63,30 +64,50 @@ const schema = [
 const title = a.name.length > 24 ? `${a.name}: Review and Pricing (${site.year})` : `${a.name}: Features, Pricing and Fit (${site.year})`;
 ---
 <Base title={title} description={clip(`${a.name} by ${a.vendor}: ${a.bestFor}. ${priceLine === 'Not published' ? 'Features' : `Pricing ${lc(priceLine)}, features`} and review controls, linked to vendor sources.`)} schema={schema} pageType="agent_profile" pageId={`agent:${a.id}`} entity={{ id: a.id, name: a.name, type: 'agent' }}>
-  <Crumbs items={crumbs} />
-  <section class="hero" style="padding-top:28px">
-    <div class="wrap profile-head">
-      <Mark name={a.name} website={a.website} size="lg" />
-      <div style="flex:1;min-width:260px">
-        <span class="eyebrow eyebrow-icon"><Icon name={modeIcon(a.mode)} size={15} /> {a.vendor} · {a.mode}</span>
-        <h1 style="font-size:clamp(1.9rem,4vw,3rem)">{a.name} <span class="h1-sub">review: pricing, features and fit</span></h1>
-        <p class="lead">{a.bestFor}.</p>
-        {best && (
-          <p class="rankline"><Icon name="trophy" size={18} /> <b>#{best.pick.rank} of {best.category.picks.length}</b> for <a href={best.category.path}>{best.category.lower}</a> · <b>{best.pick.score}/100</b> editorial fit{places.length > 1 && <span class="muted"> · ranked in {places.length} tasks</span>}</p>
-        )}
-        <div class="tags">
-          {places.map((p) => <a class="tag tag-icon" href={p.category.path}><Icon name={taskIcon[p.category.id]} size={13} /> #{p.pick.rank} {p.category.short} · {p.pick.score}</a>)}
-          {a.added && <span class="tag new">Newly researched, not yet scored</span>}
+  <section class="rk-hero">
+    <Crumbs items={crumbs} />
+    <div class="wrap rk-hero-grid">
+      <div>
+        <span class="rk-kicker"><Icon name={modeIcon(a.mode)} size={15} /> {a.vendor} · {a.mode}</span>
+        <div class="ph-title">
+          <Mark name={a.name} website={a.website} size="lg" />
+          <h1>{a.name} <span class="h1-sub">review: pricing, features and fit</span></h1>
         </div>
-        <div class="stamp"><span>Researched <b>{fmtDate(a.researched)}</b></span><span>Next review <b>{fmtDate(a.nextReview)}</b></span><span>By the <b>research desk</b></span></div>
-        <div class="btns">
+        <p class="rk-meta">
+          <span>Researched <b>{fmtDate(a.researched)}</b></span>
+          <span>Next review <b>{fmtDate(a.nextReview)}</b></span>
+          <span>Pricing <b>{priceLine}</b></span>
+        </p>
+        <p class="lead">{a.bestFor}.</p>
+        {a.added && <div class="tags"><span class="tag new">Newly researched, not yet scored</span></div>}
+        <div class="btns" style="margin-top:18px">
           <a class="btn primary" href={a.website} rel="noopener" target="_blank" data-outbound={a.id}>Visit {a.vendor} <Icon name="external-link" size={16} /></a>
           <a class="btn" href="#pricing">See pricing</a>
           {best && <a class="btn" href={best.category.path}>See the {best.category.lower} top 10</a>}
         </div>
       </div>
+      {places.length > 0 ? (
+        <div class="scorecard">
+          <p class="sc-h">Where it ranks</p>
+          <ol>
+            {places.map((p, i) => (
+              <li class={i === 0 ? 'lead-row' : ''}>
+                <a href={p.category.path}>
+                  <span class="sc-rank">#{p.pick.rank}<small>of {p.category.picks.length}</small></span>
+                  <span class="sc-task"><Icon name={taskIcon[p.category.id]} size={14} /> {p.category.short}<small>{p.pick.best_for}</small></span>
+                  <ScoreRing score={p.pick.score} size={i === 0 ? 64 : 50} inverse={i === 0} />
+                </a>
+              </li>
+            ))}
+          </ol>
+          <p class="sc-foot">Editorial fit out of 100, for each task only. <a href="/how-we-rank/">Method</a></p>
+        </div>
+      ) : (
+        <div class="scorecard"><p class="sc-h">Not scored yet</p><p class="sc-foot">Documented this research cycle. {also.length > 0 && <>Also considered for {also.map((c, i) => <>{i > 0 && ', '}<a href={c.path}>{c.short}</a></>)}.</>}</p></div>
+      )}
     </div>
   </section>
+  <div class="rk-strip"><div class="wrap"><Icon name="info" size={16} /><span>{site.disclosure} <a href="/how-we-rank/">Method</a></span></div></div>
 
   <section class="block">
     <div class="wrap layout">
@@ -126,15 +147,13 @@ const title = a.name.length > 24 ? `${a.name}: Review and Pricing (${site.year})
           <h2 id="score" class="h-icon"><Icon name="calculator" size={24} /> How we scored {a.name}</h2>
           <p class="muted">Each criterion is scored 0 to 5 and weighted 40/30/20/10. Points add up to an editorial fit score out of 100 for that task only. <a href="/how-we-rank/">Method</a>.</p>
           {places.map((p) => (
-            <div class="table-wrap score-table">
-              <table>
-                <caption><a href={p.category.path}>{p.category.short}</a>: #{p.pick.rank} of {p.category.picks.length}{p.pick.name !== a.name ? ` (as ${p.pick.name})` : ''}</caption>
-                <thead><tr><th scope="col">Criterion</th><th scope="col">Weight</th><th scope="col">Score /5</th><th scope="col">Points</th></tr></thead>
-                <tbody>
-                  {p.category.criteria.map((k) => <tr><th scope="row">{k.label}<br /><span class="muted" style="font-weight:400;font-size:.85rem">{k.question}</span></th><td>{k.weight}%</td><td>{p.pick.scores[k.key]}</td><td>{mult[k.key] * p.pick.scores[k.key]}</td></tr>)}
-                  <tr class="total"><th scope="row">Editorial fit</th><td>100%</td><td></td><td><b>{p.pick.score}/100</b></td></tr>
-                </tbody>
-              </table>
+            <div class="crit-card">
+              <div class="crit-card-h"><a href={p.category.path}>{p.category.short}</a><span>#{p.pick.rank} of {p.category.picks.length}{p.pick.name !== a.name ? ` (as ${p.pick.name})` : ''}</span><b>{p.pick.score}<small>/100</small></b></div>
+              <ul class="crit-rows">
+                {p.category.criteria.map((k) => (
+                  <li><span class="cr-l">{k.label}<small>{k.weight}% · {k.question}</small></span><span class="pips" aria-hidden="true">{[1, 2, 3, 4, 5].map((n) => <i class={n <= p.pick.scores[k.key] ? 'on' : ''}></i>)}</span><b>{p.pick.scores[k.key]}/5</b><span class="cr-pts">{mult[k.key] * p.pick.scores[k.key]} pts</span></li>
+                ))}
+              </ul>
             </div>
           ))}
 
@@ -202,7 +221,7 @@ const title = a.name.length > 24 ? `${a.name}: Review and Pricing (${site.year})
     </div>
   </section>
   {fallbackRelated.length > 0 && (
-    <section class="block alt">
+    <section class="block alt band">
       <div class="wrap">
         <h2>Similar AI SEO tools to {a.name}</h2>
         <div class="grid">{fallbackRelated.map((r, i) => <AgentCard agent={r} list={`profile_alternatives:${a.id}`} position={i + 1} />)}</div>
