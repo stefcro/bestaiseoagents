@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { site, nav, fmtDate } from '../data/site';
 import { categories } from '../data/categories';
+import { specialistLists, specialistsPath } from '../data/specialists';
 import { graph } from '../lib/schema';
 
 interface Props {
@@ -67,6 +68,10 @@ const ld = JSON.stringify(graph(...schema)).replace(/</g, '\\u003c');
         <div>
           <p class="foot-h">Rankings by task</p>
           <ul>{categories.map((c) => <li><a href={c.path}>Top 10 AI SEO agents and tools for {c.short}</a></li>)}</ul>
+        </div>
+        <div>
+          <p class="foot-h">SEO specialists</p>
+          <ul>{specialistLists.map((l) => <li><a href={l.path}>{l.h1}</a></li>)}<li><a href={specialistsPath}>All SEO specialists</a></li></ul>
         </div>
         <div>
           <p class="foot-h">Directory</p>

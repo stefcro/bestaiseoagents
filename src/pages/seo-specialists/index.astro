@@ -1,0 +1,73 @@
+---
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Mark from '../../components/Mark.astro';
+import Icon from '../../components/Icon.astro';
+import { site, fmtDate } from '../../data/site';
+import { specialists, specialistLists, specialistMeta, specialistsPath, listingsFor } from '../../data/specialists';
+import { itemList, breadcrumbs } from '../../lib/schema';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'SEO specialists', path: specialistsPath }];
+// Listed people first by their best rank, then alphabetical.
+const best = (id: string) => Math.min(...listingsFor(id).map((x) => x.pick.rank), 99);
+const sorted = [...specialists].sort((a, b) => best(a.id) - best(b.id) || a.name.localeCompare(b.name));
+const schema = [
+  { '@type': 'CollectionPage', name: 'Best SEO specialists', url: site.url + specialistsPath, dateModified: specialistMeta.reviewed, isPartOf: { '@id': `${site.url}/#website` } },
+  itemList('SEO specialist lists', specialistLists.map((l) => ({ name: l.h1, path: l.path }))),
+  breadcrumbs(crumbs),
+];
+---
+<Base title={`Best SEO Specialists (${site.year}): B2B SaaS, Ecommerce, GEO and AI SEO`} description={`The people to hire or follow for B2B SaaS SEO, ecommerce SEO, GEO and AI SEO: ${specialists.length} specialists with their own sites, named clients and published work.`} schema={schema} pageType="specialist_directory" pageId="directory:specialists">
+  <Crumbs items={crumbs} />
+  <section class="hero" style="padding-top:28px">
+    <div class="wrap">
+      <span class="task-icon"><Icon name="users" size={24} /></span>
+      <span class="eyebrow">People</span>
+      <h1>Best <span class="hl">SEO specialists</span></h1>
+      <p class="lead">Tools are half the job. These are the people known in the industry for B2B SaaS SEO, ecommerce SEO, GEO and AI SEO, each with a site of their own and public evidence of their work.</p>
+    </div>
+  </section>
+  <section class="block" style="padding-top:28px">
+    <div class="wrap">
+      <div class="disclosure">
+        <span class="when">Reviewed {fmtDate(specialistMeta.reviewed)}</span>
+        <span>{specialistMeta.disclosure}</span>
+      </div>
+      <div class="podiums" style="margin-top:28px">
+        {specialistLists.map((l) => (
+          <article class="podium">
+            <header>
+              <span class="task-icon sm"><Icon name="users" size={16} /></span>
+              <h2 style="font-size:1.15rem;margin:0"><a href={l.path}>{l.short}</a></h2>
+            </header>
+            <ol>
+              {l.picks.slice(0, 5).map((p, i) => (
+                <li data-item={p.person.id} data-name={p.person.name} data-list={`specialists_hub_${l.id.replace(/-/g, '_')}`} data-position={i + 1} data-rank={p.rank} data-cats={l.id}>
+                  <span class={`rk rk${Math.min(i + 1, 3)}`}>{i + 1}</span>
+                  <Mark name={p.person.name} person={p.person.id} size="sm" />
+                  <a class="nm" href={`${specialistsPath}${p.person.id}/`}>{p.person.name}</a>
+                </li>
+              ))}
+            </ol>
+            <a class="more" href={l.path}>See all {l.picks.length} for {l.short} <Icon name="arrow-right" size={15} /></a>
+          </article>
+        ))}
+      </div>
+
+      <h2 style="margin-top:48px">Every specialist we profile</h2>
+      <div class="grid">
+        {sorted.map((s, i) => (
+          <article class="card lift" data-item={s.id} data-name={s.name} data-list="specialist_directory" data-position={i + 1}>
+            <div style="display:flex;gap:12px;align-items:center"><Mark name={s.name} person={s.id} /><h3 style="margin:0"><a href={`${specialistsPath}${s.id}/`}>{s.name}</a></h3></div>
+            <p class="muted" style="margin:10px 0 6px;font-size:.92rem">{s.role}</p>
+            <p style="margin:0">{s.knownFor}.</p>
+            <div class="tags" style="margin-top:12px">
+              {listingsFor(s.id).map((x) => <a class="tag" href={x.list.path}>#{x.pick.rank} {x.list.short}</a>)}
+              {s.editor && <span class="tag new">Runs this site</span>}
+            </div>
+          </article>
+        ))}
+      </div>
+      <p class="muted" style="margin-top:28px">Know a specialist with public evidence of their work? <a href="/contact/?topic=listing&about=SEO%20specialists">Suggest them</a>. Listing is free and positions are not sold.</p>
+    </div>
+  </section>
+</Base>

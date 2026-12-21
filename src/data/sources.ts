@@ -3,11 +3,12 @@ export type Source = {
   title: string;
   url: string;
   publisher: string;
-  type: 'vendor-docs' | 'vendor-site' | 'vendor-blog';
+  type: 'vendor-docs' | 'vendor-site' | 'vendor-blog' | 'roundup' | 'personal-site' | 'profile';
   accessed: string;
 };
 
 const A = '2026-12-15';
+const P = '2026-12-21';
 
 export const sources: Source[] = [
   { id: 'nightwatch-agent', title: 'Nightwatch SEO Agent', url: 'https://docs.nightwatch.io/en/articles/10759219-nightwatch-seo-agent', publisher: 'Nightwatch', type: 'vendor-docs', accessed: A },
@@ -75,6 +76,47 @@ export const sources: Source[] = [
   { id: 'synup-ai', title: 'Synup: AI information', url: 'https://synup.com/ai-info', publisher: 'Synup', type: 'vendor-site', accessed: A },
   { id: 'yext-mcp', title: 'Yext MCP overview', url: 'https://help.yext.com/hc/en-us/articles/51251763809435-Yext-MCP-Overview', publisher: 'Yext', type: 'vendor-docs', accessed: A },
   { id: 'brightlocal-insights', title: 'BrightLocal: generate AI Insights for a location', url: 'https://help.brightlocal.com/hc/en-us/articles/31736210231442-How-do-I-generate-AI-Insights-for-a-location', publisher: 'BrightLocal', type: 'vendor-docs', accessed: A },
+  // SEO specialists (people lists). Third-party roundups first, then the person's own site.
+  { id: 'ahrefs-geo-experts', title: 'AEO and GEO experts ranked by original AI search studies (Ryan Law, Nov 2026)', url: 'https://ahrefs.com/blog/aeo-geo-experts/', publisher: 'Ahrefs', type: 'roundup', accessed: P },
+  { id: 'siege-consultants', title: 'Enterprise SEO consultants (updated Aug 2026)', url: 'https://www.siegemedia.com/strategy/enterprise-seo-consultants', publisher: 'Siege Media', type: 'roundup', accessed: P },
+  { id: 'birkett-consultants', title: 'Best SEO consultants to hire (updated Dec 2025)', url: 'https://www.alexbirkett.com/best-seo-consultants', publisher: 'Alex Birkett', type: 'roundup', accessed: P },
+  { id: 'nogood-geo', title: 'Top GEO and AEO experts to follow (Jul 2026)', url: 'https://nogood.io/blog/top-geo-aeo-experts/', publisher: 'NoGood', type: 'roundup', accessed: P },
+  { id: 'conductor-aeo', title: 'AI search and AEO experts to follow (Jul 2026)', url: 'https://www.conductor.com/academy/aeo-experts/', publisher: 'Conductor', type: 'roundup', accessed: P },
+  { id: 'gtm8020-saas', title: 'SEO specialists for B2B SaaS (updated Nov 2026)', url: 'https://www.gtm8020.com/blog/seo-specialists-b2b-saas', publisher: 'GTM 80/20', type: 'roundup', accessed: P },
+  { id: 'onelittleweb-ecom', title: 'Ecommerce SEO experts', url: 'https://onelittleweb.com/data-studies/ecommerce-seo-experts/', publisher: 'One Little Web', type: 'roundup', accessed: P },
+  { id: 'wix-luke-carthy', title: 'SEO Learning Hub expert profile: Luke Carthy', url: 'https://www.wix.com/seo/learn/experts/luke-carthy', publisher: 'Wix', type: 'profile', accessed: P },
+  { id: 'brodie-about', title: 'About Brodie Clark', url: 'https://brodieclark.com/about/', publisher: 'Brodie Clark', type: 'personal-site', accessed: P },
+  { id: 'stefan-home', title: 'Stefan Tasevski: SEO and GEO Lead', url: 'https://stefantasevski.com/', publisher: 'Stefan Tasevski', type: 'personal-site', accessed: P },
+  { id: 'stefan-tyres', title: 'Case study: Tyres Online', url: 'https://stefantasevski.com/case-studies/tyres-online/', publisher: 'Stefan Tasevski', type: 'personal-site', accessed: P },
+  { id: 'site-kevin-indig', title: 'Kevin Indig: organic growth advisor', url: 'https://www.kevin-indig.com/', publisher: 'Kevin Indig', type: 'personal-site', accessed: P },
+  { id: 'site-eli-schwartz', title: 'Eli Schwartz: growth advisor and author', url: 'https://www.elischwartz.co/', publisher: 'Eli Schwartz', type: 'personal-site', accessed: P },
+  { id: 'site-alex-birkett', title: 'Alex Birkett', url: 'https://www.alexbirkett.com/', publisher: 'Alex Birkett', type: 'personal-site', accessed: P },
+  { id: 'site-taylor-scher', title: 'Taylor Scher SEO', url: 'https://www.taylorscherseo.com/', publisher: 'Taylor Scher', type: 'personal-site', accessed: P },
+  { id: 'site-jh-scherck', title: 'John-Henry Scherck', url: 'https://jhtscherck.com/', publisher: 'John-Henry Scherck', type: 'personal-site', accessed: P },
+  { id: 'site-matt-bowers', title: 'Matt Bowers', url: 'https://mattb.rs/', publisher: 'Matt Bowers', type: 'personal-site', accessed: P },
+  { id: 'site-local-seo-guide', title: 'Local SEO Guide', url: 'https://www.localseoguide.com/', publisher: 'Local SEO Guide', type: 'personal-site', accessed: P },
+  { id: 'site-tom-critchlow', title: 'Tom Critchlow', url: 'https://tomcritchlow.com/', publisher: 'Tom Critchlow', type: 'personal-site', accessed: P },
+  { id: 'site-aleyda-solis', title: 'Aleyda Solís', url: 'https://www.aleydasolis.com/', publisher: 'Aleyda Solís', type: 'personal-site', accessed: P },
+  { id: 'site-luke-carthy', title: 'Luke Carthy: ecommerce SEO and CRO', url: 'https://lukecarthy.com/', publisher: 'Luke Carthy', type: 'personal-site', accessed: P },
+  { id: 'site-sam-underwood', title: 'Sam Underwood', url: 'https://www.samunderwood.co.uk/', publisher: 'Sam Underwood', type: 'personal-site', accessed: P },
+  { id: 'site-louis-smith', title: 'Louis Smith: ecommerce SEO consultant', url: 'https://www.louissmith.co.uk/', publisher: 'Louis Smith', type: 'personal-site', accessed: P },
+  { id: 'site-nick-leroy', title: 'Nick LeRoy Consulting', url: 'https://nickleroy.com/', publisher: 'Nick LeRoy', type: 'personal-site', accessed: P },
+  { id: 'site-steve-chou', title: 'About MyWifeQuitHerJob.com', url: 'https://mywifequitherjob.com/about/', publisher: 'MyWifeQuitHerJob.com', type: 'personal-site', accessed: P },
+  { id: 'site-lily-ray', title: 'Lily Ray: SEO and AI Search', url: 'https://lilyray.nyc/', publisher: 'Lily Ray', type: 'personal-site', accessed: P },
+  { id: 'site-metehan', title: 'Metehan Yeşilyurt: AI search research', url: 'https://metehan.ai/', publisher: 'Metehan Yeşilyurt', type: 'personal-site', accessed: P },
+  { id: 'site-josh-blyskal', title: 'Josh Blyskal', url: 'https://www.joshblyskal.com/', publisher: 'Josh Blyskal', type: 'personal-site', accessed: P },
+  { id: 'site-bermawy', title: 'Mostafa ElBermawy', url: 'https://bermawy.com/', publisher: 'Mostafa ElBermawy', type: 'personal-site', accessed: P },
+  { id: 'site-tomek', title: 'Tomek Rudzki SEO', url: 'https://tomekseo.com/', publisher: 'Tomek Rudzki', type: 'personal-site', accessed: P },
+  { id: 'site-dejan', title: 'DEJAN AI', url: 'https://dejan.ai/', publisher: 'DEJAN', type: 'personal-site', accessed: P },
+  { id: 'site-marie-haynes', title: 'Marie Haynes Consulting', url: 'https://www.mariehaynes.com/', publisher: 'Marie Haynes', type: 'personal-site', accessed: P },
+  { id: 'site-suganthan', title: 'Suganthan Mohanadasan', url: 'https://suganthan.com/', publisher: 'Suganthan Mohanadasan', type: 'personal-site', accessed: P },
+  { id: 'sparktoro-about', title: 'About SparkToro', url: 'https://sparktoro.com/about', publisher: 'SparkToro', type: 'profile', accessed: P },
+  { id: 'candour-mwc', title: 'Candour team: Mark Williams-Cook', url: 'https://withcandour.co.uk/about/team/mark-cook', publisher: 'Candour', type: 'profile', accessed: P },
+  { id: 'focus-bailyn', title: 'Interview with Evan Bailyn on generative engine optimization', url: 'https://focus-digital.co/generative-engine-optimization-by-evan-bailyn/', publisher: 'Focus Digital', type: 'roundup', accessed: P },
+  { id: 'holistic-koray', title: 'Holistic SEO & Digital: Koray Tuğberk Gübür', url: 'https://www.holisticseo.digital/?p=4946', publisher: 'Holistic SEO & Digital', type: 'personal-site', accessed: P },
+  { id: 'sel-koray', title: 'Search Engine Land author page: Koray Tuğberk Gübür', url: 'https://searchengineland.com/author/koray-tugberk-gubur', publisher: 'Search Engine Land', type: 'profile', accessed: P },
+  { id: 'site-ana-precup', title: 'Ana Precup: UK SEO consultant', url: 'https://anaprecup.com/', publisher: 'Ana Precup', type: 'personal-site', accessed: P },
+  { id: 'site-edward-sturm', title: 'Edward Sturm: bio', url: 'https://edwardsturm.com/bio/', publisher: 'Edward Sturm', type: 'personal-site', accessed: P },
 ];
 
 export const sourceById = Object.fromEntries(sources.map((s) => [s.id, s]));

@@ -102,6 +102,9 @@ a.card:hover, .card.lift:hover { transform: translate(-3px, -3px); box-shadow: v
 .mark.sm { width: 28px; height: 28px; font-size: .7rem; border-radius: 8px; border-width: 1.5px; }
 .mark.logo { background: #fff; overflow: hidden; padding: 4px; }
 .mark.logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.mark.person { border-radius: 50%; }
+.mark.person.photo { padding: 0; overflow: hidden; background: #fff; }
+.mark.person.photo img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 50%; }
 
 /* Comparison table */
 .table-wrap { overflow-x: auto; border: 3px solid var(--ink); border-radius: var(--radius); background: var(--white); }

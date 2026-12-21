@@ -1,0 +1,103 @@
+---
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Mark from '../../components/Mark.astro';
+import Icon from '../../components/Icon.astro';
+import Faq from '../../components/Faq.astro';
+import { site, fmtDate, clip, lc } from '../../data/site';
+import { specialists, specialistsPath, specialistMeta, listingsFor, type Specialist } from '../../data/specialists';
+import { sourceById } from '../../data/sources';
+import { breadcrumbs, faqPage } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return specialists.map((s) => ({ params: { id: s.id }, props: { s } }));
+}
+const { s } = Astro.props as { s: Specialist };
+const places = listingsFor(s.id).sort((a, b) => a.pick.rank - b.pick.rank);
+const allSrc = [...new Set(s.facts.flatMap((f) => f.sources))];
+const refNo = (id: string) => allSrc.indexOf(id) + 1;
+const host = new URL(s.website).hostname.replace(/^www\./, '');
+// Neighbours on the same lists, for "similar specialists".
+const near = new Map<string, Specialist>();
+for (const p of places) for (const q of p.list.picks) if (q.person.id !== s.id && Math.abs(q.rank - p.pick.rank) <= 2) near.set(q.person.id, q.person);
+const similar = [...near.values()].slice(0, 6);
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'SEO specialists', path: specialistsPath }, { name: s.name, path: `${specialistsPath}${s.id}/` }];
+const faqs = [
+  { q: `Who is ${s.name}?`, a: `${s.name} (${s.role}) is known for ${lc(s.knownFor)}. ${s.facts[0].text}` },
+  ...(places.length ? [{ q: `What is ${s.name} best for?`, a: places.map((p) => `#${p.pick.rank} on our ${p.list.short} list, best for ${lc(p.pick.best_for)}`).join('; ') + '.' }] : []),
+  { q: `How do I contact ${s.name}?`, a: `Through their own site, ${host}. We do not broker introductions and are not paid for referrals.` },
+];
+const schema = [
+  { '@type': 'ProfilePage', name: `${s.name}: SEO specialist profile`, url: `${site.url}${specialistsPath}${s.id}/`, dateModified: s.researched, isPartOf: { '@id': `${site.url}/#website` },
+    mainEntity: { '@type': 'Person', name: s.name, url: s.website, jobTitle: s.role, knowsAbout: places.map((p) => p.list.short) } },
+  breadcrumbs(crumbs),
+  faqPage(faqs),
+];
+---
+<Base title={`${s.name}: SEO Specialist Profile (${site.year})`} description={clip(`${s.name}, ${s.role}: ${s.knownFor}. ${places.map((p) => `#${p.pick.rank} ${p.list.short}`).join(', ')}. Facts linked to sources.`)} schema={schema} pageType="specialist_profile" pageId={`specialist:${s.id}`} entity={{ id: s.id, name: s.name, type: 'specialist' }}>
+  <Crumbs items={crumbs} />
+  <section class="hero" style="padding-top:28px">
+    <div class="wrap profile-head">
+      <Mark name={s.name} person={s.id} size="lg" />
+      <div style="flex:1;min-width:260px">
+        <span class="eyebrow eyebrow-icon"><Icon name="users" size={15} /> SEO specialist · {s.role}</span>
+        <h1 style="font-size:clamp(1.9rem,4vw,3rem)">{s.name}</h1>
+        <p class="lead">{s.knownFor}.</p>
+        <div class="tags">
+          {places.map((p) => <a class="tag tag-icon" href={p.list.path}><Icon name="trophy" size={13} /> #{p.pick.rank} {p.list.short}</a>)}
+          {s.editor && <span class="tag new">Runs this site</span>}
+        </div>
+        <div class="stamp"><span>Researched <b>{fmtDate(s.researched)}</b></span></div>
+        <div class="btns">
+          <a class="btn primary" href={s.website} rel="noopener" target="_blank" data-outbound={s.id}>Visit {host} <Icon name="external-link" size={16} /></a>
+          {places[0] && <a class="btn" href={places[0].list.path}>See the {places[0].list.short} top 10</a>}
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="block">
+    <div class="wrap layout">
+      <div class="prose">
+        {s.editor && <div class="disclosure" style="margin-top:0"><span class="when">Disclosure</span><span>{s.name} runs this site. This profile follows the same evidence standard as every other one, and his claims about his own results are marked self-reported.</span></div>}
+        <h2 id="evidence" class="h-icon" style="margin-top:0"><Icon name="list-checks" size={24} /> What the evidence says</h2>
+        <ul class="facts">{s.facts.map((f) => <li>{f.text} {f.status === 'self-reported' ? <span class="status warn">Self-reported</span> : <span class="status">Sourced</span>}{f.sources.map((id) => <a class="ref" href={`#src-${refNo(id)}`}>[{refNo(id)}]</a>)}</li>)}</ul>
+
+        {places.length > 0 && (<>
+          <h2 id="rankings" class="h-icon"><Icon name="trophy" size={24} /> Where {s.name} ranks</h2>
+          {places.map((p) => (
+            <div class="fit-box good" style="margin-bottom:14px">
+              <h3 style="margin-top:0"><a href={p.list.path}>#{p.pick.rank} of {p.list.picks.length}: {p.list.h1}</a></h3>
+              <p style="margin:0"><b>Best for {lc(p.pick.best_for)}.</b> {p.pick.why}</p>
+            </div>
+          ))}
+        </>)}
+
+        {similar.length > 0 && (<>
+          <h2 id="similar" class="h-icon"><Icon name="scale" size={24} /> Similar specialists</h2>
+          <ul class="alt-list">
+            {similar.map((x) => <li><Mark name={x.name} person={x.id} size="sm" /><span><a href={`${specialistsPath}${x.id}/`}>{x.name}</a> <span class="muted">· {x.role}</span></span></li>)}
+          </ul>
+        </>)}
+
+        <h2 id="faq" class="h-icon"><Icon name="circle-help" size={24} /> {s.name} FAQ</h2>
+        <Faq faqs={faqs} />
+
+        <h2 id="sources" class="h-icon"><Icon name="book-open" size={24} /> Sources</h2>
+        <ol>{allSrc.map((id) => { const x = sourceById[id]; return <li id={`src-${refNo(id)}`}><a href={x.url} rel="noopener nofollow" target="_blank">{x.title}</a> · {x.publisher} · accessed {fmtDate(x.accessed)}</li>; })}</ol>
+        <p class="muted">Spotted an error? <a href={`/contact/?topic=correction&about=${encodeURIComponent(s.name)}`}>Suggest a correction</a> with a public source.</p>
+      </div>
+      <aside class="side" aria-label="Summary">
+        <div class="side-head"><Mark name={s.name} person={s.id} size="sm" /><b>{s.name}</b></div>
+        <dl>
+          <dt>Rankings</dt><dd>{places.length ? places.map((p) => <div><a href={p.list.path}>#{p.pick.rank} {p.list.short}</a></div>) : 'Not ranked'}</dd>
+          <dt>Role</dt><dd>{s.role}</dd>
+          <dt>Website</dt><dd><a href={s.website} rel="noopener" target="_blank">{host}</a></dd>
+        </dl>
+        <div class="claim">
+          <b>Is this you?</b>
+          <p><a href={`/contact/?topic=listing&about=${encodeURIComponent(s.name)}`}>Send us sources</a> to update this profile. Listing is free.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>

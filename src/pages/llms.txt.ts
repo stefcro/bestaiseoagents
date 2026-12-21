@@ -3,6 +3,7 @@ import { categories } from '../data/categories';
 import { agents } from '../data/agents';
 import { pricingSummary } from '../data/pricing';
 import { pairs, pairPath, rankedAgents, alternativesFor } from '../data/compare';
+import { specialists, specialistLists, specialistsPath, specialistMeta } from '../data/specialists';
 export const GET = () => {
   const lines = [
     `# ${site.name}`, '',
@@ -11,6 +12,12 @@ export const GET = () => {
     '## Key pages', `- [How we score](${site.url}/how-we-rank/)`, `- [All agents](${site.url}/agents/)`, `- [Dataset (JSON)](${site.url}/data/agents.json)`, `- [Compare agents head to head](${site.url}/compare/)`, `- [Agent finder: pick by task, setup and budget](${site.url}/find-an-agent/)`, '',
     '## Rankings by task',
     ...categories.map((c) => `- [${c.h1}](${site.url}${c.path}): ${c.picks.map((p) => `#${p.rank} ${p.name} ${p.score}/100 (${p.best_for})`).join('; ')}`), '',
+    '## SEO specialists (people)',
+    `Editorial picks, no scores. ${specialistMeta.disclosure}`,
+    `- [All SEO specialists](${site.url}${specialistsPath})`,
+    ...specialistLists.map((l) => `- [${l.h1}](${site.url}${l.path}): ${l.picks.map((p) => `#${p.rank} ${p.person.name} (${p.best_for})`).join('; ')}`), '',
+    '## Specialist profiles',
+    ...specialists.map((s) => `- [${s.name}](${site.url}${specialistsPath}${s.id}/): ${s.role}. ${s.knownFor}. Site: ${s.website}`), '',
     '## Agents',
     ...agents.map((a) => `- [${a.name}](${site.url}/agents/${a.id}/): ${a.vendor}. Mode: ${a.mode}. Best for: ${a.bestFor}. Pricing: ${pricingSummary(a.id)}`), '',
     '## Head-to-head comparisons',
