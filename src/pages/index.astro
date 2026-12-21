@@ -101,12 +101,17 @@ const schema = [
         <div><span class="eyebrow">People</span><h2>Best SEO specialists by niche</h2></div>
         <p class="muted">The consultants and researchers known for B2B SaaS SEO, ecommerce SEO, GEO and AI SEO, each with public evidence of their work.</p>
       </div>
-      <div class="grid">
+      <div class="sp-grid">
         {specialistLists.map((l) => (
-          <a class="card" href={l.path}>
+          <a class="card sp-card" href={l.path}>
+            <span class="sp-faces" aria-hidden="true">
+              {l.picks.slice(0, 5).map((p) => <Mark name={p.person.name} person={p.person.id} />)}
+              {l.picks.length > 5 && <span class="mark person sp-more">+{l.picks.length - 5}</span>}
+            </span>
             <span class="num">Top {l.picks.length}</span>
             <h3>{l.h1}</h3>
-            <p class="muted" style="margin:0">{l.picks.slice(0, 3).map((p) => p.person.name).join(', ')} and more</p>
+            <p class="muted">{l.picks.slice(0, 3).map((p) => p.person.name).join(', ')} and more</p>
+            <span class="sp-go">See the list <Icon name="arrow-right" size={14} /></span>
           </a>
         ))}
       </div>

@@ -666,3 +666,19 @@ body:has(.rk-hero) .podiums { grid-template-columns: repeat(auto-fit, minmax(250
 .pod-1 .mark.person.lg { width: 84px; height: 84px; }
 .t3-face .mark.sm { width: 34px; height: 34px; font-size: .68rem; }
 .t3-face .mark:not(.sm) { width: 48px; height: 48px; }
+
+/* Home: SEO specialists by niche, one row of four with overlapping faces */
+.sp-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.sp-card { display: flex; flex-direction: column; gap: 8px; }
+.sp-card h3 { margin: 0; }
+.sp-card p { margin: 0; flex: 1; }
+.sp-faces { display: flex; align-items: center; margin-bottom: 10px; padding-left: 12px; }
+.sp-faces .mark { position: relative; width: 46px; height: 46px; margin-left: -12px; border-width: 2.5px; box-shadow: 0 0 0 2px #fff; font-size: .85rem; }
+.sp-faces .mark:nth-child(1) { z-index: 6; } .sp-faces .mark:nth-child(2) { z-index: 5; } .sp-faces .mark:nth-child(3) { z-index: 4; }
+.sp-faces .mark:nth-child(4) { z-index: 3; } .sp-faces .mark:nth-child(5) { z-index: 2; }
+.sp-faces .sp-more { background: var(--ink); color: #fff; z-index: 1; }
+.sp-card:hover .sp-faces .mark { margin-left: -8px; }
+.sp-faces .mark { transition: margin-left .15s ease; }
+.sp-go { font-weight: 600; color: var(--accent); display: inline-flex; align-items: center; gap: 4px; font-size: .92rem; }
+@media (max-width: 1000px) { .sp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .sp-grid { grid-template-columns: 1fr; } }

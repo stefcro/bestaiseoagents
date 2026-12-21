@@ -40,7 +40,7 @@ const podium = [l.picks[1], l.picks[0], l.picks[2]].filter(Boolean);
 const shades = ['s1', 's2', 's3', 's4'];
 const desc = clip(`${l.h1} (${site.year}): ${l.picks.slice(0, 4).map((p) => p.person.name).join(', ')} and more, with their sites, named clients and published work, each linked to a source.`);
 ---
-<Base title={`${l.h1} (${site.year})`} description={desc} schema={schema} pageType="specialist_ranking" pageId={`specialists:${l.id}`}>
+<Base title={`${l.h1} (${site.year})`} description={desc} schema={schema} ogImage={`/og/${l.slug}.png`} pageType="specialist_ranking" pageId={`specialists:${l.id}`}>
   <section class="rk-hero">
     <Crumbs items={crumbs} />
     <div class="wrap rk-hero-grid">
