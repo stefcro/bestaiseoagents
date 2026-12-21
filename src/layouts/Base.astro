@@ -7,9 +7,9 @@ import { graph } from '../lib/schema';
 
 interface Props {
   title: string; description: string; noindex?: boolean; schema?: object[];
-  pageType: string; pageId: string; entity?: { id: string; name: string; type: string; agent_a?: string; agent_b?: string };
+  pageType: string; pageId: string; ogImage?: string; entity?: { id: string; name: string; type: string; agent_a?: string; agent_b?: string };
 }
-const { title, description, noindex = false, schema = [], pageType, pageId, entity } = Astro.props;
+const { title, description, noindex = false, schema = [], pageType, pageId, entity, ogImage = '/og-default.png' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const gtm = import.meta.env.PUBLIC_GTM_ID || '';
 const ld = JSON.stringify(graph(...schema)).replace(/</g, '\\u003c');
@@ -38,7 +38,7 @@ const ld = JSON.stringify(graph(...schema)).replace(/</g, '\\u003c');
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
-  <meta property="og:image" content={`${site.url}/og-default.png`} />
+  <meta property="og:image" content={`${site.url}${ogImage}`} />
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json" set:html={ld} />
   <script is:inline define:vars={{ pageType, pageId, entity }}>

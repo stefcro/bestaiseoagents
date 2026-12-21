@@ -34,7 +34,7 @@ const schema = [
   faqPage(faqs),
 ];
 ---
-<Base title={`${s.name}: SEO Specialist Profile (${site.year})`} description={clip(`${s.name}, ${s.role}: ${s.knownFor}. ${places.map((p) => `#${p.pick.rank} ${p.list.short}`).join(', ')}. Facts linked to sources.`)} schema={schema} pageType="specialist_profile" pageId={`specialist:${s.id}`} entity={{ id: s.id, name: s.name, type: 'specialist' }}>
+<Base title={`${s.name}: SEO Specialist Profile (${site.year})`} description={clip(`${s.name}, ${s.role}: ${s.knownFor}. ${places.map((p) => `#${p.pick.rank} ${p.list.short}`).join(', ')}. Facts linked to sources.`)} schema={schema} ogImage={`/og/seo-specialists/${s.id}.png`} pageType="specialist_profile" pageId={`specialist:${s.id}`} entity={{ id: s.id, name: s.name, type: 'specialist' }}>
   <section class="rk-hero">
     <Crumbs items={crumbs} />
     <div class="wrap rk-hero-grid">
