@@ -38,7 +38,7 @@ const schema = [
   <Crumbs items={crumbs} />
   <section class="hero" style="padding-top:28px">
     <div class="wrap profile-head">
-      <Mark name={s.name} size="lg" />
+      <Mark name={s.name} person={s.id} size="lg" />
       <div style="flex:1;min-width:260px">
         <span class="eyebrow eyebrow-icon"><Icon name="users" size={15} /> SEO specialist · {s.role}</span>
         <h1 style="font-size:clamp(1.9rem,4vw,3rem)">{s.name}</h1>
@@ -75,7 +75,7 @@ const schema = [
         {similar.length > 0 && (<>
           <h2 id="similar" class="h-icon"><Icon name="scale" size={24} /> Similar specialists</h2>
           <ul class="alt-list">
-            {similar.map((x) => <li><Mark name={x.name} size="sm" /><span><a href={`${specialistsPath}${x.id}/`}>{x.name}</a> <span class="muted">· {x.role}</span></span></li>)}
+            {similar.map((x) => <li><Mark name={x.name} person={x.id} size="sm" /><span><a href={`${specialistsPath}${x.id}/`}>{x.name}</a> <span class="muted">· {x.role}</span></span></li>)}
           </ul>
         </>)}
 
@@ -87,7 +87,7 @@ const schema = [
         <p class="muted">Spotted an error? <a href={`/contact/?topic=correction&about=${encodeURIComponent(s.name)}`}>Suggest a correction</a> with a public source.</p>
       </div>
       <aside class="side" aria-label="Summary">
-        <div class="side-head"><Mark name={s.name} size="sm" /><b>{s.name}</b></div>
+        <div class="side-head"><Mark name={s.name} person={s.id} size="sm" /><b>{s.name}</b></div>
         <dl>
           <dt>Rankings</dt><dd>{places.length ? places.map((p) => <div><a href={p.list.path}>#{p.pick.rank} {p.list.short}</a></div>) : 'Not ranked'}</dd>
           <dt>Role</dt><dd>{s.role}</dd>

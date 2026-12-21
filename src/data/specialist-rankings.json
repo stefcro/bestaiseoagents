@@ -50,7 +50,7 @@
      "rank": 4,
      "id": "stefan-tasevski",
      "best_for": "B2B lead generation with GEO built in",
-     "why": "Led inbound and SEO at B2B companies including FieldRoutes (ServiceTitan) and reports +65% qualified B2B leads in 12 months. Now leads SEO and GEO at Socially Powerful."
+     "why": "Led inbound and SEO for B2B companies including FieldRoutes (ServiceTitan) and Devine Solutions Group. Now leads SEO and GEO at Socially Powerful."
     },
     {
      "rank": 5,
@@ -131,7 +131,7 @@
      "rank": 3,
      "id": "stefan-tasevski",
      "best_for": "Ecommerce SEO plus Google Shopping",
-     "why": "Published case studies on Tyres Online (reported #1 for 'tyres online') and a German ecommerce store, with Shopify and Google Shopping in scope."
+     "why": "Publishes case studies on Tyres Online and a German ecommerce store, with Shopify and Google Shopping in scope."
     },
     {
      "rank": 4,
@@ -217,45 +217,57 @@
     },
     {
      "rank": 4,
-     "id": "metehan-yesilyurt",
-     "best_for": "Retrieval and citation experiments",
-     "why": "Hands-on experiments on how ChatGPT, Perplexity and AI Overviews pick sources."
+     "id": "rand-fishkin",
+     "best_for": "How AI tools recommend brands",
+     "why": "Co-founded Moz and SparkToro; his studies show how inconsistent AI brand recommendations are."
     },
     {
      "rank": 5,
      "id": "stefan-tasevski",
      "best_for": "GEO for brands and agencies",
-     "why": "Leads GEO at Socially Powerful, publishes a free AI visibility tool and a study of nofollow links and AI visibility."
+     "why": "Leads GEO at Socially Powerful and publishes a free AI visibility tool."
     },
     {
      "rank": 6,
+     "id": "metehan-yesilyurt",
+     "best_for": "Retrieval and citation experiments",
+     "why": "Hands-on experiments on how ChatGPT, Perplexity and AI Overviews pick sources."
+    },
+    {
+     "rank": 7,
      "id": "josh-blyskal",
      "best_for": "Cross-engine citation patterns",
      "why": "Research on citation volatility and differences between ChatGPT, Perplexity and Claude."
     },
     {
-     "rank": 7,
+     "rank": 8,
      "id": "mostafa-elbermawy",
      "best_for": "AEO training for teams",
      "why": "Early AEO advocate who teaches an AEO Masterclass."
     },
     {
-     "rank": 8,
+     "rank": 9,
      "id": "tomek-rudzki",
      "best_for": "Fan-out queries and AI Overview tracking",
      "why": "Studies on cited domains, ChatGPT fan-out queries and AIO tracking."
     },
     {
-     "rank": 9,
+     "rank": 10,
      "id": "chris-long",
      "best_for": "AI crawlers and fan-out analysis",
      "why": "Log-file studies of AI crawler activity and fan-out query analysis."
     },
     {
-     "rank": 10,
+     "rank": 11,
      "id": "ross-hudgens",
      "best_for": "GEO through content marketing",
      "why": "Wrote Generative Engine Optimization and runs multi-site traffic studies."
+    },
+    {
+     "rank": 12,
+     "id": "evan-bailyn",
+     "best_for": "GEO for B2B lead generation",
+     "why": "Founded First Page Sage and is credited with pioneering GEO as a service."
     }
    ],
    "roundups": [
@@ -304,42 +316,54 @@
     },
     {
      "rank": 4,
-     "id": "stefan-tasevski",
-     "best_for": "Hands-on AI SEO for brands",
-     "why": "Combines technical SEO with GEO at Socially Powerful and builds his own AI visibility tooling."
+     "id": "mark-williams-cook",
+     "best_for": "Search research and question data",
+     "why": "Leads research at Candour, built AlsoAsked, and his Google and AI research has been covered by the WSJ and BBC."
     },
     {
      "rank": 5,
+     "id": "stefan-tasevski",
+     "best_for": "Hands-on AI SEO for brands",
+     "why": "Combines technical SEO with GEO at Socially Powerful."
+    },
+    {
+     "rank": 6,
      "id": "marie-haynes",
      "best_for": "Google algorithms and AI search",
      "why": "Specialises in algorithms and AI search, with The Search Bar newsletter and community."
     },
     {
-     "rank": 6,
+     "rank": 7,
      "id": "suganthan-mohanadasan",
      "best_for": "How assistants pick sources",
      "why": "Network-traffic analysis of ChatGPT, Perplexity and DeepSeek source selection; co-founded Keyword Insights."
     },
     {
-     "rank": 7,
+     "rank": 8,
+     "id": "koray-tugberk-gubur",
+     "best_for": "Semantic SEO and topical authority",
+     "why": "Known for the topical authority framework and semantic SEO case studies."
+    },
+    {
+     "rank": 9,
      "id": "lily-ray",
      "best_for": "AI search and E-E-A-T",
      "why": "Studies on AI citations and advisory work on E-E-A-T and AI search."
     },
     {
-     "rank": 8,
+     "rank": 10,
      "id": "alex-birkett",
      "best_for": "AI search for B2B revenue",
      "why": "Ties AEO to pipeline and reviews GEO tools."
     },
     {
-     "rank": 9,
+     "rank": 11,
      "id": "tom-critchlow",
      "best_for": "AI search strategy for enterprises",
      "why": "Enterprise strategy and AI search for large publishers and platforms."
     },
     {
-     "rank": 10,
+     "rank": 12,
      "id": "nick-leroy",
      "best_for": "AI search during migrations",
      "why": "Combines migration work with AI search for consumer brands."

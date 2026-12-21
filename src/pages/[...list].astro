@@ -21,7 +21,7 @@ const crumbs = [{ name: 'Home', path: '/' }, { name: 'SEO specialists', path: sp
 const others = specialistLists.filter((x) => x.id !== l.id);
 const faqs = [
   { q: `Who is the best ${l.short} specialist?`, a: `${top.person.name} is first on our ${l.short} list, best for ${lc(top.best_for)}. ${top.why}` },
-  { q: `Which ${l.short} specialist should I hire?`, a: l.picks.slice(0, 5).map((p) => `${p.person.name} for ${lc(p.best_for)}.`).join(' ') + ' The full list of 10 is above.' },
+  { q: `Which ${l.short} specialist should I hire?`, a: l.picks.slice(0, 5).map((p) => `${p.person.name} for ${lc(p.best_for)}.`).join(' ') + ` The full list of ${l.picks.length} is above.` },
   { q: 'How did you choose these specialists?', a: `We looked at ${specialistMeta.criteria.map((c) => lc(c.label)).join(', ')}, using the person’s own site and independent roundups. Reviewed ${fmtDate(specialistMeta.reviewed)}. Nobody paid to be listed.` },
   { q: 'Is anyone on this list connected to this site?', a: `Yes. ${editor.name}, who runs this site, is #${editorPick?.rank} on this list. His entry uses the same evidence standard as everyone else’s, and claims about his own results are marked self-reported.` },
   { q: 'How should I test a specialist before hiring?', a: l.hire_test },
@@ -61,14 +61,14 @@ const desc = clip(`${l.h1} (${site.year}): ${l.picks.slice(0, 4).map((p) => p.pe
         ))}
       </div>
 
-      <h2 class="h-icon" style="margin-top:40px"><Icon name="list-ordered" size={26} /> The top 10 {l.short} specialists</h2>
+      <h2 class="h-icon" style="margin-top:40px"><Icon name="list-ordered" size={26} /> The top {l.picks.length} {l.short} specialists</h2>
       {l.picks.map((p) => (
         <article class={`pick ${p.rank === 1 ? 'winner' : ''}`} data-item={p.person.id} data-name={p.person.name} data-list={listId} data-position={p.rank} data-rank={p.rank} data-cats={l.id}>
           <div class="pos">#{p.rank}</div>
           <div>
             {p.rank === 1 && <span class="winner-tag tag-icon"><Icon name="trophy" size={13} /> Top {l.short} pick</span>}
             <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
-              <Mark name={p.person.name} />
+              <Mark name={p.person.name} person={p.person.id} />
               <div style="flex:1;min-width:180px">
                 <h3 style="margin:0"><a href={`${specialistsPath}${p.person.id}/`} data-click="name"><span class="sr-only">#{p.rank}. </span>{p.person.name}</a></h3>
                 <span class="muted" style="font-size:.92rem">{p.person.role}</span>

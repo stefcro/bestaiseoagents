@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "prebuild": "node scripts/make-brand-assets.mjs && node scripts/fetch-logos.mjs",
+    "prebuild": "node scripts/make-brand-assets.mjs && node scripts/fetch-logos.mjs && node scripts/fetch-photos.mjs",
     "build": "astro build && node scripts/postbuild-verify.mjs",
     "preview": "astro preview",
     "verify": "node scripts/postbuild-verify.mjs"
