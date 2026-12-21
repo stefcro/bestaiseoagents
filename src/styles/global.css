@@ -554,3 +554,11 @@ td.fit .bar i { display: block; height: 100%; background: var(--accent); }
 .more-chips a:hover { background: var(--hl); }
 .pod-1 .mark { color: var(--ink); }
 main:has(> .rk-hero) + .site-footer { margin-top: 0; }
+.wt-bar.no-pct::after { content: none; }
+.rk-prod small:not(.tag-icon):not(.runs) { display: block; }
+.rk-prod small.tag-icon { display: flex; }
+.rk-prod small.runs { display: inline-block; margin-top: 4px; font-family: var(--mono); font-size: .66rem; text-transform: uppercase; background: var(--hl-soft); border: 1.5px solid var(--ink); border-radius: 999px; padding: 0 7px; color: var(--ink); }
+.rk-people .rk-score { font-size: .9rem; }
+.rv-facts { margin: 0; padding-left: 18px; }
+.rv-facts li { margin-bottom: 6px; }
+.rk-why .status { margin-left: 6px; }
