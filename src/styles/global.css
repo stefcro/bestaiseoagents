@@ -644,3 +644,6 @@ body:has(.rk-hero) .card h3 a:hover { color: var(--accent); text-decoration: und
 body:has(.rk-hero) .card { box-shadow: 4px 4px 0 var(--ink); }
 body:has(.rk-hero) .filters { padding: 14px 0 18px; border-top: 3px solid var(--ink); border-bottom: 1px solid var(--border); margin-bottom: 28px; }
 @media (max-width: 520px) { .faceoff { gap: 14px; } .fo-card { padding: 20px 8px 14px; } .fo-name { font-size: .88rem; } .ph-title { gap: 12px; } .ph-title .mark.lg { width: 56px; height: 56px; } }
+.podium header a { color: #fff; text-decoration: none; }
+.podium header a:hover { color: var(--hl); text-decoration: underline; }
+body:has(.rk-hero) .podiums { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
