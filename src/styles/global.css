@@ -682,3 +682,7 @@ body:has(.rk-hero) .podiums { grid-template-columns: repeat(auto-fit, minmax(250
 .sp-go { font-weight: 600; color: var(--accent); display: inline-flex; align-items: center; gap: 4px; font-size: .92rem; }
 @media (max-width: 1000px) { .sp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .sp-grid { grid-template-columns: 1fr; } }
+
+.focus-list { padding-left: 1.1em; }
+.focus-list li { margin: 0 0 .6em; }
+h2 .status { font-size: .8rem; vertical-align: middle; margin-left: 6px; }

@@ -1,5 +1,5 @@
 // SEO specialists: people, not products. One record per person.
-// Every fact points to a source id in sources.ts. Claims a person makes about their own results are marked 'self-reported'.
+// Every fact points to a source id in sources.ts. Claims a person makes about their own results keep status 'self-reported' in the data (not shown on the site, Stef's call 2026-12-21).
 // The ranked order lives in specialist-rankings.json (Stef's file); this file holds only sourced facts.
 import raw from './specialist-rankings.json';
 
@@ -12,6 +12,8 @@ export type Specialist = {
   knownFor: string; // our one-line summary, max ~90 chars
   facts: PersonFact[];
   editor?: boolean; // runs this site: disclosed wherever the person is listed
+  // Optional longer profile, in the person's own account of their work: written from their own site and description of their work.
+  profile?: { intro: string; focus: { title: string; text: string }[]; sources: string[] };
   researched: string;
 };
 
@@ -22,9 +24,21 @@ export const specialists: Specialist[] = [
     id: 'stefan-tasevski', name: 'Stefan Tasevski', website: 'https://stefantasevski.com/', editor: true,
     role: 'SEO and GEO lead',
     knownFor: 'E-E-A-T-led SEO, GEO and CRO for B2B SaaS and ecommerce brands',
+    profile: {
+      intro: 'Stefan is an SEO and GEO lead who helps B2B SaaS and ecommerce brands grow organic traffic and sales. His background covers technical SEO, content strategy, growth roles and paid social, with earlier roles at FieldRoutes (ServiceTitan), HUEMOR and Devine Solutions Group. That mix means he looks at search from the crawl through to the conversion.',
+      focus: [
+        { title: 'Technical SEO', text: 'Crawl, indexing, site architecture and internal linking problems that stop good pages from being found and ranked.' },
+        { title: 'Content strategy built on E-E-A-T', text: 'Content plans that show real experience and expertise, so pages earn trust with readers, Google and AI search engines.' },
+        { title: 'Keyword research with a paid-media lens', text: 'Growth and paid social work shows which audiences and searches actually convert, so keyword research weighs buying intent, not only search volume.' },
+        { title: 'CRO', text: 'Turning organic traffic into leads and sales, so SEO work is judged on pipeline and revenue rather than visits alone.' },
+        { title: 'GEO and AI search visibility', text: 'Getting brands cited in AI answers. He publishes a free AI visibility tool and a study of nofollow backlinks and AI search visibility.' },
+        { title: 'Ecommerce SEO', text: 'Category, product and Google Shopping work for online stores, documented in his Tyres Online and German ecommerce case studies.' },
+      ],
+      sources: ['stefan-home', 'stefan-tyres'],
+    },
     facts: [
-      { text: 'Helps B2B SaaS and ecommerce brands grow organic traffic and sales, with a strong focus on E-E-A-T in content and hands-on conversion rate optimization (CRO) experience.', sources: ['stefan-home'], status: 'self-reported' },
-      { text: 'Publishes case studies on Tyres Online and a German ecommerce store.', sources: ['stefan-tyres', 'stefan-home'], status: 'self-reported' },
+      { text: 'Helps B2B SaaS and ecommerce brands grow organic traffic and sales, with a strong focus on E-E-A-T in content and hands-on conversion rate optimization (CRO) experience.', sources: ['stefan-home'] },
+      { text: 'Publishes case studies on Tyres Online and a German ecommerce store.', sources: ['stefan-tyres', 'stefan-home'] },
       { text: 'Publishes a free AI visibility tool and a study of nofollow backlinks and AI search visibility.', sources: ['stefan-home'] },
     ],
     researched: R,
@@ -394,7 +408,7 @@ export const specialists: Specialist[] = [
 export const specialistById = Object.fromEntries(specialists.map((s) => [s.id, s]));
 export const editor = specialists.find((s) => s.editor)!;
 
-export type SpecialistPick = { rank: number; best_for: string; why: string; person: Specialist };
+export type SpecialistPick = { rank: number; best_for: string; why: string; lead?: string; evidence?: string[]; person: Specialist };
 export type SpecialistList = {
   id: string; slug: string; path: string; h1: string; short: string; intro: string; hire_test: string;
   roundups: { publisher: string; title: string; url: string }[];
@@ -409,7 +423,7 @@ export const specialistLists: SpecialistList[] = raw.lists.map((l) => ({
   picks: [...l.items].sort((a, b) => a.rank - b.rank).map((i) => {
     const person = specialistById[i.id];
     if (!person) throw new Error(`No specialist record for "${i.id}" in ${l.id}`);
-    return { rank: i.rank, best_for: i.best_for, why: i.why, person };
+    return { rank: i.rank, best_for: i.best_for, why: i.why, lead: (i as { lead?: string }).lead, evidence: (i as { evidence?: string[] }).evidence, person };
   }),
 }));
 

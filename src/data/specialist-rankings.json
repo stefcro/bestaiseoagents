@@ -1,6 +1,6 @@
 {
  "reviewed": "2026-12-21",
- "disclosure": "These are editorial picks based on published work, named clients and employers, and third-party roundups. We did not hire, interview or pay anyone listed. Paid inclusions are accepted and labelled Sponsored. Stefan Tasevski, who runs this site, is included. His entry uses the same evidence standard as everyone else's, and claims he makes about his own results are marked self-reported.",
+ "disclosure": "These are editorial picks based on published work, named clients and employers, and third-party roundups. We did not hire, interview or pay anyone listed. Paid inclusions are accepted and labelled Sponsored. Stefan Tasevski, who runs this site, is included.",
  "criteria": [
   {
    "label": "Published original work",
@@ -49,8 +49,14 @@
     {
      "rank": 4,
      "id": "stefan-tasevski",
-     "best_for": "B2B lead generation with GEO built in",
-     "why": "Helps B2B SaaS brands grow organic traffic and sales through E-E-A-T-led content, technical SEO and CRO, with GEO built in."
+     "best_for": "B2B SaaS SEO tied to pipeline",
+     "why": "Brings technical SEO, content strategy and CRO together for B2B SaaS, with keyword research shaped by growth and paid social work, so content targets the searches that turn into demos and sales.",
+     "lead": "Grows organic traffic and sales for B2B SaaS brands with E-E-A-T-led content and CRO.",
+     "evidence": [
+      "Pairs E-E-A-T-led content strategy with CRO, so organic traffic is judged on leads and sales.",
+      "Uses growth and paid social experience in keyword research to weigh buying intent, not only volume.",
+      "Combines technical SEO with GEO so B2B brands show up in Google and in AI answers."
+     ]
     },
     {
      "rank": 5,
@@ -137,7 +143,13 @@
      "rank": 3,
      "id": "stefan-tasevski",
      "best_for": "Ecommerce SEO plus Google Shopping",
-     "why": "Helps ecommerce brands grow organic traffic and sales by pairing E-E-A-T-led content with CRO. Publishes case studies on Tyres Online and a German ecommerce store."
+     "why": "Helps online stores grow organic traffic and sales through technical SEO for category and product pages, Google Shopping, and CRO on the pages that take orders.",
+     "lead": "Publishes ecommerce case studies on Tyres Online and a German online store.",
+     "evidence": [
+      "Publishes case studies on Tyres Online and a German ecommerce store.",
+      "Works on category and product page SEO alongside Google Shopping.",
+      "Adds CRO to ecommerce SEO so traffic gains show up in orders."
+     ]
     },
     {
      "rank": 4,
@@ -236,8 +248,14 @@
     {
      "rank": 5,
      "id": "stefan-tasevski",
-     "best_for": "GEO for brands and agencies",
-     "why": "Brings E-E-A-T-led content and CRO to GEO work, and publishes a free AI visibility tool."
+     "best_for": "GEO built on E-E-A-T",
+     "why": "Approaches GEO from E-E-A-T: content that shows real experience and expertise, backed by his own research on how links affect visibility in AI search.",
+     "lead": "Publishes a free AI visibility tool and a study of nofollow backlinks and AI search visibility.",
+     "evidence": [
+      "Publishes a free AI visibility tool and a study of nofollow backlinks and AI search visibility.",
+      "Builds content around E-E-A-T so brands are easier for AI search engines to trust and cite.",
+      "Treats GEO as part of SEO, built on the same technical and content foundations."
+     ]
     },
     {
      "rank": 6,
@@ -335,8 +353,14 @@
     {
      "rank": 5,
      "id": "stefan-tasevski",
-     "best_for": "Hands-on AI SEO for brands",
-     "why": "Combines technical SEO, E-E-A-T-led content and CRO with GEO work."
+     "best_for": "Hands-on AI SEO across tech, content and keywords",
+     "why": "Hands-on across the AI SEO stack: technical fixes, E-E-A-T content and visibility in AI answers, with paid social and growth experience deciding which keywords are worth chasing.",
+     "lead": "Works across technical SEO, content strategy and GEO, with growth and paid social experience behind his keyword research.",
+     "evidence": [
+      "Deep technical SEO background: crawling, indexing and site architecture.",
+      "Keyword research informed by growth and paid social roles.",
+      "Tracks AI search visibility with his own free tool."
+     ]
     },
     {
      "rank": 6,

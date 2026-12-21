@@ -74,9 +74,18 @@ const schema = [
   <section class="block">
     <div class="wrap layout">
       <div class="prose">
-        {s.editor && <div class="disclosure" style="margin-top:0"><span class="when">Disclosure</span><span>{s.name} runs this site. This profile follows the same evidence standard as every other one, and his claims about his own results are marked self-reported.</span></div>}
-        <h2 id="evidence" class="h-icon" style="margin-top:0"><Icon name="list-checks" size={24} /> What the evidence says</h2>
-        <ul class="facts">{s.facts.map((f) => <li>{f.text} {f.status === 'self-reported' ? <span class="status warn">Self-reported</span> : <span class="status">Sourced</span>}{f.sources.map((id) => <a class="ref" href={`#src-${refNo(id)}`}>[{refNo(id)}]</a>)}</li>)}</ul>
+        {s.editor && <div class="disclosure" style="margin-top:0"><span class="when">Disclosure</span><span>{s.name} runs this site.</span></div>}
+        {s.profile && (
+          <>
+            <h2 id="about" class="h-icon" style="margin-top:0"><Icon name="users" size={24} /> About {s.name.split(' ')[0]}</h2>
+            <p>{s.profile.intro}</p>
+            <h3>Problems {s.name.split(' ')[0]} works on</h3>
+            <ul class="focus-list">{s.profile.focus.map((f) => <li><b>{f.title}.</b> {f.text}</li>)}</ul>
+            <p class="muted" style="font-size:.9rem">More on <a href={s.website} rel="noopener" target="_blank">{host}</a>.</p>
+          </>
+        )}
+        <h2 id="evidence" class="h-icon" style={s.profile ? '' : 'margin-top:0'}><Icon name="list-checks" size={24} /> What the evidence says</h2>
+        <ul class="facts">{s.facts.map((f) => <li>{f.text} <span class="status">Sourced</span>{f.sources.map((id) => <a class="ref" href={`#src-${refNo(id)}`}>[{refNo(id)}]</a>)}</li>)}</ul>
 
         {places.length > 0 && (<>
           <h2 id="rankings" class="h-icon"><Icon name="trophy" size={24} /> Where {s.name} ranks</h2>
