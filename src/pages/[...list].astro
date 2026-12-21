@@ -1,0 +1,112 @@
+---
+// People rankings: best SEO specialists by niche. Lives at the site root beside the task rankings ([slug].astro).
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import Sources from '../components/Sources.astro';
+import Mark from '../components/Mark.astro';
+import Icon from '../components/Icon.astro';
+import Faq from '../components/Faq.astro';
+import { site, fmtDate, clip, lc } from '../data/site';
+import { specialistLists, specialistMeta, specialistsPath, editor, type SpecialistList } from '../data/specialists';
+import { itemList, breadcrumbs, faqPage } from '../lib/schema';
+
+export function getStaticPaths() {
+  return specialistLists.map((l) => ({ params: { list: l.slug }, props: { l } }));
+}
+const { l } = Astro.props as { l: SpecialistList };
+const listId = `specialists_${l.id.replace(/-/g, '_')}`;
+const top = l.picks[0];
+const editorPick = l.picks.find((p) => p.person.editor);
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'SEO specialists', path: specialistsPath }, { name: l.short, path: l.path }];
+const others = specialistLists.filter((x) => x.id !== l.id);
+const faqs = [
+  { q: `Who is the best ${l.short} specialist?`, a: `${top.person.name} is first on our ${l.short} list, best for ${lc(top.best_for)}. ${top.why}` },
+  { q: `Which ${l.short} specialist should I hire?`, a: l.picks.slice(0, 5).map((p) => `${p.person.name} for ${lc(p.best_for)}.`).join(' ') + ' The full list of 10 is above.' },
+  { q: 'How did you choose these specialists?', a: `We looked at ${specialistMeta.criteria.map((c) => lc(c.label)).join(', ')}, using the person’s own site and independent roundups. Reviewed ${fmtDate(specialistMeta.reviewed)}. Nobody paid to be listed.` },
+  { q: 'Is anyone on this list connected to this site?', a: `Yes. ${editor.name}, who runs this site, is #${editorPick?.rank} on this list. His entry uses the same evidence standard as everyone else’s, and claims about his own results are marked self-reported.` },
+  { q: 'How should I test a specialist before hiring?', a: l.hire_test },
+];
+const schema = [
+  { '@type': 'CollectionPage', name: l.h1, url: site.url + l.path, dateModified: specialistMeta.reviewed, isPartOf: { '@id': `${site.url}/#website` } },
+  itemList(l.h1, l.picks.map((p) => ({ name: p.person.name, path: `${specialistsPath}${p.person.id}/` }))),
+  breadcrumbs(crumbs),
+  faqPage(faqs),
+];
+const desc = clip(`${l.h1} (${site.year}): ${l.picks.slice(0, 4).map((p) => p.person.name).join(', ')} and more, with their sites, named clients and published work, each linked to a source.`);
+---
+<Base title={`${l.h1} (${site.year})`} description={desc} schema={schema} pageType="specialist_ranking" pageId={`specialists:${l.id}`}>
+  <Crumbs items={crumbs} />
+  <section class="hero" style="padding-top:28px">
+    <div class="wrap">
+      <span class="task-icon"><Icon name="users" size={24} /></span>
+      <span class="eyebrow">People · {l.short}</span>
+      <h1>Best <span class="hl">{l.short}</span> specialists</h1>
+      <p class="lead">{l.intro}</p>
+      <div class="answer"><b>Short answer</b><p>Our top {l.short} pick is <b>{top.person.name}</b>, best for {lc(top.best_for)}. Next: {l.picks.slice(1, 3).map((p) => p.person.name).join(' and ')}. {top.why}</p></div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:36px">
+    <div class="wrap">
+      <div class="disclosure">
+        <span class="when">Reviewed {fmtDate(specialistMeta.reviewed)}</span>
+        <span>{specialistMeta.disclosure}</span>
+      </div>
+
+      <h2 class="h-icon" style="margin-top:32px"><Icon name="scale" size={26} /> What we looked for</h2>
+      <p class="muted" style="margin-top:0">We rank people by the evidence they make public. There are no scores: rank order is an editorial call, and it applies to this niche only.</p>
+      <div class="criteria">
+        {specialistMeta.criteria.map((k) => (
+          <div class="crit"><h3>{k.label}</h3><p>{k.question}</p></div>
+        ))}
+      </div>
+
+      <h2 class="h-icon" style="margin-top:40px"><Icon name="list-ordered" size={26} /> The top 10 {l.short} specialists</h2>
+      {l.picks.map((p) => (
+        <article class={`pick ${p.rank === 1 ? 'winner' : ''}`} data-item={p.person.id} data-name={p.person.name} data-list={listId} data-position={p.rank} data-rank={p.rank} data-cats={l.id}>
+          <div class="pos">#{p.rank}</div>
+          <div>
+            {p.rank === 1 && <span class="winner-tag tag-icon"><Icon name="trophy" size={13} /> Top {l.short} pick</span>}
+            <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+              <Mark name={p.person.name} />
+              <div style="flex:1;min-width:180px">
+                <h3 style="margin:0"><a href={`${specialistsPath}${p.person.id}/`} data-click="name"><span class="sr-only">#{p.rank}. </span>{p.person.name}</a></h3>
+                <span class="muted" style="font-size:.92rem">{p.person.role}</span>
+              </div>
+              {p.person.editor && <span class="tag new">Runs this site</span>}
+            </div>
+            <dl>
+              <dt>Best for</dt><dd><b>{p.best_for}</b></dd>
+              <dt>Why</dt><dd>{p.why}</dd>
+              <dt>Evidence</dt><dd><ul class="facts" style="margin:0">{p.person.facts.slice(0, 3).map((f) => <li>{f.text}{f.status === 'self-reported' && <span class="status warn">Self-reported</span>}</li>)}</ul></dd>
+              <dt>Sources</dt><dd><Sources ids={[...new Set(p.person.facts.flatMap((f) => f.sources))]} /></dd>
+            </dl>
+            <div class="btns">
+              <a class="btn small" href={`${specialistsPath}${p.person.id}/`} data-click="profile">Full profile</a>
+              <a class="btn small" href={p.person.website} rel="noopener" target="_blank" data-click="website" data-outbound={p.person.id}>Visit {new URL(p.person.website).hostname.replace(/^www\./, '')} <Icon name="external-link" size={14} /></a>
+            </div>
+          </div>
+        </article>
+      ))}
+
+      <h2 class="h-icon" style="margin-top:40px"><Icon name="book-open" size={26} /> Roundups we checked</h2>
+      <p class="muted" style="font-size:.92rem">We use roundups to find candidates and confirm facts, not to copy their order. Some publishers rank themselves or have commercial ties.</p>
+      <ul class="roundups">
+        {l.roundups.map((r) => <li><a href={r.url} rel="noopener nofollow" target="_blank" data-track="roundup">{r.title}</a> <span class="muted">· {r.publisher}</span></li>)}
+      </ul>
+
+      <div class="buyer-test">
+        <h2 class="h-icon"><Icon name="flask-conical" size={26} /> Try this before you hire</h2>
+        <p>{l.hire_test}</p>
+      </div>
+
+      <h2 style="margin-top:48px">Other SEO specialist lists</h2>
+      <ul>{others.map((o) => <li><a href={o.path}>{o.h1}</a> · top pick: {o.picks[0].person.name}</li>)}</ul>
+      <p><a href={specialistsPath}>All SEO specialists</a> · <a href="/#tasks">AI SEO agent rankings by task</a></p>
+
+      <h2 style="margin-top:40px">{l.short} specialists: FAQ</h2>
+      <Faq faqs={faqs} />
+      <p class="muted">Know someone who belongs here, or spotted an error? <a href={`/contact/?topic=listing&about=${encodeURIComponent(l.h1)}`}>Send us a public source</a>.</p>
+    </div>
+  </section>
+</Base>

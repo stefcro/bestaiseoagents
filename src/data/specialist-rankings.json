@@ -1,0 +1,367 @@
+{
+ "reviewed": "2026-12-21",
+ "disclosure": "These are editorial picks based on published work, named clients and employers, and third-party roundups. We did not hire, interview or pay anyone listed, and nobody paid to be listed. Stefan Tasevski, who runs this site, is included. His entry uses the same evidence standard as everyone else's, and claims he makes about his own results are marked self-reported.",
+ "criteria": [
+  {
+   "label": "Published original work",
+   "question": "Studies, books, newsletters or case studies others can read and check."
+  },
+  {
+   "label": "Specialist fit",
+   "question": "How much of their stated work is in this exact niche."
+  },
+  {
+   "label": "Named track record",
+   "question": "Clients or employers named by the person or by an independent roundup."
+  },
+  {
+   "label": "Own site with evidence",
+   "question": "A personal or company site that shows services, results or research."
+  }
+ ],
+ "lists": [
+  {
+   "id": "b2b-saas",
+   "slug": "best-b2b-saas-seo-specialists",
+   "h1": "Best B2B SaaS SEO Specialists",
+   "short": "B2B SaaS SEO",
+   "intro": "People to hire or follow when organic search has to produce demos, trials and pipeline for a software company.",
+   "hire_test": "Ask each candidate how they would report SEO in pipeline terms for your product, and which two pages they would build or fix first. Ask for a named SaaS example with before and after numbers.",
+   "items": [
+    {
+     "rank": 1,
+     "id": "kevin-indig",
+     "best_for": "Growth strategy for scaling tech companies",
+     "why": "In-house SEO at Atlassian, G2 and Shopify, an advisory list that includes Ramp, Reddit and Dropbox, and the most original AI search studies of anyone in Ahrefs' 2026 count."
+    },
+    {
+     "rank": 2,
+     "id": "eli-schwartz",
+     "best_for": "Product-led SEO for SaaS and marketplaces",
+     "why": "Wrote Product-Led SEO and led SEO at SurveyMonkey. Named clients include Quora, WordPress, Shutterstock and Zendesk."
+    },
+    {
+     "rank": 3,
+     "id": "gaetano-dinardi",
+     "best_for": "Competitive B2B software categories",
+     "why": "Has worked with over 50 SaaS companies in crowded categories and advises Semrush, Gong and Demandbase."
+    },
+    {
+     "rank": 4,
+     "id": "stefan-tasevski",
+     "best_for": "B2B lead generation with GEO built in",
+     "why": "Led inbound and SEO at B2B companies including FieldRoutes (ServiceTitan) and reports +65% qualified B2B leads in 12 months. Now leads SEO and GEO at Socially Powerful."
+    },
+    {
+     "rank": 5,
+     "id": "alex-birkett",
+     "best_for": "SEO tied to pipeline and revenue",
+     "why": "Growth roles at HubSpot and Workato, and a current focus on AEO measured in pipeline."
+    },
+    {
+     "rank": 6,
+     "id": "taylor-scher",
+     "best_for": "Fractional SEO for early-stage SaaS",
+     "why": "Packages built for B2B SaaS, from consulting to content and digital PR."
+    },
+    {
+     "rank": 7,
+     "id": "john-henry-scherck",
+     "best_for": "B2B SaaS SEO and content programmes",
+     "why": "Independent roundup lists B2B and SaaS SEO and content as his core specialty."
+    },
+    {
+     "rank": 8,
+     "id": "matt-bowers",
+     "best_for": "Startups that want in-house SaaS experience",
+     "why": "Led SEO at Zapier and Zillow before consulting."
+    },
+    {
+     "rank": 9,
+     "id": "andrew-shotland",
+     "best_for": "SaaS with a local or technical SEO angle",
+     "why": "Clients include Square; strongest where local and technical SEO overlap with SaaS."
+    },
+    {
+     "rank": 10,
+     "id": "tom-critchlow",
+     "best_for": "Strategy for large software and media brands",
+     "why": "Enterprise strategy work for Atlassian, Google and The New York Times."
+    }
+   ],
+   "roundups": [
+    {
+     "publisher": "Siege Media",
+     "title": "Enterprise SEO consultants",
+     "url": "https://www.siegemedia.com/strategy/enterprise-seo-consultants"
+    },
+    {
+     "publisher": "Alex Birkett",
+     "title": "Best SEO consultants to hire",
+     "url": "https://www.alexbirkett.com/best-seo-consultants"
+    },
+    {
+     "publisher": "GTM 80/20",
+     "title": "SEO specialists for B2B SaaS",
+     "url": "https://www.gtm8020.com/blog/seo-specialists-b2b-saas"
+    }
+   ]
+  },
+  {
+   "id": "ecommerce",
+   "slug": "best-ecommerce-seo-specialists",
+   "h1": "Best Ecommerce SEO Specialists",
+   "short": "Ecommerce SEO",
+   "intro": "People who know category pages, faceted navigation, product feeds and platform migrations, and can show it.",
+   "hire_test": "Send each candidate one category URL and one product URL. Ask what they would change on each and how they would measure revenue from the change.",
+   "items": [
+    {
+     "rank": 1,
+     "id": "aleyda-solis",
+     "best_for": "International and multi-market stores",
+     "why": "Ecommerce and marketplace SEO across markets, named clients such as Turo, and the widely read SEOFOMO newsletter."
+    },
+    {
+     "rank": 2,
+     "id": "brodie-clark",
+     "best_for": "Large stores and marketplaces",
+     "why": "Independent since 2019, award-winning, with clients including Shutterstock, Hewlett-Packard and Zooplus."
+    },
+    {
+     "rank": 3,
+     "id": "stefan-tasevski",
+     "best_for": "Ecommerce SEO plus Google Shopping",
+     "why": "Published case studies on Tyres Online (reported #1 for 'tyres online') and a German ecommerce store, with Shopify and Google Shopping in scope."
+    },
+    {
+     "rank": 4,
+     "id": "luke-carthy",
+     "best_for": "Ecommerce SEO combined with CRO",
+     "why": "Works on rankings and conversion together and writes on product page optimisation."
+    },
+    {
+     "rank": 5,
+     "id": "louis-smith",
+     "best_for": "Shopify stores",
+     "why": "Shopify specialist with clients including Lenovo and Otrium."
+    },
+    {
+     "rank": 6,
+     "id": "sam-underwood",
+     "best_for": "Technical SEO for ecommerce",
+     "why": "Independent roundup lists ecommerce and technical SEO as his core specialties."
+    },
+    {
+     "rank": 7,
+     "id": "paul-rogers",
+     "best_for": "Platform migrations",
+     "why": "Vervaunt consultant focused on ecommerce replatforming and technical SEO."
+    },
+    {
+     "rank": 8,
+     "id": "nick-leroy",
+     "best_for": "Migrations for consumer brands",
+     "why": "Migration and AI search work for brands including Saatva and Apartments.com."
+    },
+    {
+     "rank": 9,
+     "id": "areej-abuali",
+     "best_for": "Enterprise fashion and travel sites",
+     "why": "Builds SEO roadmaps for large fashion, property and travel sites."
+    },
+    {
+     "rank": 10,
+     "id": "steve-chou",
+     "best_for": "Store owners doing their own SEO",
+     "why": "Runs his own store and teaches ecommerce SEO from the owner's side."
+    }
+   ],
+   "roundups": [
+    {
+     "publisher": "Siege Media",
+     "title": "Enterprise SEO consultants",
+     "url": "https://www.siegemedia.com/strategy/enterprise-seo-consultants"
+    },
+    {
+     "publisher": "One Little Web",
+     "title": "Ecommerce SEO experts",
+     "url": "https://onelittleweb.com/data-studies/ecommerce-seo-experts/"
+    }
+   ]
+  },
+  {
+   "id": "geo",
+   "slug": "best-geo-specialists",
+   "h1": "Best GEO Specialists",
+   "short": "GEO",
+   "intro": "Generative engine optimisation: getting a brand cited and recommended in ChatGPT, Perplexity, Gemini and Google AI answers. We favour people who publish their own data.",
+   "hire_test": "Ask each candidate for the prompts they would track for your brand, how they would sample them, and one change they made that moved AI citations, with the data.",
+   "items": [
+    {
+     "rank": 1,
+     "id": "kevin-indig",
+     "best_for": "Research-led GEO strategy",
+     "why": "Top of Ahrefs' count of original AI search studies, on what drives LLM citations and how people use AI Mode."
+    },
+    {
+     "rank": 2,
+     "id": "lily-ray",
+     "best_for": "Separating GEO evidence from hype",
+     "why": "Studies on AI citations and Google visibility, and public warnings about risky GEO tactics."
+    },
+    {
+     "rank": 3,
+     "id": "ethan-smith",
+     "best_for": "AEO from first principles",
+     "why": "Graphite research on what AI models cite and prompt mining from Reddit."
+    },
+    {
+     "rank": 4,
+     "id": "metehan-yesilyurt",
+     "best_for": "Retrieval and citation experiments",
+     "why": "Hands-on experiments on how ChatGPT, Perplexity and AI Overviews pick sources."
+    },
+    {
+     "rank": 5,
+     "id": "stefan-tasevski",
+     "best_for": "GEO for brands and agencies",
+     "why": "Leads GEO at Socially Powerful, publishes a free AI visibility tool and a study of nofollow links and AI visibility."
+    },
+    {
+     "rank": 6,
+     "id": "josh-blyskal",
+     "best_for": "Cross-engine citation patterns",
+     "why": "Research on citation volatility and differences between ChatGPT, Perplexity and Claude."
+    },
+    {
+     "rank": 7,
+     "id": "mostafa-elbermawy",
+     "best_for": "AEO training for teams",
+     "why": "Early AEO advocate who teaches an AEO Masterclass."
+    },
+    {
+     "rank": 8,
+     "id": "tomek-rudzki",
+     "best_for": "Fan-out queries and AI Overview tracking",
+     "why": "Studies on cited domains, ChatGPT fan-out queries and AIO tracking."
+    },
+    {
+     "rank": 9,
+     "id": "chris-long",
+     "best_for": "AI crawlers and fan-out analysis",
+     "why": "Log-file studies of AI crawler activity and fan-out query analysis."
+    },
+    {
+     "rank": 10,
+     "id": "ross-hudgens",
+     "best_for": "GEO through content marketing",
+     "why": "Wrote Generative Engine Optimization and runs multi-site traffic studies."
+    }
+   ],
+   "roundups": [
+    {
+     "publisher": "Ahrefs",
+     "title": "AEO and GEO experts ranked by original studies",
+     "url": "https://ahrefs.com/blog/aeo-geo-experts/"
+    },
+    {
+     "publisher": "NoGood",
+     "title": "Top GEO and AEO experts to follow",
+     "url": "https://nogood.io/blog/top-geo-aeo-experts/"
+    },
+    {
+     "publisher": "Conductor",
+     "title": "AI search and AEO experts to follow",
+     "url": "https://www.conductor.com/academy/aeo-experts/"
+    }
+   ]
+  },
+  {
+   "id": "ai-seo",
+   "slug": "best-ai-seo-specialists",
+   "h1": "Best AI SEO Specialists",
+   "short": "AI SEO",
+   "intro": "People who understand how AI changes search itself: retrieval, grounding, AI Overviews and AI-assisted SEO work.",
+   "hire_test": "Ask each candidate to explain how one AI search surface chooses its sources, then how that changes what they would do on your site this quarter.",
+   "items": [
+    {
+     "rank": 1,
+     "id": "mike-king",
+     "best_for": "Technical depth on AI retrieval",
+     "why": "Known for technical teardowns of AI search and 'relevance engineering', with enterprise clients such as American Express and SAP."
+    },
+    {
+     "rank": 2,
+     "id": "dan-petrovic",
+     "best_for": "How AI grounds its answers",
+     "why": "Third in Ahrefs' study count, with research on how Google and OpenAI ground answers."
+    },
+    {
+     "rank": 3,
+     "id": "aleyda-solis",
+     "best_for": "Learning and applying AI search",
+     "why": "Runs LearningAIsearch, publishes AI search checklists and studies, and consults for global brands."
+    },
+    {
+     "rank": 4,
+     "id": "stefan-tasevski",
+     "best_for": "Hands-on AI SEO for brands",
+     "why": "Combines technical SEO with GEO at Socially Powerful and builds his own AI visibility tooling."
+    },
+    {
+     "rank": 5,
+     "id": "marie-haynes",
+     "best_for": "Google algorithms and AI search",
+     "why": "Specialises in algorithms and AI search, with The Search Bar newsletter and community."
+    },
+    {
+     "rank": 6,
+     "id": "suganthan-mohanadasan",
+     "best_for": "How assistants pick sources",
+     "why": "Network-traffic analysis of ChatGPT, Perplexity and DeepSeek source selection; co-founded Keyword Insights."
+    },
+    {
+     "rank": 7,
+     "id": "lily-ray",
+     "best_for": "AI search and E-E-A-T",
+     "why": "Studies on AI citations and advisory work on E-E-A-T and AI search."
+    },
+    {
+     "rank": 8,
+     "id": "alex-birkett",
+     "best_for": "AI search for B2B revenue",
+     "why": "Ties AEO to pipeline and reviews GEO tools."
+    },
+    {
+     "rank": 9,
+     "id": "tom-critchlow",
+     "best_for": "AI search strategy for enterprises",
+     "why": "Enterprise strategy and AI search for large publishers and platforms."
+    },
+    {
+     "rank": 10,
+     "id": "nick-leroy",
+     "best_for": "AI search during migrations",
+     "why": "Combines migration work with AI search for consumer brands."
+    }
+   ],
+   "roundups": [
+    {
+     "publisher": "Ahrefs",
+     "title": "AEO and GEO experts ranked by original studies",
+     "url": "https://ahrefs.com/blog/aeo-geo-experts/"
+    },
+    {
+     "publisher": "NoGood",
+     "title": "Top GEO and AEO experts to follow",
+     "url": "https://nogood.io/blog/top-geo-aeo-experts/"
+    },
+    {
+     "publisher": "Siege Media",
+     "title": "Enterprise SEO consultants",
+     "url": "https://www.siegemedia.com/strategy/enterprise-seo-consultants"
+    }
+   ]
+  }
+ ]
+}

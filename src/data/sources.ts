@@ -3,11 +3,12 @@ export type Source = {
   title: string;
   url: string;
   publisher: string;
-  type: 'vendor-docs' | 'vendor-site' | 'vendor-blog';
+  type: 'vendor-docs' | 'vendor-site' | 'vendor-blog' | 'roundup' | 'personal-site' | 'profile';
   accessed: string;
 };
 
 const A = '2026-12-15';
+const P = '2026-12-21';
 
 export const sources: Source[] = [
   { id: 'nightwatch-agent', title: 'Nightwatch SEO Agent', url: 'https://docs.nightwatch.io/en/articles/10759219-nightwatch-seo-agent', publisher: 'Nightwatch', type: 'vendor-docs', accessed: A },
@@ -75,6 +76,18 @@ export const sources: Source[] = [
   { id: 'synup-ai', title: 'Synup: AI information', url: 'https://synup.com/ai-info', publisher: 'Synup', type: 'vendor-site', accessed: A },
   { id: 'yext-mcp', title: 'Yext MCP overview', url: 'https://help.yext.com/hc/en-us/articles/51251763809435-Yext-MCP-Overview', publisher: 'Yext', type: 'vendor-docs', accessed: A },
   { id: 'brightlocal-insights', title: 'BrightLocal: generate AI Insights for a location', url: 'https://help.brightlocal.com/hc/en-us/articles/31736210231442-How-do-I-generate-AI-Insights-for-a-location', publisher: 'BrightLocal', type: 'vendor-docs', accessed: A },
+  // SEO specialists (people lists). Third-party roundups first, then the person's own site.
+  { id: 'ahrefs-geo-experts', title: 'AEO and GEO experts ranked by original AI search studies (Ryan Law, Nov 2026)', url: 'https://ahrefs.com/blog/aeo-geo-experts/', publisher: 'Ahrefs', type: 'roundup', accessed: P },
+  { id: 'siege-consultants', title: 'Enterprise SEO consultants (updated Aug 2026)', url: 'https://www.siegemedia.com/strategy/enterprise-seo-consultants', publisher: 'Siege Media', type: 'roundup', accessed: P },
+  { id: 'birkett-consultants', title: 'Best SEO consultants to hire (updated Dec 2025)', url: 'https://www.alexbirkett.com/best-seo-consultants', publisher: 'Alex Birkett', type: 'roundup', accessed: P },
+  { id: 'nogood-geo', title: 'Top GEO and AEO experts to follow (Jul 2026)', url: 'https://nogood.io/blog/top-geo-aeo-experts/', publisher: 'NoGood', type: 'roundup', accessed: P },
+  { id: 'conductor-aeo', title: 'AI search and AEO experts to follow (Jul 2026)', url: 'https://www.conductor.com/academy/aeo-experts/', publisher: 'Conductor', type: 'roundup', accessed: P },
+  { id: 'gtm8020-saas', title: 'SEO specialists for B2B SaaS (updated Nov 2026)', url: 'https://www.gtm8020.com/blog/seo-specialists-b2b-saas', publisher: 'GTM 80/20', type: 'roundup', accessed: P },
+  { id: 'onelittleweb-ecom', title: 'Ecommerce SEO experts', url: 'https://onelittleweb.com/data-studies/ecommerce-seo-experts/', publisher: 'One Little Web', type: 'roundup', accessed: P },
+  { id: 'wix-luke-carthy', title: 'SEO Learning Hub expert profile: Luke Carthy', url: 'https://www.wix.com/seo/learn/experts/luke-carthy', publisher: 'Wix', type: 'profile', accessed: P },
+  { id: 'brodie-about', title: 'About Brodie Clark', url: 'https://brodieclark.com/about/', publisher: 'Brodie Clark', type: 'personal-site', accessed: P },
+  { id: 'stefan-home', title: 'Stefan Tasevski: SEO and GEO Lead', url: 'https://stefantasevski.com/', publisher: 'Stefan Tasevski', type: 'personal-site', accessed: P },
+  { id: 'stefan-tyres', title: 'Case study: Tyres Online', url: 'https://stefantasevski.com/case-studies/tyres-online/', publisher: 'Stefan Tasevski', type: 'personal-site', accessed: P },
 ];
 
 export const sourceById = Object.fromEntries(sources.map((s) => [s.id, s]));
