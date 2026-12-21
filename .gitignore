@@ -7,3 +7,5 @@ public/og-default.png
 public/apple-touch-icon.png
 public/logos/
 src/data/logos.json
+public/people/
+src/data/people-photos.json

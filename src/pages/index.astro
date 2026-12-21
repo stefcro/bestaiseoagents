@@ -104,7 +104,7 @@ const schema = [
       <div class="grid">
         {specialistLists.map((l) => (
           <a class="card" href={l.path}>
-            <span class="num">Top 10</span>
+            <span class="num">Top {l.picks.length}</span>
             <h3>{l.h1}</h3>
             <p class="muted" style="margin:0">{l.picks.slice(0, 3).map((p) => p.person.name).join(', ')} and more</p>
           </a>
