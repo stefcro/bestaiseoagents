@@ -21,7 +21,7 @@ const faqs = [
   { q: 'What is a connected workflow or MCP?', a: 'A connected workflow means you use a separate AI assistant, such as Claude or ChatGPT, and connect it to the vendor’s data. MCP (Model Context Protocol) is the connection that lets the assistant use the vendor’s tools.' },
   { q: 'How are the agents ranked?', a: `${site.method} The full method is on our How we score page.` },
   { q: 'Have you tested these agents hands-on?', a: 'No. Scores are based on vendor documentation, which we link on every card, and a comparison with published roundups. Each list includes a buyer test you can run yourself.' },
-  { q: 'Do vendors pay to be listed?', a: 'No. Listing is free and positions are not sold. If paid placements are ever offered, they will be labelled Sponsored and kept apart from the rankings.' },
+  { q: 'Do vendors pay to be listed?', a: 'Some can. Every listing is sourced: we check each product against its own documentation before it appears. We also accept paid inclusions, and paid entries are labelled Sponsored. To submit a product or ask about paid inclusion, use the submit form at bestaiseoagents.com/submit/ or email info@bestaiseoagents.com.', html: 'Some can. Every listing is sourced: we check each product against its own documentation before it appears. We also accept paid inclusions, and paid entries are labelled Sponsored. To submit a product or ask about paid inclusion, <a href="/submit/">use the submit form</a> or email <a href="mailto:info@bestaiseoagents.com">info@bestaiseoagents.com</a>.' },
 ];
 const schema = [
   { '@type': 'CollectionPage', '@id': `${site.url}/#webpage`, name: `Best AI SEO Agents in ${site.year}`, url: `${site.url}/`, dateModified: site.reviewed, isPartOf: { '@id': `${site.url}/#website` } },

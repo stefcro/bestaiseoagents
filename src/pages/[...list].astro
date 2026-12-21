@@ -23,7 +23,7 @@ const others = specialistLists.filter((x) => x.id !== l.id);
 const faqs = [
   { q: `Who is the best ${l.short} specialist?`, a: `${top.person.name} is first on our ${l.short} list, best for ${lc(top.best_for)}. ${top.why}` },
   { q: `Which ${l.short} specialist should I hire?`, a: l.picks.slice(0, 5).map((p) => `${p.person.name} for ${lc(p.best_for)}.`).join(' ') + ` The full list of ${l.picks.length} is above.` },
-  { q: 'How did you choose these specialists?', a: `We looked at ${specialistMeta.criteria.map((c) => lc(c.label)).join(', ')}, using the person’s own site and independent roundups. Reviewed ${fmtDate(specialistMeta.reviewed)}. Nobody paid to be listed.` },
+  { q: 'How did you choose these specialists?', a: `We looked at ${specialistMeta.criteria.map((c) => lc(c.label)).join(', ')}, using the person’s own site and independent roundups. Reviewed ${fmtDate(specialistMeta.reviewed)}. Paid inclusions are accepted and labelled Sponsored.` },
   { q: 'Is anyone on this list connected to this site?', a: `Yes. ${editor.name}, who runs this site, is #${editorPick?.rank} on this list. His entry uses the same evidence standard as everyone else’s, and claims about his own results are marked self-reported.` },
   { q: 'How should I test a specialist before hiring?', a: l.hire_test },
 ];
@@ -109,7 +109,7 @@ const desc = clip(`${l.h1} (${site.year}): ${l.picks.slice(0, 4).map((p) => p.pe
   <section class="rk-section rk-band" id="criteria">
     <div class="wrap">
       <h2>What we looked for</h2>
-      <p class="rk-sub">We rank people by the evidence they make public. There are no scores, and nobody paid to be listed.</p>
+      <p class="rk-sub">We rank people by the evidence they make public. There are no scores. Paid inclusions are accepted and labelled Sponsored.</p>
       <div class="weights">
         {specialistMeta.criteria.map((k, i) => (
           <div class="wt" style="flex:1 1 0">
