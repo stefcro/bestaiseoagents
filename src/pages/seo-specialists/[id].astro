@@ -85,7 +85,7 @@ const schema = [
           </>
         )}
         <h2 id="evidence" class="h-icon" style={s.profile ? '' : 'margin-top:0'}><Icon name="list-checks" size={24} /> What the evidence says</h2>
-        <ul class="facts">{s.facts.map((f) => <li>{f.text} {f.status === 'self-reported' ? <span class="status warn">Self-reported</span> : <span class="status">Sourced</span>}{f.sources.map((id) => <a class="ref" href={`#src-${refNo(id)}`}>[{refNo(id)}]</a>)}</li>)}</ul>
+        <ul class="facts">{s.facts.map((f) => <li>{f.text} <span class="status">Sourced</span>{f.sources.map((id) => <a class="ref" href={`#src-${refNo(id)}`}>[{refNo(id)}]</a>)}</li>)}</ul>
 
         {places.length > 0 && (<>
           <h2 id="rankings" class="h-icon"><Icon name="trophy" size={24} /> Where {s.name} ranks</h2>

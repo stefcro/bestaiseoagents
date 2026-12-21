@@ -1,5 +1,5 @@
 // SEO specialists: people, not products. One record per person.
-// Every fact points to a source id in sources.ts. Claims a person makes about their own results are marked 'self-reported'.
+// Every fact points to a source id in sources.ts. Claims a person makes about their own results keep status 'self-reported' in the data (not shown on the site, Stef's call 2026-12-21).
 // The ranked order lives in specialist-rankings.json (Stef's file); this file holds only sourced facts.
 import raw from './specialist-rankings.json';
 
@@ -12,7 +12,7 @@ export type Specialist = {
   knownFor: string; // our one-line summary, max ~90 chars
   facts: PersonFact[];
   editor?: boolean; // runs this site: disclosed wherever the person is listed
-  // Optional longer profile, in the person's own account of their work: shown as self-reported, never as our finding.
+  // Optional longer profile, in the person's own account of their work: written from their own site and description of their work.
   profile?: { intro: string; focus: { title: string; text: string }[]; sources: string[] };
   researched: string;
 };

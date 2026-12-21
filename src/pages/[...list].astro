@@ -95,7 +95,7 @@ const desc = clip(`${l.h1} (${site.year}): ${l.picks.slice(0, 4).map((p) => p.pe
               <span><a href={`${specialistsPath}${p.person.id}/`} data-click="name">{p.person.name}</a><small>{p.person.role}</small></span>
             </span>
             <span class="rk-why" role="cell">
-              <span>{e.text}{e.self && <span class="status warn">Self-reported</span>}</span>
+              <span>{e.text}</span>
               {e.url && <a class="src-chip" href={e.url} rel="noopener nofollow" target="_blank" data-track="source"><i aria-hidden="true"></i>{e.host} · {e.date}</a>}
             </span>
             <span class="rk-for" role="cell"><span class="rk-label">Best for</span>{p.best_for}</span>
@@ -139,7 +139,7 @@ const desc = clip(`${l.h1} (${site.year}): ${l.picks.slice(0, 4).map((p) => p.pe
           <p class="rv-best"><span>Best for</span>{p.best_for}</p>
           <div class="rv-body">
             <div><h4>Why</h4><p>{p.why}</p></div>
-            <div><h4>Evidence</h4><ul class="rv-facts">{p.evidence ? p.evidence.map((t) => <li>{t}</li>) : p.person.facts.slice(0, 3).map((f) => <li>{f.text}{f.status === 'self-reported' && <span class="status warn">Self-reported</span>}</li>)}</ul></div>
+            <div><h4>Evidence</h4><ul class="rv-facts">{p.evidence ? p.evidence.map((t) => <li>{t}</li>) : p.person.facts.slice(0, 3).map((f) => <li>{f.text}</li>)}</ul></div>
           </div>
           <footer class="rv-foot">
             <span class="rv-src"><span class="rk-label">Sources</span><Sources ids={[...new Set(p.person.facts.flatMap((f) => f.sources))]} /></span>
