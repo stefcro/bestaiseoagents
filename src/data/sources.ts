@@ -115,6 +115,8 @@ export const sources: Source[] = [
   { id: 'focus-bailyn', title: 'Interview with Evan Bailyn on generative engine optimization', url: 'https://focus-digital.co/generative-engine-optimization-by-evan-bailyn/', publisher: 'Focus Digital', type: 'roundup', accessed: P },
   { id: 'holistic-koray', title: 'Holistic SEO & Digital: Koray Tuğberk Gübür', url: 'https://www.holisticseo.digital/?p=4946', publisher: 'Holistic SEO & Digital', type: 'personal-site', accessed: P },
   { id: 'sel-koray', title: 'Search Engine Land author page: Koray Tuğberk Gübür', url: 'https://searchengineland.com/author/koray-tugberk-gubur', publisher: 'Search Engine Land', type: 'profile', accessed: P },
+  { id: 'site-ana-precup', title: 'Ana Precup: UK SEO consultant', url: 'https://anaprecup.com/', publisher: 'Ana Precup', type: 'personal-site', accessed: P },
+  { id: 'site-edward-sturm', title: 'Edward Sturm: bio', url: 'https://edwardsturm.com/bio/', publisher: 'Edward Sturm', type: 'personal-site', accessed: P },
 ];
 
 export const sourceById = Object.fromEntries(sources.map((s) => [s.id, s]));
