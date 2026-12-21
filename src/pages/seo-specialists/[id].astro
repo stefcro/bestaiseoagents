@@ -35,26 +35,42 @@ const schema = [
 ];
 ---
 <Base title={`${s.name}: SEO Specialist Profile (${site.year})`} description={clip(`${s.name}, ${s.role}: ${s.knownFor}. ${places.map((p) => `#${p.pick.rank} ${p.list.short}`).join(', ')}. Facts linked to sources.`)} schema={schema} pageType="specialist_profile" pageId={`specialist:${s.id}`} entity={{ id: s.id, name: s.name, type: 'specialist' }}>
-  <Crumbs items={crumbs} />
-  <section class="hero" style="padding-top:28px">
-    <div class="wrap profile-head">
-      <Mark name={s.name} person={s.id} size="lg" />
-      <div style="flex:1;min-width:260px">
-        <span class="eyebrow eyebrow-icon"><Icon name="users" size={15} /> SEO specialist · {s.role}</span>
-        <h1 style="font-size:clamp(1.9rem,4vw,3rem)">{s.name}</h1>
+  <section class="rk-hero">
+    <Crumbs items={crumbs} />
+    <div class="wrap rk-hero-grid">
+      <div>
+        <span class="rk-kicker"><Icon name="users" size={15} /> SEO specialist</span>
+        <div class="ph-title">
+          <Mark name={s.name} person={s.id} size="lg" />
+          <h1>{s.name} <span class="h1-sub">{s.role}</span></h1>
+        </div>
+        <p class="rk-meta"><span>Researched <b>{fmtDate(s.researched)}</b></span><span><b>{s.facts.length}</b> sourced facts</span>{s.editor && <span><b>Runs this site</b></span>}</p>
         <p class="lead">{s.knownFor}.</p>
-        <div class="tags">
-          {places.map((p) => <a class="tag tag-icon" href={p.list.path}><Icon name="trophy" size={13} /> #{p.pick.rank} {p.list.short}</a>)}
-          {s.editor && <span class="tag new">Runs this site</span>}
-        </div>
-        <div class="stamp"><span>Researched <b>{fmtDate(s.researched)}</b></span></div>
-        <div class="btns">
+        <div class="btns" style="margin-top:18px">
           <a class="btn primary" href={s.website} rel="noopener" target="_blank" data-outbound={s.id}>Visit {host} <Icon name="external-link" size={16} /></a>
-          {places[0] && <a class="btn" href={places[0].list.path}>See the {places[0].list.short} top 10</a>}
+          {places[0] && <a class="btn" href={places[0].list.path}>See the {places[0].list.short} list</a>}
         </div>
+      </div>
+      <div class="scorecard">
+        <p class="sc-h">Where {s.name.split(' ')[0]} ranks</p>
+        {places.length ? (
+          <ol>
+            {places.map((p, i) => (
+              <li class={i === 0 ? 'lead-row' : ''}>
+                <a href={p.list.path}>
+                  <span class="sc-rank">#{p.pick.rank}<small>of {p.list.picks.length}</small></span>
+                  <span class="sc-task"><Icon name="users" size={14} /> {p.list.short}<small>{p.pick.best_for}</small></span>
+                  <Icon name="arrow-right" size={18} />
+                </a>
+              </li>
+            ))}
+          </ol>
+        ) : <p class="sc-foot">Not ranked in a list yet.</p>}
+        <p class="sc-foot">Rank order only, no scores. <a href="/seo-specialists/">All specialists</a></p>
       </div>
     </div>
   </section>
+
   <section class="block">
     <div class="wrap layout">
       <div class="prose">

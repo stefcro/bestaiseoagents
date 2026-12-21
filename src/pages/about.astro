@@ -6,11 +6,15 @@ import { breadcrumbs } from '../lib/schema';
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'About', path: '/about/' }];
 ---
 <Base title="About Best AI SEO Agents: Editorial Policy and Disclosures" description="Who publishes Best AI SEO Agents, how the rankings stay independent, what we disclose, and how to request a correction or a listing." schema={[breadcrumbs(crumbs)]} pageType="about" pageId="about">
-  <Crumbs items={crumbs} />
-  <section class="block" style="padding-top:24px"><div class="wrap prose" style="max-width:820px">
-    <span class="eyebrow">About</span>
-    <h1>About and editorial policy</h1>
-    <p class="lead">{site.name} is an independent guide to AI agents for SEO work, organised by the task a buyer needs done.</p>
+  <section class="rk-hero page-hero">
+    <Crumbs items={crumbs} />
+    <div class="wrap">
+      <span class="rk-kicker">About</span>
+      <h1>About and editorial policy</h1>
+      <p class="lead">{site.name} is an independent guide to AI agents for SEO work, organised by the task a buyer needs done.</p>
+    </div>
+  </section>
+  <section class="block"><div class="wrap prose" style="max-width:820px">
     <h2>Independence</h2>
     <ul>
       <li>Listing is free. Positions are not sold.</li>

@@ -8,11 +8,15 @@ const crumbs = [{ name: 'Home', path: '/' }, { name: 'How we score', path: '/how
 const ex = categories[0];
 ---
 <Base title="How We Score AI SEO Agents: Criteria, Weights and Sources" description="How we score AI SEO agents and tools for each task: four weighted criteria, a 0 to 5 scale and an editorial fit score out of 100, from vendor documentation." schema={[breadcrumbs(crumbs)]} pageType="method" pageId="method">
-  <Crumbs items={crumbs} />
-  <section class="block" style="padding-top:24px"><div class="wrap prose" style="max-width:820px">
-    <span class="eyebrow">Method</span>
-    <h1>How we score AI SEO agents</h1>
-    <p class="lead">We score the top 10 products for each of six tasks. Each score is an editorial fit score out of 100 for that task only: we never average scores into an overall ranking, and we never show them as stars.</p>
+  <section class="rk-hero page-hero">
+    <Crumbs items={crumbs} />
+    <div class="wrap">
+      <span class="rk-kicker">Method</span>
+      <h1>How we score AI SEO agents</h1>
+      <p class="lead">We score the top 10 products for each of six tasks. Each score is an editorial fit score out of 100 for that task only: we never average scores into an overall ranking, and we never show them as stars.</p>
+    </div>
+  </section>
+  <section class="block"><div class="wrap prose" style="max-width:820px">
     <h2>The scale</h2>
     <p>Each product gets 0 to 5 on four criteria chosen for the task:</p>
     <ul>{methodology.scale.split(/, (?=\d =)/).map((x) => <li>{x.replace(/\.$/, '')}</li>)}</ul>

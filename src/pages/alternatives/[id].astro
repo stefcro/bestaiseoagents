@@ -4,6 +4,8 @@ import Crumbs from '../../components/Crumbs.astro';
 import Mark from '../../components/Mark.astro';
 import Icon from '../../components/Icon.astro';
 import Faq from '../../components/Faq.astro';
+import ScoreRing from '../../components/ScoreRing.astro';
+import { modeIcon } from '../../data/icons';
 import { site, fmtDate, clip, lc } from '../../data/site';
 import { type Agent } from '../../data/agents';
 import { rankedAgents, alternativesFor, pairBetween, pairPath } from '../../data/compare';
@@ -31,54 +33,71 @@ const schema = [
 ];
 ---
 <Base title={`Best ${a.name} Alternatives (${site.year}), Ranked by Task`} description={clip(`The best ${a.name} alternatives for ${groups.map((g) => g.category.lower).join(' and ')}: ${main.others.slice(0, 3).map((o) => o.name).join(', ')} and more, with scores, pricing and head-to-head comparisons.`)} schema={schema} pageType="alternatives" pageId={`alternatives:${a.id}`} entity={{ id: a.id, name: a.name, type: 'agent' }}>
-  <Crumbs items={crumbs} />
-  <section class="hero" style="padding-top:28px">
-    <div class="wrap profile-head">
-      <Mark name={a.name} website={a.website} size="lg" />
-      <div style="flex:1;min-width:260px">
-        <span class="eyebrow">Alternatives · {groups.map((g) => g.category.short).join(' · ')}</span>
-        <h1 style="font-size:clamp(1.9rem,4vw,3rem)">Best {a.name} alternatives <span class="h1-sub">ranked for {groups.map((g) => g.category.lower).join(' and ')}</span></h1>
-        <div class="answer">
+  <section class="rk-hero">
+    <Crumbs items={crumbs} />
+    <div class="wrap rk-hero-grid">
+      <div>
+        <span class="rk-kicker"><Icon name="compass" size={15} /> Alternatives · {groups.map((g) => g.category.short).join(' · ')}</span>
+        <h1>Best {a.name} alternatives <span class="h1-sub">ranked for {groups.map((g) => g.category.lower).join(' and ')}</span></h1>
+        <p class="rk-meta"><span><b>{groups.reduce((n, g) => n + g.others.length, 0)}</b> alternatives</span><span>Reviewed <b>{fmtDate(site.reviewed)}</b></span><a href="/how-we-rank/">How we score</a></p>
+        <div class="answer rk-answer">
           <b>Short answer</b>
           <p>The top-scoring alternative to {a.name} for {main.category.lower} is <a href={`/agents/${topAlt.agent.id}/`}>{topAlt.name}</a> (<b>{topAlt.score}/100</b>), best for {lc(topAlt.best_for)}. {a.name} itself is #{main.self.rank} with {main.self.score}/100.</p>
         </div>
       </div>
+      <div class="scorecard">
+        <p class="sc-h">Top alternative vs {a.name}</p>
+        <div class="alt-duo">
+          <a class="fo-card win" href={`/agents/${topAlt.agent.id}/`}><Mark name={topAlt.name} website={topAlt.agent.website} /><span class="fo-name">{topAlt.name}</span><ScoreRing score={topAlt.score} size={64} inverse /><span class="fo-rank">#{topAlt.rank} {main.category.short}</span></a>
+          <a class="fo-card" href={`/agents/${a.id}/`}><Mark name={a.name} website={a.website} /><span class="fo-name">{a.name}</span><ScoreRing score={main.self.score} size={64} /><span class="fo-rank">#{main.self.rank} {main.category.short}</span></a>
+        </div>
+        <p class="sc-foot">Editorial fit out of 100 for {main.category.lower}.</p>
+      </div>
     </div>
   </section>
+  <div class="rk-strip"><div class="wrap"><Icon name="info" size={16} /><span>{site.disclosure} <a href="/how-we-rank/">Method</a></span></div></div>
 
-  <section class="block" style="padding-top:36px">
+  <section class="rk-section">
     <div class="wrap">
-      <div class="disclosure">
-        <span class="when">Reviewed {fmtDate(site.reviewed)}</span>
-        <span>{site.disclosure} <a href="/how-we-rank/">How we score</a>.</span>
-      </div>
       {groups.map((g) => (
-        <>
-          <h2 class="h-icon" style="margin-top:36px"><Icon name={taskIcon[g.category.id]} size={26} /> {a.name} alternatives for {g.category.lower}</h2>
-          <p class="muted">{a.name} is <b>#{g.self.rank} of 10</b> here with <b>{g.self.score}/100</b>. Every other product in the <a href={g.category.path}>{g.category.lower} top 10</a>:</p>
-          <ol class="alt-rank">
+        <div class="alt-group">
+          <div class="rk-head">
+            <h2 class="h-icon"><Icon name={taskIcon[g.category.id]} size={26} /> {a.name} alternatives for {g.category.lower}</h2>
+            <p class="muted">{a.name} is <b>#{g.self.rank} of {g.category.picks.length}</b> here with <b>{g.self.score}/100</b>. Every other product in the <a href={g.category.path}>{g.category.lower} top 10</a>:</p>
+          </div>
+          <div class="rk-table" role="table" aria-label={`${a.name} alternatives for ${g.category.lower}`}>
+            <div class="rk-tr rk-th" role="row"><span role="columnheader">Rank</span><span role="columnheader">Product</span><span role="columnheader">Best for and trade-off</span><span role="columnheader">Price</span><span role="columnheader" class="r">Fit score</span></div>
             {g.others.map((o) => {
               const pr = pairBetween(a.id, o.agent.id);
               return (
-                <li data-item={o.agent.id} data-name={o.name} data-list={`alternatives_${a.id}_${g.category.id}`} data-position={o.rank} data-rank={o.rank} data-score={o.score} data-mode={o.mode} data-cats={g.category.id}>
-                  <span class="rk">{o.rank}</span>
-                  <Mark name={o.name} website={o.agent.website} size="sm" />
-                  <div class="alt-body">
-                    <h3><a href={`/agents/${o.agent.id}/`}>{o.name}</a></h3>
-                    <p>{o.best_for}. <span class="muted">{o.mode} · {pricingSummary(o.agent.id)}</span></p>
-                    <p class="muted" style="font-size:.88rem"><b>Trade-off:</b> {o.tradeoff}</p>
-                    {pr && <a class="vs-link" href={pairPath(pr)}>{a.name} vs {o.agent.name} <Icon name="arrow-right" size={14} /></a>}
-                  </div>
-                  <span class={`fitbox${o.score > g.self.score ? ' win' : ''}`}><b>{o.score}</b>/100</span>
-                </li>
+                <div class={`rk-tr ${o.score > g.self.score ? 'beats' : ''}`} role="row" data-item={o.agent.id} data-name={o.name} data-list={`alternatives_${a.id}_${g.category.id}`} data-position={o.rank} data-rank={o.rank} data-score={o.score} data-mode={o.mode} data-cats={g.category.id}>
+                  <span class="rk-rank" role="cell">{String(o.rank).padStart(2, '0')}</span>
+                  <span class="rk-prod" role="cell"><Mark name={o.name} website={o.agent.website} /><span><a href={`/agents/${o.agent.id}/`}>{o.name}</a><small class="tag-icon"><Icon name={modeIcon(o.mode)} size={12} />{o.mode}</small></span></span>
+                  <span class="rk-why" role="cell"><span>{o.best_for}</span><span class="rk-trade">Trade-off: {o.tradeoff}</span>{pr && <a class="src-chip" href={pairPath(pr)}>{a.name} vs {o.agent.name} →</a>}</span>
+                  <span class="rk-for" role="cell"><span class="rk-label">Price</span>{pricingSummary(o.agent.id)}</span>
+                  <span class="rk-score" role="cell"><b>{o.score}</b><span class="of">/100</span><span class="bar" aria-hidden="true"><i style={`width:${o.score}%`}></i></span></span>
+                </div>
               );
             })}
-          </ol>
-        </>
+          </div>
+        </div>
       ))}
-      <h2 class="h-icon" style="margin-top:40px"><Icon name="circle-help" size={26} /> {a.name} alternatives: FAQ</h2>
+    </div>
+  </section>
+
+  <section class="rk-section rk-band" id="faq">
+    <div class="wrap rk-faq">
+      <div>
+      <h2>{a.name} alternatives: FAQ</h2>
       <Faq faqs={faqs} />
-      <p style="margin-top:24px"><a class="btn" href={`/agents/${a.id}/`}>Back to the {a.name} profile</a> <a class="btn" href="/find-an-agent/">Find an agent for your task</a></p>
+      </div>
+      <aside>
+        <div class="missing">
+          <h2>Still deciding?</h2>
+          <p>Read the full {a.name} profile, or answer three questions and get the three best fits for your task.</p>
+          <p class="btns"><a class="btn" href={`/agents/${a.id}/`}>{a.name} profile</a><a class="btn primary" href="/find-an-agent/">Agent finder</a></p>
+        </div>
+      </aside>
     </div>
   </section>
 </Base>
