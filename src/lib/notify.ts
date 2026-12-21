@@ -24,9 +24,9 @@ const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const LABELS: Record<string, string> = {
   name: 'Agent / product', website: 'Website', task: 'Main task', mode: 'How it works', pricing: 'Pricing',
   controls: 'Review controls', evidence: 'Documentation links', contact_name: 'Contact name', email: 'Email',
-  role: 'Role', topic: 'Topic', about: 'About', message: 'Message',
+  role: 'Role', need: 'Needs help with', topic: 'Topic', about: 'About', message: 'Message',
 };
-const SHORT = new Set(['task', 'mode', 'contact_name', 'email', 'role', 'topic', 'pricing']);
+const SHORT = new Set(['need', 'task', 'mode', 'contact_name', 'email', 'role', 'topic', 'pricing']);
 const label = (k: string) => LABELS[k] || k.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase());
 
 export async function sendDiscord(title: string, fields: Field[], color: number, meta: { form: string; page?: string }) {
@@ -76,7 +76,7 @@ export async function notifyAll(subject: string, fields: Field[], color: number,
 
 export async function handleForm(
   request: Request, clientAddress: string,
-  spec: { required: string[]; limits: Record<string, number>; subject: (d: Record<string, string>) => string; color: number },
+  spec: { required: string[]; limits: Record<string, number>; subject: (d: Record<string, string>) => string; color: number; consentNotice?: boolean },
 ) {
   const wantsJson = (request.headers.get('accept') || '').includes('application/json');
   const reply = (status: number, body: Record<string, unknown>) =>
@@ -94,7 +94,8 @@ export async function handleForm(
     d[k] = v;
   }
   for (const k of spec.required) if (!d[k]) return reply(400, { ok: false, error: 'Please fill in every required field.', field: k });
-  if (!form.get('consent')) return reply(400, { ok: false, error: 'Please tick the consent box.', field: 'consent' });
+  // consentNotice: the form shows a privacy notice next to the button instead of a checkbox.
+  if (!spec.consentNotice && !form.get('consent')) return reply(400, { ok: false, error: 'Please tick the consent box.', field: 'consent' });
   if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return reply(400, { ok: false, error: 'Please enter a valid email.', field: 'email' });
   const fields = Object.entries(d).filter(([, v]) => v).map(([name, value]) => ({ name, value }));
   let page = '';

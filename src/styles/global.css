@@ -686,3 +686,24 @@ body:has(.rk-hero) .podiums { grid-template-columns: repeat(auto-fit, minmax(250
 .focus-list { padding-left: 1.1em; }
 .focus-list li { margin: 0 0 .6em; }
 h2 .status { font-size: .8rem; vertical-align: middle; margin-left: 6px; }
+
+/* Pre-footer CTA form (src/components/CtaForm.astro) */
+.cta-band { margin-top: 0; background: var(--accent); color: #fff; padding: 52px 0; border-top: 3px solid var(--ink); }
+.cta-band + .site-footer { margin-top: 0; }
+.cta-inner { display: grid; grid-template-columns: 1fr 1.45fr; gap: 40px; align-items: center; }
+.cta-kicker { margin: 0 0 .5em; font-family: var(--mono); text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; font-weight: 700; color: var(--hl); }
+.cta-copy h2 { color: #fff; margin-bottom: .35em; }
+.cta-copy p:last-child { margin: 0; color: #e4e6ff; font-size: 1.05rem; }
+.cta-form { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; background: var(--white); color: var(--ink); padding: 18px; border: 2px solid var(--ink); border-radius: var(--radius); box-shadow: 6px 6px 0 var(--ink); }
+.cta-form input { font: inherit; min-width: 0; padding: 11px 14px; border: 2px solid var(--ink); border-radius: 999px; background: var(--white); color: var(--ink); }
+.cta-form .btn { white-space: nowrap; justify-content: center; box-shadow: 3px 3px 0 var(--ink); }
+.cta-form .hp { position: absolute; left: -9999px; }
+.cta-legal, .cta-form .form-status { grid-column: 1 / -1; margin: 0; font-size: .8rem; color: var(--muted); }
+.cta-form .form-status { font-size: .95rem; color: var(--ink); }
+.cta-form .form-status:empty { display: none; }
+@media (max-width: 900px) {
+  .cta-inner { grid-template-columns: 1fr; gap: 24px; }
+}
+@media (max-width: 560px) {
+  .cta-form { grid-template-columns: 1fr; }
+}

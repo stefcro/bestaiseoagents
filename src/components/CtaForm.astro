@@ -1,0 +1,22 @@
+---
+// Pre-footer lead form on every page. Posts to /api/lead/, which emails it via Resend (and Discord).
+---
+<section class="cta-band" aria-labelledby="cta-title">
+  <div class="wrap cta-inner">
+    <div class="cta-copy">
+      <p class="cta-kicker">Free short-list</p>
+      <h2 id="cta-title">Not sure which AI SEO agent fits?</h2>
+      <p>Tell us what you need and we will email you a short-list from our rankings.</p>
+    </div>
+    <form class="cta-form" method="post" action="/api/lead/" data-form="lead">
+      <label class="sr-only" for="cta-email">Work email</label>
+      <input id="cta-email" name="email" type="email" required maxlength="200" placeholder="Work email" autocomplete="email" />
+      <label class="sr-only" for="cta-need">What do you need help with?</label>
+      <input id="cta-need" name="need" maxlength="300" placeholder="Main task (optional)" size="18" />
+      <input class="hp" name="company_url" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <button class="btn primary" type="submit">Get my short-list</button>
+      <p class="cta-legal">By submitting you agree we may email you about this request, as set out in our <a href="/privacy/">privacy policy</a>.</p>
+      <p class="form-status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
