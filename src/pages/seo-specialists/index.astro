@@ -17,13 +17,29 @@ const schema = [
 ];
 ---
 <Base title={`Best SEO Specialists (${site.year}): B2B SaaS, Ecommerce, GEO and AI SEO`} description={`The people to hire or follow for B2B SaaS SEO, ecommerce SEO, GEO and AI SEO: ${specialists.length} specialists with their own sites, named clients and published work.`} schema={schema} pageType="specialist_directory" pageId="directory:specialists">
-  <section class="rk-hero page-hero">
+  <section class="rk-hero">
     <Crumbs items={crumbs} />
-    <div class="wrap">
-      <span class="rk-kicker"><Icon name="users" size={15} /> People</span>
-      <h1>Best <span class="hl">SEO specialists</span></h1>
-      <p class="rk-meta"><span><b>{specialists.length}</b> specialists</span><span><b>{specialistLists.length}</b> lists</span><span>Reviewed <b>{fmtDate(specialistMeta.reviewed)}</b></span></p>
-      <p class="lead">Tools are half the job. These are the people known in the industry for B2B SaaS SEO, ecommerce SEO, GEO and AI SEO, each with a site of their own and public evidence of their work.</p>
+    <div class="wrap rk-hero-grid">
+      <div>
+        <span class="rk-kicker"><Icon name="users" size={15} /> People</span>
+        <h1>Best <span class="hl">SEO specialists</span></h1>
+        <p class="rk-meta"><span><b>{specialists.length}</b> specialists</span><span><b>{specialistLists.length}</b> lists</span><span>Reviewed <b>{fmtDate(specialistMeta.reviewed)}</b></span></p>
+        <p class="lead">Tools are half the job. These are the people known in the industry for B2B SaaS SEO, ecommerce SEO, GEO and AI SEO, each with a site of their own and public evidence of their work.</p>
+      </div>
+      <div class="scorecard">
+        <p class="sc-h">Top 3 in each list</p>
+        <ol class="top3-lists">
+          {specialistLists.map((l) => (
+            <li>
+              <a href={l.path}>
+                <span class="t3-name">{l.short}<small>#1 {l.picks[0].person.name}</small></span>
+                <span class="t3-faces">{l.picks.slice(0, 3).map((p) => <span class={`t3-face r${p.rank}`} title={`#${p.rank} ${p.person.name}`}><Mark name={p.person.name} person={p.person.id} size={p.rank === 1 ? '' : 'sm'} /><i>{p.rank}</i></span>)}</span>
+                <Icon name="arrow-right" size={18} />
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
     </div>
   </section>
   <div class="rk-strip"><div class="wrap"><Icon name="info" size={16} /><span>{specialistMeta.disclosure}</span></div></div>

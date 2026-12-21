@@ -63,7 +63,7 @@ const desc = clip(`${l.h1} (${site.year}): ${l.picks.slice(0, 4).map((p) => p.pe
           <li class={`pod pod-${p.rank}`} style={`order:${p.rank === 1 ? 2 : p.rank === 2 ? 1 : 3}`}>
             <a href={`${specialistsPath}${p.person.id}/`} data-click="podium" data-item={p.person.id}>
               <span class="pod-rank">#{p.rank}</span>
-              <Mark name={p.person.name} person={p.person.id} size={p.rank === 1 ? 'lg' : ''} />
+              <Mark name={p.person.name} person={p.person.id} size="lg" />
               <span class="pod-name">{p.person.name}</span>
               <span class="pod-for">{p.best_for}</span>
             </a>
