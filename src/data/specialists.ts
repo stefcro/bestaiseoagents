@@ -330,6 +330,26 @@ export const specialists: Specialist[] = [
     researched: R,
   },
   {
+    id: 'ana-precup', name: 'Ana Precup', website: 'https://anaprecup.com/',
+    role: 'UK SEO consultant',
+    knownFor: 'Ecommerce SEO, migrations and AI search for UK and European brands',
+    facts: [
+      { text: 'UK-based SEO consultant since 2012, with 14 years of ecommerce projects in UK and European markets.', sources: ['site-ana-precup'], status: 'self-reported' },
+      { text: 'Services cover ecommerce SEO, technical audits and migrations, and AI search visibility in ChatGPT, Perplexity, Gemini and Google AI Overviews.', sources: ['site-ana-precup'] },
+    ],
+    researched: R,
+  },
+  {
+    id: 'edward-sturm', name: 'Edward Sturm', website: 'https://edwardsturm.com/',
+    role: 'SEO consultant and creator; Compact Keywords',
+    knownFor: 'SEO for startups and enterprise software, plus SEO training',
+    facts: [
+      { text: 'Lists SEO consulting for Microsoft, Procter & Gamble, ADP and Time Inc.', sources: ['site-edward-sturm'], status: 'self-reported' },
+      { text: 'Co-founded a remote communication tool with over one million users, and sells an SEO course, Compact Keywords.', sources: ['site-edward-sturm'], status: 'self-reported' },
+    ],
+    researched: R,
+  },
+  {
     id: 'mike-king', name: 'Mike King', website: 'https://ipullrank.com/',
     role: 'iPullRank',
     knownFor: 'Technical teardowns of AI search retrieval and “relevance engineering”',
