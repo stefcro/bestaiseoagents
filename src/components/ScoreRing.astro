@@ -1,0 +1,12 @@
+---
+// Circular editorial-fit gauge: score out of 100, never stars.
+const { score, size = 64, inverse = false } = Astro.props as { score: number; size?: number; inverse?: boolean };
+const r = 42, len = 2 * Math.PI * r;
+---
+<span class={`ring ${inverse ? 'inv' : ''}`} style={`width:${size}px;height:${size}px`} role="img" aria-label={`Editorial fit ${score} out of 100`}>
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+    <circle cx="50" cy="50" r={r} class="ring-track" />
+    <circle cx="50" cy="50" r={r} class="ring-val" stroke-dasharray={`${(len * score) / 100} ${len}`} transform="rotate(-90 50 50)" />
+  </svg>
+  <b style={`font-size:${Math.round(size * 0.3)}px`}>{score}</b>
+</span>
