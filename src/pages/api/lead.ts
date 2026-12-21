@@ -1,12 +1,12 @@
 import type { APIRoute } from 'astro';
 import { handleForm } from '../../lib/notify';
 export const prerender = false;
-// Pre-footer CTA form (src/components/CtaForm.astro): email + optional need.
+// Pre-footer quick submission form (src/components/CtaForm.astro): product website + email.
 export const POST: APIRoute = ({ request, clientAddress }) =>
   handleForm(request, clientAddress, {
-    required: ['email'],
-    limits: { email: 200, need: 300 },
-    subject: (d) => `New lead: ${d.email}${d.need ? ` (${d.need.slice(0, 60)})` : ''}`,
-    color: 0x22c55e,
+    required: ['website', 'email'],
+    limits: { website: 300, email: 200 },
+    subject: (d) => `Quick submission: ${d.website}`,
+    color: 0x4338ca,
     consentNotice: true,
   });

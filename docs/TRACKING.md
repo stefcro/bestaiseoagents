@@ -21,7 +21,7 @@ Adapted from the bestcroagencies.com plan (/mnt/project-files/TRACKING.md). All 
 | `picker_change` | Agent finder answer changed | `task`, `setup`, `budget`, `results` |
 | `faq_open` | FAQ expanded | `question` |
 | `cta_click` | Tagged hero/header links | `click_target`, `link_url`, `link_text` |
-| `submit_agent_start` / `generate_lead` / `submit_agent_error` | Submit, contact or pre-footer lead form (`form_id` = `lead`) | `form_id`, `lead_type`, `error_type`, `field` |
+| `submit_agent_start` / `generate_lead` / `submit_agent_error` | Submit, contact or pre-footer quick submission form (`form_id` = `quick_submit`) | `form_id`, `lead_type`, `error_type`, `field` |
 | `page_not_found` | 404 | `missing_path`, `referrer` |
 | `consent_update` / `consent_ready` | Consent state known / banner click | `analytics_consent`, `consent_source`, `consent_region` |
 

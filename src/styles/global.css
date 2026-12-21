@@ -687,7 +687,7 @@ body:has(.rk-hero) .podiums { grid-template-columns: repeat(auto-fit, minmax(250
 .focus-list li { margin: 0 0 .6em; }
 h2 .status { font-size: .8rem; vertical-align: middle; margin-left: 6px; }
 
-/* Pre-footer CTA form (src/components/CtaForm.astro) */
+/* Pre-footer quick submission form (src/components/CtaForm.astro) */
 .cta-band { margin-top: 0; background: var(--accent); color: #fff; padding: 52px 0; border-top: 3px solid var(--ink); }
 .cta-band + .site-footer { margin-top: 0; }
 .cta-inner { display: grid; grid-template-columns: 1fr 1.45fr; gap: 40px; align-items: center; }
