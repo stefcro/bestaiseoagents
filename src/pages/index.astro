@@ -8,6 +8,7 @@ import { taskIcon } from '../data/icons';
 import { site, fmtDate } from '../data/site';
 import { categories } from '../data/categories';
 import { agents } from '../data/agents';
+import { specialistLists, specialistsPath } from '../data/specialists';
 import { itemList, faqPage } from '../lib/schema';
 
 const ranked = agents.filter((a) => !a.added && categories.some((c) => c.picks.some((p) => p.agent.id === a.id)));
@@ -91,6 +92,25 @@ const schema = [
         ))}
       </div>
       <p class="muted podium-note">Scores are editorial fit out of 100 and apply to one task only. <a href="/how-we-rank/">How we score</a>.</p>
+    </div>
+  </section>
+
+  <section class="block" id="specialists">
+    <div class="wrap">
+      <div class="section-head">
+        <div><span class="eyebrow">People</span><h2>Best SEO specialists by niche</h2></div>
+        <p class="muted">The consultants and researchers known for B2B SaaS SEO, ecommerce SEO, GEO and AI SEO, each with public evidence of their work.</p>
+      </div>
+      <div class="grid">
+        {specialistLists.map((l) => (
+          <a class="card" href={l.path}>
+            <span class="num">Top 10</span>
+            <h3>{l.h1}</h3>
+            <p class="muted" style="margin:0">{l.picks.slice(0, 3).map((p) => p.person.name).join(', ')} and more</p>
+          </a>
+        ))}
+      </div>
+      <p style="margin-top:20px"><a href={specialistsPath}>All SEO specialists <Icon name="arrow-right" size={15} /></a></p>
     </div>
   </section>
 

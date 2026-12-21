@@ -18,6 +18,7 @@ export const site = {
 export const nav = [
   { href: '/#tasks', label: 'Rankings' },
   { href: '/compare/', label: 'Compare' },
+  { href: '/seo-specialists/', label: 'SEO specialists' },
   { href: '/agents/', label: 'All agents' },
   { href: '/find-an-agent/', label: 'Agent finder' },
 ];
