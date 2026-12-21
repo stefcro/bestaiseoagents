@@ -21,9 +21,9 @@ export const specialists: Specialist[] = [
   {
     id: 'stefan-tasevski', name: 'Stefan Tasevski', website: 'https://stefantasevski.com/', editor: true,
     role: 'SEO and GEO lead',
-    knownFor: 'SEO and AI search visibility for B2B and ecommerce brands',
+    knownFor: 'E-E-A-T-led SEO, GEO and CRO for B2B SaaS and ecommerce brands',
     facts: [
-      { text: 'Works as an SEO and GEO lead. Earlier roles include FieldRoutes (ServiceTitan), HUEMOR and Devine Solutions Group.', sources: ['stefan-home'] },
+      { text: 'Helps B2B SaaS and ecommerce brands grow organic traffic and sales, with a strong focus on E-E-A-T in content and hands-on conversion rate optimization (CRO) experience.', sources: ['stefan-home'], status: 'self-reported' },
       { text: 'Publishes case studies on Tyres Online and a German ecommerce store.', sources: ['stefan-tyres', 'stefan-home'], status: 'self-reported' },
       { text: 'Publishes a free AI visibility tool and a study of nofollow backlinks and AI search visibility.', sources: ['stefan-home'] },
     ],
